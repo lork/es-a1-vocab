@@ -4,9 +4,10 @@
 *.jks
 *.idsig
 
-# 生成的音频（1020 段 .m4a，约 10MB，用 scripts/gen_audio.py 重新生成）
-audio/
+# 离线发音（edge-tts 生成，随仓库分发，贡献者对应用 scripts/audio/）
+# 音频已纳入版本管理，请勿忽略 scripts/audio/*.mp3
 *.m4a
+*.aiff
 
 # 构建中间产物
 build/

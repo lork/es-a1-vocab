@@ -1,79 +1,119 @@
-import json, subprocess, pathlib, concurrent.futures, sys
+# -*- coding: utf-8 -*-
+"""生成离线发音：Microsoft Edge TTS（es-ES-ElviraNeural，常速）。
 
-ROOT = pathlib.Path('/tmp/es_apk')
-AUDIO = ROOT / 'audio'
-TMP = ROOT / 'tmp'
-AUDIO.mkdir(exist_ok=True)
-TMP.mkdir(exist_ok=True)
+音频来源：edge-tts 在线合成 → mp3。每段文本对应一个文件：
+  - 单词  w0000.mp3 ...
+  - 例句  e0000.mp3 ...
+  - 动词变位 c0000.mp3 ...（一般现在时 6 人称，去重）
 
-items = json.loads((ROOT / 'words.json').read_text(encoding='utf-8'))
-assert len(items) == 510, f'词条数异常: {len(items)}'
+输出（默认写回项目 scripts/audio，便于随仓库分发）：
+  scripts/audio/*.mp3        音频文件
+  scripts/audio_map.js       const AUDIO_MAP={文本:文件名}
+  scripts/speak_fn.js        App 内 speak()：本地音频优先，回退原生 TTS，再回退浏览器 Web Speech
 
-jobs = []
-amap = {}
-for i, it in enumerate(items):
-    wn, en = f'w{i:04d}.m4a', f'e{i:04d}.m4a'
-    jobs.append((wn, it['w']))
-    jobs.append((en, it['ex']))
-    amap[it['w']] = wn
-    amap[it['ex']] = en
+用法：
+  python3 scripts/gen_audio.py                          # 全量生成到 scripts/audio
+  python3 scripts/gen_audio.py --out /tmp/es_apk/audio  # 指定输出目录（供 APK 打包链路）
+  python3 scripts/gen_audio.py --workers 4              # 并发数（默认 6）
+"""
+import argparse, asyncio, json, pathlib, sys
 
-if len(amap) != len(jobs):
-    print(f'注意: 有 {len(jobs)-len(amap)} 个文本重复，映射键合并', flush=True)
+try:
+    import edge_tts
+except ImportError:
+    sys.exit('缺少 edge-tts，请先 pip install edge-tts')
 
+HERE = pathlib.Path(__file__).resolve().parent
+VOICE = 'es-ES-ElviraNeural'
 
-def make(job):
-    name, text = job
-    out = AUDIO / name
-    aiff = TMP / (name + '.aiff')
-    try:
-        r1 = subprocess.run(['say', '-v', 'Mónica', '-o', str(aiff), text],
-                            capture_output=True, text=True, timeout=30)
-        if not aiff.exists() or aiff.stat().st_size < 100:
-            return (name, 0, 'say: ' + (r1.stderr or '')[:80])
-        r2 = subprocess.run(['afconvert', '-f', 'm4af', '-d', 'aac', '-b', '32000',
-                             str(aiff), str(out)],
-                            capture_output=True, text=True, timeout=30)
-        if not out.exists() or out.stat().st_size < 500:
-            return (name, 0, 'afconvert: ' + (r2.stderr or '')[:80])
-        return (name, out.stat().st_size, None)
-    except Exception as e:
-        return (name, 0, repr(e)[:80])
-    finally:
-        try:
-            aiff.unlink(missing_ok=True)
-        except Exception:
-            pass
-
-
-results = []
-done = 0
-with concurrent.futures.ThreadPoolExecutor(max_workers=6) as pool:
-    for res in pool.map(make, jobs):
-        results.append(res)
-        done += 1
-        if done % 200 == 0:
-            ok = sum(1 for r in results if r[2] is None)
-            print(f'  进度 {done}/{len(jobs)}  成功 {ok}', flush=True)
-
-errors = [r for r in results if r[2]]
-total = sum(r[1] for r in results)
-print(f'生成完成: {len(results)-len(errors)}/{len(jobs)} 成功, 合计 {total/1024/1024:.2f} MB', flush=True)
-if errors:
-    print('失败样本:', errors[:10], flush=True)
-    sys.exit(1)
-
-# 映射表（JS 对象，键为西语原文，值为 assets/audio 下的文件名）
-js = json.dumps(amap, ensure_ascii=False, separators=(',', ':')).replace('<', '\\u003c')
-(ROOT / 'audio_map.js').write_text('const AUDIO_MAP=' + js + ';\n', encoding='utf-8')
-
-# 新的 speak()：App 内优先播本地音频，失败回退原生 TTS，再回退浏览器 Web Speech
-(ROOT / 'speak_fn.js').write_text('''function speak(text){
+# speak()：App 内优先播放本地音频，失败回退原生 TTS，再回退浏览器 Web Speech
+SPEAK_FN = '''function speak(text){
   const af=window.AUDIO_MAP&&AUDIO_MAP[text];
   if(af&&window.EsNative&&EsNative.playAudio){try{if(EsNative.playAudio(af))return}catch(e){}}
   if(window.EsNative&&EsNative.speak){try{EsNative.speak(text);return}catch(e){}}
   if(!("speechSynthesis" in window))return;
   try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);u.lang="es-ES";u.rate=.82;u.pitch=1;speechSynthesis.speak(u)}catch(e){}
 }
-''', encoding='utf-8')
-print('audio_map.js / speak_fn.js 已生成', flush=True)
+'''
+
+
+def build_jobs():
+    """返回 (任务列表, 映射表)。任务项 = (文件名, 文本)；文本去重后共用同一文件。"""
+    items = json.loads((HERE / 'words.json').read_text(encoding='utf-8'))
+    assert len(items) == 510, f'词条数异常: {len(items)}'
+    conj = json.loads((HERE / 'conjugations.json').read_text(encoding='utf-8'))
+
+    jobs, amap, seen = [], {}, {}
+
+    def add(prefix, text, idx):
+        if text in seen:            # 文本重复：共用已生成的文件
+            amap[text] = seen[text]
+            return
+        name = f'{prefix}{idx:04d}.mp3'
+        seen[text] = name
+        amap[text] = name
+        jobs.append((name, text))
+
+    for i, it in enumerate(items):
+        add('w', it['w'], i)   # 单词
+        add('e', it['ex'], i)  # 例句
+
+    ci = 0
+    for verb, forms in conj.items():
+        for form in forms:         # 动词 6 人称变位
+            add('c', form, ci)
+            ci += 1
+
+    return jobs, amap
+
+
+async def synth_one(sem, text, out):
+    async with sem:
+        for attempt in range(4):
+            try:
+                await edge_tts.Communicate(text, VOICE).save(str(out))
+                if out.exists() and out.stat().st_size > 500:
+                    return True
+            except Exception as e:
+                if attempt == 3:
+                    print(f'  失败: {text[:30]!r} -> {e}', flush=True)
+            await asyncio.sleep(1.2 * (attempt + 1))
+    return False
+
+
+async def main_async(jobs, out_dir, workers):
+    out_dir.mkdir(parents=True, exist_ok=True)
+    sem = asyncio.Semaphore(workers)
+    tasks = [asyncio.create_task(synth_one(sem, text, out_dir / name)) for name, text in jobs]
+    ok = 0
+    for name, t in zip(jobs, tasks):
+        if await t:
+            ok += 1
+    total = sum((out_dir / name).stat().st_size for name, _ in jobs if (out_dir / name).exists())
+    print(f'生成完成: {ok}/{len(jobs)} 成功, 合计 {total/1024/1024:.2f} MB', flush=True)
+    return ok == len(jobs)
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument('--out', default=str(HERE / 'audio'), help='音频输出目录')
+    ap.add_argument('--workers', type=int, default=6, help='并发数')
+    args = ap.parse_args()
+
+    out_dir = pathlib.Path(args.out)
+    jobs, amap = build_jobs()
+    print(f'待生成 {len(jobs)} 段音频 ({len(amap)} 个唯一文本)，音色 {VOICE}，常速', flush=True)
+
+    ok = asyncio.run(main_async(jobs, out_dir, args.workers))
+    if not ok:
+        sys.exit('有音频生成失败，请重试')
+
+    # 映射表（JS 对象，键为原文，值为文件名）
+    js = json.dumps(amap, ensure_ascii=False, separators=(',', ':')).replace('<', '\\u003c')
+    (HERE / 'audio_map.js').write_text('const AUDIO_MAP=' + js + ';\n', encoding='utf-8')
+    (HERE / 'speak_fn.js').write_text(SPEAK_FN, encoding='utf-8')
+    print(f'audio_map.js ({len(amap)} 项) / speak_fn.js 已写入 {HERE}', flush=True)
+
+
+if __name__ == '__main__':
+    main()
