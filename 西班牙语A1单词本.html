@@ -1,0 +1,1135 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, maximum-scale=1.0, user-scalable=no">
+<title>西班牙语 A1 单词本 · 刷词版</title>
+<style>
+/* ================= 扁平化设计系统 =================
+   两套风格：mono 黑白灰简约 / dopamine 多巴胺撞色
+   规则：无渐变、无阴影、无模糊、无悬浮位移；纯色块 + 2px 硬描边
+   导航栏与页面背景明确分色；按钮「选中 / 未选中」为实色块级差异
+=================================================== */
+:root{
+  /* 结构 */
+  --radius:8px;
+  --radius-m:8px;
+  --word-font:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;
+
+  /* 默认色板：多巴胺 */
+  --bg:#FFF4DC;
+  --nav-bg:#5B2BE0;
+  --nav-ink:#FFFFFF;
+  --nav-muted:#E7DDFF;
+  --nav-line:#1A1A1A;
+  --nav-btn-bg:#FFD400;
+  --nav-btn-ink:#1A1A1A;
+  --nav-ok:#7CFFD8;
+  --nav-bad:#FFB3B3;
+  --card:#FFFFFF;
+  --card-line:#1A1A1A;
+  --ink:#1A1A1A;
+  --muted:#6A5F55;
+  --line:#E4D9C6;
+  --brand:#FF2E63;
+  --brand-dark:#E01750;
+  --brand-soft:#FFE0EA;
+  --on-brand:#FFFFFF;
+  --gold:#FFB800;
+  --ok:#00A883;
+  --ok-soft:#D9F7EE;
+  --on-ok:#FFFFFF;
+  --bad:#FF7A00;
+  --bad-soft:#FFEBD6;
+  --on-bad:#FFFFFF;
+  --chip:#FFE9F0;
+  --chip-hover:#FFD4E2;
+  --surface:#FFFBF2;
+  --surface-line:#E4D9C6;
+  --key-bg:#FF2E63;
+  --key-ink:#FFFFFF;
+  --key-line:#1A1A1A;
+  --ghost-bg:#FFFFFF;
+  --ghost-line:#1A1A1A;
+  --ghost-ink:#1A1A1A;
+  --disabled-bg:#EDE7DC;
+  --disabled-ink:#A79A89;
+  --pbar-bg:#4A22B8;
+  --pbar-fill:#FFD400;
+  --opt-bg:#FFFFFF;
+  --opt-line:#1A1A1A;
+  --opt-hover-bg:#FFF0C9;
+  --seg-bg:rgba(255,255,255,.18);
+  --seg-ink:#FFFFFF;
+  --seg-on-bg:#FFD400;
+  --seg-on-ink:#1A1A1A;
+  --kbd-bg:#FFFFFF;
+  --kbd-ink:#4A4038;
+  --hint-ink:#9A8B78;
+  --locked-ink:#9A8B78;
+  --tag-ink:#1A1A1A;
+  --tag-pos-bg:#A66BFF;
+  --tag-pos-ink:#FFFFFF;
+  --tag-gen-bg:#0AA5FF;
+  --tag-gen-ink:#FFFFFF;
+  --tag-num-bg:#FFB800;
+  --tag-num-ink:#1A1A1A;
+  --dsec-line:#E4D9C6;
+  --scroll-thumb:#D8C9AE;
+  --tip-bg:#FFF6E4;
+  --tip-ink:#4A4038;
+  --tip-line:#FF2E63;
+}
+
+/* ---------- 风格 A：黑白灰 · 极简 ---------- */
+html[data-theme="mono"]{
+  --radius:4px;
+  --radius-m:4px;
+  --bg:#F1F1F1;
+  --nav-bg:#121212;
+  --nav-ink:#FFFFFF;
+  --nav-muted:#C4C4C4;
+  --nav-line:#121212;
+  --nav-btn-bg:#FFFFFF;
+  --nav-btn-ink:#121212;
+  --nav-ok:#FFFFFF;
+  --nav-bad:#BDBDBD;
+  --card:#FFFFFF;
+  --card-line:#121212;
+  --ink:#121212;
+  --muted:#626262;
+  --line:#D6D6D6;
+  --brand:#121212;
+  --brand-dark:#000000;
+  --brand-soft:#E6E6E6;
+  --on-brand:#FFFFFF;
+  --gold:#121212;
+  --ok:#121212;
+  --ok-soft:#E6E6E6;
+  --on-ok:#FFFFFF;
+  --bad:#6B6B6B;
+  --bad-soft:#E0E0E0;
+  --on-bad:#FFFFFF;
+  --chip:#E9E9E9;
+  --chip-hover:#DCDCDC;
+  --surface:#F7F7F7;
+  --surface-line:#D6D6D6;
+  --key-bg:#121212;
+  --key-ink:#FFFFFF;
+  --key-line:#121212;
+  --ghost-bg:#FFFFFF;
+  --ghost-line:#121212;
+  --ghost-ink:#121212;
+  --disabled-bg:#E2E2E2;
+  --disabled-ink:#9A9A9A;
+  --pbar-bg:#3A3A3A;
+  --pbar-fill:#FFFFFF;
+  --opt-bg:#FFFFFF;
+  --opt-line:#121212;
+  --opt-hover-bg:#E6E6E6;
+  --seg-bg:#2E2E2E;
+  --seg-ink:#D0D0D0;
+  --seg-on-bg:#FFFFFF;
+  --seg-on-ink:#121212;
+  --kbd-bg:#FFFFFF;
+  --kbd-ink:#3A3A3A;
+  --hint-ink:#8A8A8A;
+  --locked-ink:#8A8A8A;
+  --tag-ink:#121212;
+  --tag-pos-bg:#121212;
+  --tag-pos-ink:#FFFFFF;
+  --tag-gen-bg:#FFFFFF;
+  --tag-gen-ink:#121212;
+  --tag-num-bg:#D9D9D9;
+  --tag-num-ink:#121212;
+  --dsec-line:#D6D6D6;
+  --scroll-thumb:#BDBDBD;
+  --tip-bg:#F7F7F7;
+  --tip-ink:#3A3A3A;
+  --tip-line:#121212;
+}
+
+/* 风格 B 多巴胺沿用 :root 色板，此处显式声明便于切换器识别 */
+html[data-theme="dopamine"]{}
+
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0;height:100%;overflow:hidden}
+body{
+  font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei","Noto Sans SC",Segoe UI,sans-serif;
+  background:var(--bg);color:var(--ink);
+  display:flex;flex-direction:column;height:100vh;height:100dvh;
+}
+button{font-family:inherit;cursor:pointer;border:none;outline:none}
+button:disabled{cursor:not-allowed}
+
+/* ---------- 顶栏：与页面背景明确分色 ---------- */
+.topbar{
+  flex:0 0 auto;min-width:0;background:var(--nav-bg);color:var(--nav-ink);
+  border-bottom:3px solid var(--nav-line);padding:9px 16px 8px;z-index:20;
+}
+.tb-row{display:flex;align-items:center;gap:12px;max-width:900px;margin:0 auto}
+.brand{font-weight:800;font-size:16px;letter-spacing:.2px;white-space:nowrap;display:flex;align-items:center;gap:6px;color:var(--nav-ink)}
+.brand small{font-weight:600;color:var(--nav-muted);font-size:11px;letter-spacing:1px}
+/* 筛选按钮：未选中 vs 选中 为完全不同的色块 */
+.seg{display:flex;background:var(--seg-bg);border:2px solid var(--nav-line);border-radius:var(--radius-m);padding:2px;gap:2px;margin:0 auto}
+.seg button{background:transparent;color:var(--seg-ink);font-size:12.5px;font-weight:700;padding:6px 12px;border-radius:calc(var(--radius-m) - 3px);white-space:nowrap;border:2px solid transparent}
+.seg button.on{background:var(--seg-on-bg);color:var(--seg-on-ink);border-color:var(--nav-line);font-weight:800}
+.tb-right{display:flex;align-items:center;gap:10px;white-space:nowrap}
+.stat{font-size:12px;color:var(--nav-muted);font-variant-numeric:tabular-nums}
+.stat b{color:var(--nav-ok);font-size:13px}
+.stat i{color:var(--nav-bad);font-style:normal;font-weight:700;font-size:13px}
+.icon-btn{background:var(--nav-btn-bg);color:var(--nav-btn-ink);border:2px solid var(--nav-line);border-radius:var(--radius-m);padding:5px 9px;font-size:12px;font-weight:800}
+.icon-btn:hover{background:var(--brand);color:var(--on-brand)}
+.pbar{height:5px;background:var(--pbar-bg);border-radius:0;margin-top:8px;overflow:hidden}
+.pbar>i{display:block;height:100%;width:0;background:var(--pbar-fill);transition:width .3s linear}
+
+/* ---------- 视口与卡片 ---------- */
+#viewport{flex:1 1 auto;min-width:0;min-height:0;overflow:hidden;position:relative;touch-action:pan-y}
+#track{height:100%;display:flex;flex-direction:column;will-change:transform}
+.card{flex:0 0 100%;height:100%;min-height:0;padding:12px 14px 14px;display:flex}
+.sheet{
+  width:100%;max-width:620px;margin:0 auto;background:var(--card);
+  border:2px solid var(--card-line);border-radius:var(--radius);
+  padding:20px 22px 16px;display:flex;flex-direction:column;gap:12px;min-height:0;overflow:hidden;position:relative;
+}
+.card .sheet{opacity:.25;transition:opacity .2s linear}
+.card.active .sheet{opacity:1}
+.sheet::before{content:"";position:absolute;inset:0 0 auto 0;height:7px;background:var(--brand);border-bottom:2px solid var(--card-line)}
+
+/* 卡片头 */
+.chead{display:flex;align-items:center;justify-content:space-between;gap:10px;flex:0 0 auto}
+.group{font-size:11.5px;font-weight:800;color:var(--on-brand);background:var(--brand);border:2px solid var(--card-line);padding:4px 10px;border-radius:var(--radius-m);letter-spacing:.3px}
+.counter{font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums;font-weight:700}
+.prev-mark{font-size:11px;font-weight:800;padding:4px 9px;border-radius:var(--radius-m);border:2px solid var(--card-line)}
+.prev-mark.no{color:var(--on-bad);background:var(--bad)}
+.prev-mark.ok{color:var(--on-ok);background:var(--ok)}
+
+/* 单词区 */
+.wordblock{flex:0 0 auto;text-align:center;padding:2px 0 2px}
+.wordrow{display:flex;align-items:center;justify-content:center;gap:10px}
+.word{font-family:var(--word-font);font-size:clamp(34px,7.4vw,58px);font-weight:800;letter-spacing:-.5px;line-height:1.15;margin:0;word-break:break-word;min-width:0}
+.wordbtns{flex:0 0 auto;display:flex;align-items:center;gap:6px}
+.speak,.copy{flex:0 0 auto;width:38px;height:38px;border-radius:var(--radius-m);border:2px solid var(--card-line);background:var(--chip);color:var(--ink);font-size:17px;display:grid;place-items:center;cursor:pointer}
+.speak:hover,.copy:hover{background:var(--brand);color:var(--on-brand)}
+.speak:active,.copy:active{background:var(--brand-dark);color:var(--on-brand)}
+.copy svg{display:block;width:17px;height:17px}
+.speak svg{display:block;width:19px;height:19px}
+.copy.ok{background:var(--ok);color:var(--on-ok)}
+.copy.bad{background:var(--bad);color:var(--on-bad)}
+.cpy-flash{font-size:18px;font-weight:800;line-height:1}
+.pron{font-size:12.5px;color:var(--muted);letter-spacing:1.4px;margin-top:5px;font-weight:600}
+.tags{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin-top:11px}
+.tag{font-size:11.5px;font-weight:700;padding:4px 9px;border-radius:var(--radius-m);border:2px solid var(--card-line);background:var(--chip);color:var(--tag-ink);line-height:1.35}
+.tag b{color:inherit;font-weight:800}
+.tag.pos{background:var(--tag-pos-bg);color:var(--tag-pos-ink)}
+.tag.gen{background:var(--tag-gen-bg);color:var(--tag-gen-ink)}
+.tag.num{background:var(--tag-num-bg);color:var(--tag-num-ink)}
+.tag em{font-style:normal;opacity:.72;font-size:10.5px;margin-left:3px}
+
+/* ---------- 测验区：选中 / 未选中 色块级差异 ---------- */
+.quiz{flex:0 0 auto}
+.quiz-title{font-size:12.5px;font-weight:800;color:var(--ink);margin-bottom:8px;display:flex;align-items:center;justify-content:space-between;gap:8px}
+.quiz-title span{font-size:11px;font-weight:600;color:var(--muted)}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.opt{
+  min-height:46px;padding:10px 12px;border-radius:var(--radius-m);
+  background:var(--opt-bg);border:2px solid var(--opt-line);
+  font-size:14px;font-weight:700;color:var(--ink);text-align:left;line-height:1.35;
+  display:flex;align-items:center;gap:9px;
+}
+.opt .k{font-size:11px;font-weight:800;color:var(--key-ink);background:var(--key-bg);border:2px solid var(--key-line);width:22px;height:22px;border-radius:var(--radius-m);display:grid;place-items:center;flex:0 0 auto}
+.opt:hover:not(:disabled){background:var(--opt-hover-bg);border-color:var(--opt-line)}
+.opt:disabled{opacity:1}
+/* 刚点下：选中态，实色品牌块 */
+.opt.picked{background:var(--brand);color:var(--on-brand);border-color:var(--card-line)}
+.opt.picked .k{background:var(--on-brand);color:var(--brand);border-color:var(--on-brand)}
+/* 答对：选中项 */
+.opt.right{background:var(--ok);color:var(--on-ok);border-color:var(--card-line);font-weight:800}
+.opt.right .k{background:var(--on-ok);color:var(--ok);border-color:var(--on-ok)}
+/* 答错：选中项 */
+.opt.wrong{background:var(--bad);color:var(--on-bad);border-color:var(--card-line);font-weight:800;opacity:1}
+.opt.wrong .k{background:var(--on-bad);color:var(--bad);border-color:var(--on-bad)}
+/* 未被选中的其余项：明显变浅 */
+.opt.dim{background:var(--disabled-bg);color:var(--disabled-ink);border-color:var(--surface-line);font-weight:600;opacity:1}
+.opt.dim .k{background:transparent;color:var(--disabled-ink);border-color:var(--disabled-ink)}
+.fb{font-size:12px;font-weight:800;min-height:18px;margin-top:7px;text-align:center;color:var(--muted)}
+.fb.ok{color:var(--ok)} .fb.bad{color:var(--bad)}
+
+/* 详解区 */
+.detail{
+  flex:1 1 auto;min-height:96px;overflow-y:auto;background:var(--surface);border:2px solid var(--surface-line);border-radius:var(--radius-m);padding:14px 15px;
+  scrollbar-width:thin;scrollbar-color:var(--scroll-thumb) transparent;-webkit-overflow-scrolling:touch;
+}
+.detail::-webkit-scrollbar{width:6px}.detail::-webkit-scrollbar-thumb{background:var(--scroll-thumb);border-radius:0}
+.locked{height:100%;min-height:88px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;color:var(--locked-ink);text-align:center}
+.locked .lk{font-size:24px;opacity:.6}
+.locked p{margin:0;font-size:12.5px;line-height:1.6}
+.dsec{margin-bottom:13px}.dsec:last-child{margin-bottom:0}
+.dsec h4{margin:0 0 6px;font-size:11px;font-weight:800;color:var(--brand);letter-spacing:1.2px;display:flex;align-items:center;gap:6px}
+.dsec h4::after{content:"";flex:1;height:2px;background:var(--dsec-line)}
+.esline{font-size:14.5px;font-weight:700;color:var(--ink);line-height:1.55;font-style:italic}
+.esline .spk{font-style:normal;font-size:12px;color:var(--brand);margin-left:6px;cursor:pointer;font-weight:800}
+.zhline{font-size:12.5px;color:var(--muted);margin-top:3px;line-height:1.5}
+.coll{display:flex;flex-direction:column;gap:5px}
+.coll .row{display:flex;gap:8px;align-items:baseline;font-size:13px;line-height:1.45}
+.coll .row .es{font-weight:800;color:var(--ink);white-space:nowrap}
+.coll .row .zh{color:var(--muted);font-size:12.5px}
+.tip{font-size:12.5px;color:var(--tip-ink);line-height:1.6;background:var(--tip-bg);border-left:5px solid var(--tip-line);padding:9px 11px;border-radius:0}
+
+/* 操作区：两个按钮颜色明确不同 */
+.actions{flex:0 0 auto;display:flex;gap:10px}
+.actions button{height:50px;border-radius:var(--radius-m);font-size:14.5px;font-weight:800;flex:1;border:2px solid var(--card-line)}
+.btn-no{background:var(--ghost-bg);color:var(--ghost-ink)}
+.btn-no:hover{background:var(--bad);color:var(--on-bad)}
+.btn-ok{background:var(--brand);color:var(--on-brand)}
+.btn-ok:not(:disabled):hover{background:var(--brand-dark)}
+.btn-ok:disabled{background:var(--disabled-bg);color:var(--disabled-ink);border-color:var(--surface-line)}
+
+/* 卡片内翻页区 */
+.pager{flex:0 0 auto;display:flex;align-items:center;gap:10px}
+.pager button{height:40px;border-radius:var(--radius-m);font-size:13px;font-weight:800;background:var(--chip);color:var(--ink);border:2px solid var(--card-line);flex:1}
+.pager button:hover:not(:disabled){background:var(--brand);color:var(--on-brand)}
+.pager button:disabled{background:var(--disabled-bg);color:var(--disabled-ink);border-color:var(--surface-line);opacity:1}
+.pager .pg-next{background:var(--brand-soft);color:var(--brand);border-color:var(--card-line)}
+.pager .pg-next:hover:not(:disabled){background:var(--brand);color:var(--on-brand)}
+.pager .pg-pos{font-size:11.5px;color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap;min-width:56px;text-align:center;font-weight:700}
+.hint-bar{position:fixed;left:16px;bottom:24px;font-size:11px;color:var(--hint-ink);z-index:15;line-height:1.5}
+.hint-bar kbd{background:var(--kbd-bg);border:2px solid var(--line);border-radius:3px;padding:1px 5px;font-size:10px;font-family:inherit;color:var(--kbd-ink)}
+
+/* 总结卡 */
+.summary{align-items:center;justify-content:center;text-align:center;gap:16px}
+.summary h2{font-size:26px;margin:0;font-weight:800}
+.summary .big{font-size:52px;font-weight:800;color:var(--brand);line-height:1}
+.summary p{font-size:13.5px;color:var(--muted);margin:0;line-height:1.7}
+.sum-grid{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.sum-grid div{background:var(--chip);border:2px solid var(--card-line);border-radius:var(--radius-m);padding:12px 20px;min-width:90px}
+.sum-grid b{display:block;font-size:22px;font-weight:800}
+.sum-grid span{font-size:11px;color:var(--muted)}
+.sum-btns{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+.sum-btns button{padding:11px 18px;border-radius:var(--radius-m);font-size:13.5px;font-weight:800;background:var(--chip);color:var(--ink);border:2px solid var(--card-line)}
+.sum-btns button.pri{background:var(--brand);color:var(--on-brand)}
+
+@media (max-width:640px){
+  .topbar{padding:8px 12px 7px}
+  .tb-row{flex-wrap:wrap;gap:7px}
+  .brand{font-size:13.5px}.brand small{display:none}
+  .tb-word{display:none}
+  .seg{order:3;width:100%;margin:0}
+  .seg button{flex:1;padding:7px 4px;font-size:12px}
+  .tb-right{margin-left:auto;gap:7px}.stat{font-size:10.5px}
+  .icon-btn{padding:5px 7px;font-size:11px}
+  .card{padding:9px 9px 11px}
+  .sheet{padding:16px 15px 13px;gap:9px}
+  .word{font-size:clamp(31px,9vw,46px)}
+  .wordrow{gap:8px}
+  .speak,.copy{width:34px;height:34px}
+  .copy svg{width:16px;height:16px}
+  .speak svg{width:17px;height:17px}
+  .pron{font-size:11.5px;margin-top:3px}
+  .tags{margin-top:8px;gap:5px}.tag{font-size:10.5px;padding:4px 8px}
+  .opt{min-height:44px;font-size:13px;padding:8px 9px}
+  .detail{padding:11px 12px;min-height:80px}
+  .actions button{height:47px;font-size:13.5px}
+  .pager button{height:38px;font-size:12px}
+  .hint-bar{display:none}
+}
+@media (max-width:360px){ .opts{grid-template-columns:1fr} .opt{min-height:36px} }
+
+/* ---------- 风格切换器 ---------- */
+.theme-mask{position:fixed;inset:0;background:rgba(0,0,0,.58);z-index:60;display:none;align-items:center;justify-content:center;padding:16px}
+.theme-mask.open{display:flex}
+.theme-panel{width:min(370px,100%);background:var(--card);border:3px solid var(--card-line);border-radius:var(--radius);padding:16px 16px 14px;color:var(--ink)}
+.tp-hd{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.tp-hd b{font-size:16px;font-weight:800}
+.tp-hd button{width:30px;height:30px;border-radius:var(--radius-m);background:var(--chip);color:var(--ink);border:2px solid var(--card-line);font-size:14px;display:grid;place-items:center}
+.tp-hd button:hover{background:var(--brand);color:var(--on-brand)}
+.tp-sub{font-size:11.5px;color:var(--muted);margin:6px 0 12px;line-height:1.5}
+.tp-list{display:flex;flex-direction:column;gap:8px}
+.tp-item{display:flex;align-items:center;gap:11px;width:100%;text-align:left;background:var(--surface);border:2px solid var(--card-line);border-radius:var(--radius-m);padding:9px 10px}
+.tp-item:hover{background:var(--opt-hover-bg)}
+.tp-item.on{background:var(--brand);border-color:var(--card-line)}
+.tp-item.on .tp-txt b,.tp-item.on .tp-txt small{color:var(--on-brand)}
+.tp-sw{flex:0 0 auto;display:flex;align-items:center;gap:0;width:44px;height:30px;border-radius:3px;overflow:hidden;border:2px solid var(--card-line)}
+.tp-sw i{flex:1;height:100%}
+.tp-txt{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.tp-txt b{font-size:13.5px;font-weight:800;color:var(--ink)}
+.tp-txt small{font-size:11px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tp-tick{flex:0 0 auto;width:20px;font-size:15px;font-weight:800;color:var(--brand);text-align:center;opacity:0}
+.tp-item.on .tp-tick{opacity:1;color:var(--on-brand)}
+.tp-foot{font-size:11px;color:var(--muted);line-height:1.6;margin-top:12px;padding-top:10px;border-top:2px solid var(--line)}
+</style>
+<script>
+(function(){var k="dopamine";try{var t=localStorage.getItem("es_a1_theme");if(t&&["mono","dopamine"].indexOf(t)>-1)k=t}catch(e){}document.documentElement.dataset.theme=k;})();
+</script>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="tb-row">
+    <div class="brand">🇪🇸 西语 A1 单词本 <small>VOCABULARIO</small></div>
+    <div class="seg" id="seg">
+      <button data-f="all" class="on">全部</button>
+      <button data-f="unseen">未学</button>
+      <button data-f="no">没记住</button>
+      <button data-f="ok">已记住</button>
+    </div>
+    <div class="tb-right">
+      <span class="stat" id="stat">✓ <b>0</b> · ✗ <i>0</i> · 0 未学</span>
+      <button class="icon-btn" id="resetBtn" title="清空学习记录">重置</button>
+      <button class="icon-btn" id="themeBtn" title="切换界面风格">🎨<span class="tb-word"> 风格</span></button>
+    </div>
+  </div>
+  <div class="pbar"><i id="pbarFill"></i></div>
+</header>
+
+<main id="viewport">
+  <div id="track"></div>
+</main>
+
+<div class="theme-mask" id="themeMask">
+  <div class="theme-panel" role="dialog" aria-label="界面风格">
+    <div class="tp-hd"><b>🎨 界面风格</b><button id="themeClose" aria-label="关闭">✕</button></div>
+    <p class="tp-sub">两套扁平化风格，点一下立刻切换；右上角随时可以再换。</p>
+    <div class="tp-list" id="themeList"></div>
+    <div class="tp-foot">当前只是预览。选定后告诉我，我会把它设为默认并重新打包 APK。</div>
+  </div>
+</div>
+
+<div class="hint-bar">点「记住 / 没记住」自动进下一词 · <kbd>←</kbd><kbd>→</kbd> 翻页 · <kbd>1</kbd>~<kbd>4</kbd> 选项 · 点 🔊 听发音 · 点复制按钮可复制单词 · 🎨 右上角换风格</div>
+
+<script>
+/* ============================================================
+   西班牙语 A1 核心词表 510 条 / 18 个主题
+   字段：g 主题 / w 单词 / pos 词性 / pe 西语缩写 / gen 阴阳性 / num 单复数
+        pron 读音(大写=重音) / m 正确释义 / d 三个干扰项
+        ex 例句 / ez 例句译文 / c 常见搭配 [[西,中]] / t 语法提示
+   ============================================================ */
+const DATA = [
+{g:"问候与礼貌 · Saludos",w:"hola",pos:"感叹词",pe:"interj.",gen:"无性数变化",num:"无变化",pron:"HO-la",m:"你好",d:["再见","谢谢","请"],ex:"¡Hola, Ana! ¿Qué tal?",ez:"你好，安娜！最近怎么样？",c:[["decir hola","打招呼"],["¡Hola a todos!","大家好！"]],t:"h 不发音；重音落在第一个音节 o 上。"},
+{g:"问候与礼貌 · Saludos",w:"adiós",pos:"感叹词",pe:"interj.",gen:"无性数变化",num:"无变化",pron:"a-DIOS",m:"再见",d:["你好","早上好","谢谢"],ex:"Adiós, hasta mañana.",ez:"再见，明天见。",c:[["decir adiós","道别"],["decir adiós a alguien","向某人告别"]],t:"重音在 ó 上；也可写作 adiós, 分手时常用 hasta luego（回头见）。"},
+{g:"问候与礼貌 · Saludos",w:"buenos días",pos:"问候语",pe:"saludo",gen:"阳性复数",num:"固定用复数 buenos días",pron:"BUE-nos DI-as",m:"早上好",d:["晚上好","再见","下午好"],ex:"Buenos días, ¿un café, por favor?",ez:"早上好，请来一杯咖啡好吗？",c:[["dar los buenos días","道早安"],["Buenos días a todos","大家早上好"]],t:"形容词 bueno 与名词 día 都用复数；约指上午时段。对应 buenas tardes（下午好）。"},
+{g:"问候与礼貌 · Saludos",w:"buenas noches",pos:"问候语",pe:"saludo",gen:"阴性复数",num:"固定用复数 buenas noches",pron:"BUE-nas NO-ches",m:"晚安 / 晚上好",d:["早上好","下午好","你好"],ex:"Buenas noches, hasta mañana.",ez:"晚安，明天见。",c:[["dar las buenas noches","道晚安"],["Buenas noches a todos","大家晚安"]],t:"见面和告别时都能用；noche 是阴性名词，所以用 buenas。"},
+{g:"问候与礼貌 · Saludos",w:"gracias",pos:"名词",pe:"s. f. pl.",gen:"阴性",num:"单数 gracia｜复数 gracias（常用复数）",pron:"GRA-sias",m:"谢谢",d:["请","对不起","不客气"],ex:"Muchas gracias por tu ayuda.",ez:"非常感谢你的帮助。",c:[["dar las gracias","道谢"],["gracias a...","多亏了…"]],t:"习惯用复数形式；回应可用 de nada（不客气）。"},
+{g:"问候与礼貌 · Saludos",w:"por favor",pos:"礼貌短语",pe:"locución",gen:"无性数变化",num:"无变化",pron:"por fa-VOR",m:"请",d:["谢谢","对不起","不客气"],ex:"Un agua, por favor.",ez:"请给我一杯水。",c:[["pedir algo por favor","礼貌地请求"],["Por favor, siéntate","请坐"]],t:"可放在句首或句末；语气比单用命令式客气得多。"},
+{g:"问候与礼貌 · Saludos",w:"perdón",pos:"名词",pe:"s. m.",gen:"阳性",num:"单数 perdón｜复数 perdones",pron:"per-DON",m:"对不起 / 抱歉",d:["谢谢","请","你好"],ex:"Perdón, ¿dónde está el baño?",ez:"打扰一下，请问洗手间在哪儿？",c:[["pedir perdón","请求原谅"],["Perdón por el retraso","抱歉迟到了"]],t:"问路、打断别人时常用，相当于英语 excuse me；道歉也可用 lo siento。"},
+{g:"问候与礼貌 · Saludos",w:"sí",pos:"副词",pe:"adv.",gen:"无性数变化",num:"无变化",pron:"SI",m:"是 / 对",d:["不","也许","请"],ex:"Sí, quiero un café.",ez:"是的，我要一杯咖啡。",c:[["decir que sí","答应"],["sí o no","是或否"]],t:"带重音符号；无重音的 si 意为「如果」，别混淆。"},
+{g:"问候与礼貌 · Saludos",w:"no",pos:"副词",pe:"adv.",gen:"无性数变化",num:"无变化",pron:"NO",m:"不 / 不是",d:["是","也许","好的"],ex:"No, no quiero azúcar.",ez:"不，我不要糖。",c:[["decir que no","拒绝"],["no... ni...","既不…也不…"]],t:"放在动词前构成否定：no hablo（我不说）。"},
+{g:"人称与身份 · Personas",w:"yo",pos:"人称代词",pe:"pron. pers.",gen:"无性数变化",num:"单数 yo｜复数 nosotros/as",pron:"YO",m:"我",d:["你","他","我们"],ex:"Yo soy de China.",ez:"我来自中国。",c:[["yo mismo","我自己"],["Yo también","我也是"]],t:"主格代词，动词按第一人称单数变位：soy, tengo, hablo。"},
+{g:"人称与身份 · Personas",w:"tú",pos:"人称代词",pe:"pron. pers.",gen:"无性数变化",num:"单数 tú｜复数 vosotros/as",pron:"TU",m:"你",d:["我","您","他"],ex:"Tú hablas español muy bien.",ez:"你西班牙语说得很好。",c:[["tú y yo","你和我"],["¿Y tú?","你呢？"]],t:"非正式「你」；带重音，区别于 tu（你的）。正式场合用 usted。"},
+{g:"人称与身份 · Personas",w:"él",pos:"人称代词",pe:"pron. pers.",gen:"阳性",num:"单数 él｜复数 ellos",pron:"EL",m:"他",d:["她","您","我们"],ex:"Él es mi hermano.",ez:"他是我哥哥。",c:[["él mismo","他自己"],["para él","给他"]],t:"带重音；无重音的 el 是阳性定冠词「这个」。"},
+{g:"人称与身份 · Personas",w:"ella",pos:"人称代词",pe:"pron. pers.",gen:"阴性",num:"单数 ella｜复数 ellas",pron:"E-lla",m:"她",d:["他","您","我们"],ex:"Ella se llama María.",ez:"她叫玛丽亚。",c:[["ella misma","她自己"],["con ella","和她一起"]],t:"阴性第三人称单数；ll 发 /ʎ/ 或 /ʝ/，近似「利亚」。"},
+{g:"人称与身份 · Personas",w:"usted",pos:"人称代词",pe:"pron. pers.",gen:"无性数变化",num:"单数 usted｜复数 ustedes",pron:"us-TED",m:"您",d:["你","他","你们"],ex:"Usted es muy amable.",ez:"您真客气。",c:[["Usted + 第三人称动词","您…"],["de usted","您的"]],t:"尊称，语法上按第三人称单数变位（usted es, no usted eres）；缩写 Ud. / Uds.。"},
+{g:"人称与身份 · Personas",w:"nosotros",pos:"人称代词",pe:"pron. pers.",gen:"阳性复数",num:"单数 yo｜复数 nosotros / nosotras",pron:"no-SO-tros",m:"我们",d:["我","你们","他们"],ex:"Nosotros vivimos en Madrid.",ez:"我们住在马德里。",c:[["nosotros dos","我们俩"],["entre nosotros","我们之间"]],t:"全为女性时用 nosotras；动词按第一人称复数变位（-mos）。"},
+{g:"人称与身份 · Personas",w:"señor",pos:"名词",pe:"s. m.",gen:"阳性",num:"单数 señor｜复数 señores",pron:"se-NYOR",m:"先生",d:["女士","小姐","老师"],ex:"Buenos días, señor García.",ez:"早上好，加西亚先生。",c:[["Señor + 姓氏","…先生"],["el señor de la casa","男主人"]],t:"阴性 señora，复数 señores / señoras；缩写 Sr. / Sra.；ñ 发 /ɲ/。"},
+{g:"人称与身份 · Personas",w:"señora",pos:"名词",pe:"s. f.",gen:"阴性",num:"单数 señora｜复数 señoras",pron:"se-NYO-ra",m:"女士 / 太太",d:["先生","小姐","姑娘"],ex:"La señora López está aquí.",ez:"洛佩斯女士在这儿。",c:[["Señora + 姓氏","…女士 / …太太"],["la señora de Juan","胡安的妻子"]],t:"阳性 señor；未婚年轻女性可用 señorita（小姐）。"},
+{g:"人称与身份 · Personas",w:"amigo",pos:"名词",pe:"s. m.",gen:"阳性",num:"单数 amigo｜复数 amigos（阴性 amiga/amigas）",pron:"a-MI-go",m:"朋友（男性）",d:["同学","兄弟","邻居"],ex:"Es un amigo de la escuela.",ez:"他是学校里的一个朋友。",c:[["un amigo íntimo","挚友"],["hacer amigos","交朋友"]],t:"形容词一致：un amigo / una amiga / unos amigos / unas amigas。"},
+{g:"人称与身份 · Personas",w:"nombre",pos:"名词",pe:"s. m.",gen:"阳性",num:"单数 nombre｜复数 nombres",pron:"NOM-bre",m:"名字",d:["姓氏","地址","号码"],ex:"¿Cuál es tu nombre?",ez:"你叫什么名字？",c:[["nombre y apellido","姓名"],["de nombre...","名叫…"]],t:"以 -e 结尾却是阳性：el nombre。问姓名更常说 ¿Cómo te llamas?"},
+{g:"人称与身份 · Personas",w:"familia",pos:"名词",pe:"s. f.",gen:"阴性",num:"单数 familia｜复数 familias",pron:"fa-MI-lia",m:"家庭 / 家人",d:["朋友","房子","学校"],ex:"Mi familia es muy grande.",ez:"我家人口很多。",c:[["familia numerosa","大家庭"],["en familia","全家一起"]],t:"阴性：la familia / las familias；重音在 mi 上。"},
+{g:"家庭 · Familia",w:"padre",pos:"名词",pe:"s. m.",gen:"阳性",num:"单数 padre｜复数 padres",pron:"PA-dre",m:"父亲",d:["母亲","儿子","祖父"],ex:"Mi padre trabaja en un hospital.",ez:"我爸爸在医院工作。",c:[["padre de familia","一家之主"],["Día del Padre","父亲节"]],t:"阴性 madre；复数 padres 常泛指「父母双亲」。"},
+{g:"家庭 · Familia",w:"madre",pos:"名词",pe:"s. f.",gen:"阴性",num:"单数 madre｜复数 madres",pron:"MA-dre",m:"母亲",d:["父亲","女儿","祖母"],ex:"Mi madre cocina muy bien.",ez:"我妈妈做饭很好吃。",c:[["madre de familia","家庭主妇 / 母亲"],["Día de la Madre","母亲节"]],t:"阳性 padre；la madre / las madres。"},
+{g:"家庭 · Familia",w:"hijo",pos:"名词",pe:"s. m.",gen:"阳性",num:"单数 hijo｜复数 hijos（阴性 hija/hijas）",pron:"I-jo",m:"儿子",d:["女儿","父亲","兄弟"],ex:"Tengo un hijo de cinco años.",ez:"我有一个五岁的儿子。",c:[["hijo único","独生子"],["hijo de...","…的儿子"]],t:"h 不发音；复数 hijos 可泛指「子女」。j 发喉音 /x/。"},
+{g:"家庭 · Familia",w:"hija",pos:"名词",pe:"s. f.",gen:"阴性",num:"单数 hija｜复数 hijas",pron:"I-ja",m:"女儿",d:["儿子","母亲","姐妹"],ex:"Su hija estudia español.",ez:"他女儿在学西班牙语。",c:[["hija única","独生女"],["la hija mayor","大女儿"]],t:"阳性 hijo；la hija / las hijas。"},
+{g:"家庭 · Familia",w:"hermano",pos:"名词",pe:"s. m.",gen:"阳性",num:"单数 hermano｜复数 hermanos（阴性 hermana/hermanas）",pron:"er-MA-no",m:"兄弟",d:["姐妹","朋友","表兄弟"],ex:"Soy hermano de Ana.",ez:"我是安娜的哥哥 / 弟弟。",c:[["hermano mayor","哥哥"],["hermano gemelo","双胞胎兄弟"]],t:"h 不发音；复数 hermanos 可泛指「兄弟姐妹」。"},
+{g:"家庭 · Familia",w:"hermana",pos:"名词",pe:"s. f.",gen:"阴性",num:"单数 hermana｜复数 hermanas",pron:"er-MA-na",m:"姐妹",d:["兄弟","母亲","朋友"],ex:"Mi hermana es médica.",ez:"我姐姐是医生。",c:[["hermana pequeña","妹妹"],["media hermana","同父异母 / 同母异父姐妹"]],t:"阳性 hermano；la hermana / las hermanas。"},
+{g:"家庭 · Familia",w:"esposo",pos:"名词",pe:"s. m.",gen:"阳性",num:"单数 esposo｜复数 esposos（阴性 esposa/esposas）",pron:"es-PO-so",m:"丈夫",d:["妻子","男朋友","父亲"],ex:"Mi esposo se llama Luis.",ez:"我丈夫叫路易斯。",c:[["esposo y esposa","夫妻"],["mi esposo","我先生"]],t:"口语也常用 marido；阴性 esposa。"},
+{g:"家庭 · Familia",w:"esposa",pos:"名词",pe:"s. f.",gen:"阴性",num:"单数 esposa｜复数 esposas",pron:"es-PO-sa",m:"妻子",d:["丈夫","女朋友","母亲"],ex:"La esposa de Juan es profesora.",ez:"胡安的妻子是老师。",c:[["esposa e hijos","妻儿"],["mujer / esposa","妻子"]],t:"阳性 esposo；la esposa / las esposas。"},
+{g:"家庭 · Familia",w:"abuelo",pos:"名词",pe:"s. m.",gen:"阳性",num:"单数 abuelo｜复数 abuelos（阴性 abuela/abuelas）",pron:"a-BUE-lo",m:"祖父 / 外公",d:["祖母","父亲","叔叔"],ex:"Mi abuelo tiene ochenta años.",ez:"我爷爷八十岁了。",c:[["abuelo materno","外公"],["mis abuelos","我的祖父母"]],t:"复数 abuelos 常指「祖父母 / 外公外婆」。"},
+{g:"家庭 · Familia",w:"niño",pos:"名词",pe:"s. m.",gen:"阳性",num:"单数 niño｜复数 niños（阴性 niña/niñas）",pron:"NI-nyo",m:"男孩 / 小孩",d:["女孩","婴儿","学生"],ex:"Los niños juegan en el parque.",ez:"孩子们在公园里玩。",c:[["niño pequeño","小男孩"],["de niño","小时候"]],t:"ñ 发 /ɲ/（近似「尼」）；复数 niños 可泛指「孩子们」。"},
+{g:"数字 · Números",w:"uno",pos:"数词",pe:"num.",gen:"阳性 uno / 阴性 una",num:"uno → un（阳前）/ una（阴前）；复数 unos/unas",pron:"U-no",m:"一",d:["二","十","第一"],ex:"Tengo un libro, solo uno.",ez:"我有一本书，就一本。",c:[["uno a uno","一个一个地"],["el número uno","头号 / 第一"]],t:"在阳性名词前短尾为 un（un libro），阴性为 una（una casa）。"},
+{g:"数字 · Números",w:"dos",pos:"数词",pe:"num.",gen:"无性数变化",num:"无变化；后接复数名词",pron:"DOS",m:"二",d:["三","十二","一"],ex:"Quiero dos cafés, por favor.",ez:"请给我两杯咖啡。",c:[["dos veces","两次"],["de dos en dos","两个两个地"]],t:"数词本身不变性数；名词必须用复数 dos cafés。"},
+{g:"数字 · Números",w:"tres",pos:"数词",pe:"num.",gen:"无性数变化",num:"无变化；后接复数名词",pron:"TRES",m:"三",d:["二","十三","四"],ex:"Hay tres sillas en la sala.",ez:"客厅里有三把椅子。",c:[["tres veces","三次"],["las tres","三点钟"]],t:"表示钟点时用定冠词 las（三点及以上）：Son las tres。"},
+{g:"数字 · Números",w:"cuatro",pos:"数词",pe:"num.",gen:"无性数变化",num:"无变化；后接复数名词",pron:"CUA-tro",m:"四",d:["五","十四","三"],ex:"Somos cuatro en la familia.",ez:"我们家四口人。",c:[["cuatro veces","四次"],["las cuatro","四点钟"]],t:"cuatro 中的 cu 发 /kwa/，u 不单独成音。"},
+{g:"数字 · Números",w:"cinco",pos:"数词",pe:"num.",gen:"无性数变化",num:"无变化；后接复数名词",pron:"CIN-co",m:"五",d:["四","十五","六"],ex:"Son las cinco de la tarde.",ez:"现在是下午五点。",c:[["cinco minutos","五分钟"],["los cinco sentidos","五感"]],t:"在西班牙部分地区 c 发 /θ/（近似 th），拉美发 /s/。"},
+{g:"数字 · Números",w:"diez",pos:"数词",pe:"num.",gen:"无性数变化",num:"无变化；后接复数名词",pron:"DIES",m:"十",d:["九","二十","一百"],ex:"La clase empieza a las diez.",ez:"课十点开始。",c:[["diez minutos","十分钟"],["las diez","十点钟"]],t:"以 -z 结尾；西班牙发 /θ/，拉美发 /s/。"},
+{g:"数字 · Números",w:"cien",pos:"数词",pe:"num.",gen:"无性数变化",num:"无变化；名词前用 cien",pron:"SIEN",m:"一百",d:["一千","十","十一"],ex:"Cuesta cien euros.",ez:"这个要一百欧元。",c:[["cien personas","一百人"],["por cien / por ciento","百分之…"]],t:"直接在名词前用 cien；101 起变 ciento（ciento uno）。单独说「一百」用 cien。"},
+{g:"时间与日期 · Tiempo",w:"hoy",pos:"副词",pe:"adv.",gen:"无性数变化",num:"无变化",pron:"OY",m:"今天",d:["明天","昨天","现在"],ex:"Hoy es lunes.",ez:"今天是星期一。",c:[["hoy día","如今"],["de hoy en adelante","从今天起"]],t:"h 不发音；也可作阳性名词 el hoy（当下）。"},
+{g:"时间与日期 · Tiempo",w:"mañana",pos:"副词 / 名词",pe:"adv. / s. f.",gen:"阴性（名词）",num:"单数 mañana｜复数 mañanas",pron:"ma-NYA-na",m:"明天 / 早晨",d:["今天","昨天","下午"],ex:"Mañana voy a la escuela.",ez:"明天我去学校。",c:[["por la mañana","在早上"],["hasta mañana","明天见"]],t:"一词两义：作副词=明天；作阴性名词 la mañana=早晨。ñ 发 /ɲ/。"},
+{g:"时间与日期 · Tiempo",w:"ayer",pos:"副词",pe:"adv.",gen:"无性数变化",num:"无变化",pron:"a-YER",m:"昨天",d:["今天","明天","刚才"],ex:"Ayer llovió mucho.",ez:"昨天下了很大的雨。",c:[["ayer por la mañana","昨天早上"],["anteayer","前天"]],t:"常与过去时搭配；ayer 前不加介词（不说 en ayer）。"},
+{g:"时间与日期 · Tiempo",w:"día",pos:"名词",pe:"s. m.",gen:"阳性",num:"单数 día｜复数 días",pron:"DI-a",m:"天 / 白天",d:["夜晚","星期","小时"],ex:"Trabajo ocho horas al día.",ez:"我一天工作八小时。",c:[["todos los días","每天"],["buenos días","早上好"]],t:"以 -a 结尾却是阳性：el día / los días（重要例外）。重音在 dí。"},
+{g:"时间与日期 · Tiempo",w:"noche",pos:"名词",pe:"s. f.",gen:"阴性",num:"单数 noche｜复数 noches",pron:"NO-che",m:"夜晚",d:["白天","早晨","下午"],ex:"Por la noche leo un libro.",ez:"晚上我读一本书。",c:[["buenas noches","晚安"],["de noche","在夜里"]],t:"阴性：la noche / las noches；「在晚上」用 por la noche / de noche。"},
+{g:"时间与日期 · Tiempo",w:"hora",pos:"名词",pe:"s. f.",gen:"阴性",num:"单数 hora｜复数 horas",pron:"O-ra",m:"小时 / 钟点",d:["分钟","星期","秒钟"],ex:"¿Qué hora es? — Son las tres.",ez:"几点了？——三点。",c:[["en hora","准时"],["media hora","半小时"]],t:"h 不发音；阴性 la hora。问钟点用 ser：Es la una / Son las tres。"},
+{g:"时间与日期 · Tiempo",w:"semana",pos:"名词",pe:"s. f.",gen:"阴性",num:"单数 semana｜复数 semanas",pron:"se-MA-na",m:"星期 / 周",d:["月份","年份","小时"],ex:"La semana tiene siete días.",ez:"一周有七天。",c:[["la semana que viene","下周"],["fin de semana","周末"]],t:"阴性：la semana / las semanas；「每周」说 todas las semanas。"},
+{g:"时间与日期 · Tiempo",w:"mes",pos:"名词",pe:"s. m.",gen:"阳性",num:"单数 mes｜复数 meses",pron:"MES",m:"月份",d:["星期","年份","日子"],ex:"Estamos en el mes de mayo.",ez:"现在是五月。",c:[["el mes pasado","上个月"],["al mes","每月"]],t:"阳性：el mes / los meses；月份名不大写：enero, febrero..."},
+{g:"时间与日期 · Tiempo",w:"año",pos:"名词",pe:"s. m.",gen:"阳性",num:"单数 año｜复数 años",pron:"A-nyo",m:"年 / 岁",d:["月份","星期","天"],ex:"Tengo veinte años.",ez:"我二十岁。",c:[["el año que viene","明年"],["todos los años","每年"]],t:"ñ 发 /ɲ/；阳性 el año。说年龄用 tener años（不用 ser）。"},
+{g:"时间与日期 · Tiempo",w:"lunes",pos:"名词",pe:"s. m.",gen:"阳性",num:"单数 lunes｜复数 lunes（形式不变）",pron:"LU-nes",m:"星期一",d:["星期二","星期日","周末"],ex:"El lunes empiezo a trabajar.",ez:"我周一开始上班。",c:[["el lunes por la mañana","周一早上"],["los lunes","每逢周一"]],t:"以 -s 结尾，单复数同形；靠冠词区分 el lunes / los lunes。星期名不大写。"},
+{g:"食物与饮料 · Comida",w:"agua",pos:"名词",pe:"s. f.",gen:"阴性",num:"单数 agua｜复数 aguas",pron:"A-gua",m:"水",d:["牛奶","咖啡","果汁"],ex:"Un vaso de agua, por favor.",ez:"请给我一杯水。",c:[["agua fría","冷水"],["agua mineral","矿泉水"]],t:"阴性但重音在首音节，用 el：el agua fría；复数 las aguas。形容词仍用阴性 fría。"},
+{g:"食物与饮料 · Comida",w:"pan",pos:"名词",pe:"s. m.",gen:"阳性",num:"单数 pan｜复数 panes",pron:"PAN",m:"面包",d:["米饭","奶酪","蛋糕"],ex:"Compro pan todas las mañanas.",ez:"我每天早上买面包。",c:[["pan y mantequilla","面包和黄油"],["pan tostado","吐司 / 烤面包"]],t:"阳性：el pan / los panes（复数加 -es）。"},
+{g:"食物与饮料 · Comida",w:"leche",pos:"名词",pe:"s. f.",gen:"阴性",num:"单数 leche｜复数 leches",pron:"LE-che",m:"牛奶",d:["水","咖啡","果汁"],ex:"¿Quieres leche en el café?",ez:"咖啡里要加牛奶吗？",c:[["leche fría","冷牛奶"],["café con leche","牛奶咖啡"]],t:"阴性：la leche / las leches；一般作不可数名词。"},
+{g:"食物与饮料 · Comida",w:"café",pos:"名词",pe:"s. m.",gen:"阳性",num:"单数 café｜复数 cafés",pron:"ka-FE",m:"咖啡",d:["茶","牛奶","水"],ex:"Un café con leche, por favor.",ez:"请来一杯牛奶咖啡。",c:[["café solo","黑咖啡 / 意式浓缩"],["tomar un café","喝杯咖啡"]],t:"阳性：el café / los cafés；重音在最后音节，带重音符号。"},
+{g:"食物与饮料 · Comida",w:"arroz",pos:"名词",pe:"s. m.",gen:"阳性",num:"单数 arroz｜复数 arroces",pron:"a-RROS",m:"米饭",d:["面包","面条","土豆"],ex:"El arroz está muy bueno.",ez:"这米饭很好吃。",c:[["arroz blanco","白米饭"],["paella de arroz","西班牙海鲜饭"]],t:"以 -z 结尾，复数变 -ces：arroces。rr 需发颤音。"},
+{g:"食物与饮料 · Comida",w:"carne",pos:"名词",pe:"s. f.",gen:"阴性",num:"单数 carne｜复数 carnes",pron:"CAR-ne",m:"肉",d:["鱼","蔬菜","面包"],ex:"No como carne.",ez:"我不吃肉。",c:[["carne de vaca","牛肉"],["carne picada","肉末"]],t:"阴性：la carne / las carnes；区分 pez（活鱼）/ pescado（鱼肉）。"},
+{g:"食物与饮料 · Comida",w:"pescado",pos:"名词",pe:"s. m.",gen:"阳性",num:"单数 pescado｜复数 pescados",pron:"pes-KA-do",m:"鱼 / 鱼肉",d:["肉","鸡肉","虾"],ex:"Hoy hay pescado de primero.",ez:"今天第一道菜是鱼。",c:[["pescado fresco","鲜鱼"],["pescado a la plancha","铁板煎鱼"]],t:"阳性；指食用的鱼用 pescado，指活鱼用 pez（el pez / los peces）。"},
+{g:"食物与饮料 · Comida",w:"fruta",pos:"名词",pe:"s. f.",gen:"阴性",num:"单数 fruta｜复数 frutas",pron:"FRU-ta",m:"水果",d:["蔬菜","面包","甜点"],ex:"La fruta es buena para la salud.",ez:"水果对健康有益。",c:[["fruta fresca","鲜果"],["zumo de fruta","果汁"]],t:"阴性：la fruta / las frutas；拉美说 jugo 而非 zumo。"},
+{g:"食物与饮料 · Comida",w:"manzana",pos:"名词",pe:"s. f.",gen:"阴性",num:"单数 manzana｜复数 manzanas",pron:"man-SA-na",m:"苹果",d:["橙子","香蕉","梨"],ex:"Como una manzana al día.",ez:"我每天吃一个苹果。",c:[["manzana roja","红苹果"],["tarta de manzana","苹果派"]],t:"阴性：la manzana / las manzanas；同形词还有「街区」之义。"},
+{g:"食物与饮料 · Comida",w:"queso",pos:"名词",pe:"s. m.",gen:"阳性",num:"单数 queso｜复数 quesos",pron:"KE-so",m:"奶酪",d:["黄油","面包","牛奶"],ex:"El queso español es famoso.",ez:"西班牙奶酪很有名。",c:[["queso rallado","奶酪碎"],["bocadillo de queso","奶酪三明治"]],t:"阳性：el queso / los quesos；que 中的 u 不发音。"},
+{g:"食物与饮料 · Comida",w:"comida",pos:"名词",pe:"s. f.",gen:"阴性",num:"单数 comida｜复数 comidas",pron:"ko-MI-da",m:"食物 / 一餐 / 午餐",d:["饮料","早餐","晚餐"],ex:"La comida está lista.",ez:"饭做好了。",c:[["la comida del mediodía","午餐"],["comida rápida","快餐"]],t:"阴性；在西班牙常特指「午餐」，早餐 desayuno，晚餐 cena。"},
+{g:"场所与城市 · Lugares",w:"casa",pos:"名词",pe:"s. f.",gen:"阴性",num:"单数 casa｜复数 casas",pron:"KA-sa",m:"房子 / 家",d:["学校","街道","商店"],ex:"Voy a casa a las seis.",ez:"我六点回家。",c:[["en casa","在家"],["casa de campo","乡间别墅"]],t:"阴性：la casa / las casas；「回家 / 在家」常省略冠词：a casa, en casa。"},
+{g:"场所与城市 · Lugares",w:"escuela",pos:"名词",pe:"s. f.",gen:"阴性",num:"单数 escuela｜复数 escuelas",pron:"es-KUE-la",m:"学校",d:["医院","大学","图书馆"],ex:"Los niños van a la escuela.",ez:"孩子们去上学。",c:[["escuela primaria","小学"],["ir a la escuela","上学"]],t:"阴性：la escuela / las escuelas；esc- 前需加 e，不能说 scuela。"},
+{g:"场所与城市 · Lugares",w:"hospital",pos:"名词",pe:"s. m.",gen:"阳性",num:"单数 hospital｜复数 hospitales",pron:"os-pi-TAL",m:"医院",d:["学校","药店","诊所"],ex:"Mi madre trabaja en un hospital.",ez:"我妈妈在医院工作。",c:[["ir al hospital","去医院"],["hospital público","公立医院"]],t:"阳性：el hospital / los hospitales；h 不发音，重音在最后音节。"},
+{g:"场所与城市 · Lugares",w:"calle",pos:"名词",pe:"s. f.",gen:"阴性",num:"单数 calle｜复数 calles",pron:"KA-lle",m:"街道",d:["城市","广场","房子"],ex:"Vivo en la calle Mayor.",ez:"我住在马约尔街。",c:[["por la calle","在街上"],["cruzar la calle","过马路"]],t:"阴性：la calle / las calles；ll 在多数地区发 /ʝ/（近似「耶」）。"},
+{g:"场所与城市 · Lugares",w:"ciudad",pos:"名词",pe:"s. f.",gen:"阴性",num:"单数 ciudad｜复数 ciudades",pron:"siu-DAD",m:"城市",d:["村庄","国家","街道"],ex:"Madrid es una ciudad grande.",ez:"马德里是座大城市。",c:[["el centro de la ciudad","市中心"],["ciudad natal","故乡 / 出生地"]],t:"阴性：la ciudad / las ciudades；重音在最后音节，带重音符号。"},
+{g:"场所与城市 · Lugares",w:"tienda",pos:"名词",pe:"s. f.",gen:"阴性",num:"单数 tienda｜复数 tiendas",pron:"TIEN-da",m:"商店",d:["市场","餐厅","超市"],ex:"La tienda abre a las nueve.",ez:"商店九点开门。",c:[["tienda de ropa","服装店"],["ir de tiendas","逛街 / 购物"]],t:"阴性：la tienda / las tiendas；重音在 tien。"},
+{g:"场所与城市 · Lugares",w:"restaurante",pos:"名词",pe:"s. m.",gen:"阳性",num:"单数 restaurante｜复数 restaurantes",pron:"res-tau-RAN-te",m:"餐厅",d:["咖啡馆","酒店","食堂"],ex:"Cenamos en un restaurante.",ez:"我们在一家餐厅吃晚饭。",c:[["restaurante chino","中餐馆"],["reservar mesa en un restaurante","订餐厅位子"]],t:"阳性：el restaurante / los restaurantes。"},
+{g:"场所与城市 · Lugares",w:"baño",pos:"名词",pe:"s. m.",gen:"阳性",num:"单数 baño｜复数 baños",pron:"BA-nyo",m:"卫生间 / 浴室",d:["厨房","卧室","客厅"],ex:"¿Dónde está el baño, por favor?",ez:"请问洗手间在哪儿？",c:[["ir al baño","上厕所"],["cuarto de baño","浴室"]],t:"阳性：el baño / los baños；ñ 发 /ɲ/。问路高频词。"},
+{g:"场所与城市 · Lugares",w:"puerta",pos:"名词",pe:"s. f.",gen:"阴性",num:"单数 puerta｜复数 puertas",pron:"PUER-ta",m:"门",d:["窗户","墙","楼梯"],ex:"Cierra la puerta, por favor.",ez:"请把门关上。",c:[["abrir la puerta","开门"],["llamar a la puerta","敲门"]],t:"阴性：la puerta / las puertas；指「门板」，入口也可用 entrada。"},
+{g:"场所与城市 · Lugares",w:"ventana",pos:"名词",pe:"s. f.",gen:"阴性",num:"单数 ventana｜复数 ventanas",pron:"ven-TA-na",m:"窗户",d:["门","阳台","屋顶"],ex:"Abre la ventana, hace calor.",ez:"把窗户打开，天热。",c:[["por la ventana","从窗户"],["cerrar la ventana","关窗"]],t:"阴性：la ventana / las ventanas。"},
+{g:"日常物品 · Objetos",w:"libro",pos:"名词",pe:"s. m.",gen:"阳性",num:"单数 libro｜复数 libros",pron:"LI-bro",m:"书",d:["本子","报纸","杂志"],ex:"Estoy leyendo un libro.",ez:"我在读一本书。",c:[["libro de texto","课本"],["leer un libro","读书"]],t:"阳性：el libro / los libros；重音在第一个音节。"},
+{g:"日常物品 · Objetos",w:"mesa",pos:"名词",pe:"s. f.",gen:"阴性",num:"单数 mesa｜复数 mesas",pron:"ME-sa",m:"桌子",d:["椅子","床","柜子"],ex:"Pon el pan en la mesa.",ez:"把面包放桌上。",c:[["sentarse a la mesa","入座"],["mesa y silla","桌椅"]],t:"阴性：la mesa / las mesas；「上桌吃饭」用 a la mesa。"},
+{g:"日常物品 · Objetos",w:"silla",pos:"名词",pe:"s. f.",gen:"阴性",num:"单数 silla｜复数 sillas",pron:"SI-lla",m:"椅子",d:["桌子","沙发","凳子"],ex:"Siéntate en esa silla.",ez:"坐那把椅子上吧。",c:[["una silla cómoda","一把舒服的椅子"],["silla de ruedas","轮椅"]],t:"阴性：la silla / las sillas；ll 发 /ʝ/ 或 /ʎ/。"},
+{g:"日常物品 · Objetos",w:"coche",pos:"名词",pe:"s. m.",gen:"阳性",num:"单数 coche｜复数 coches",pron:"KO-che",m:"汽车",d:["自行车","公交车","火车"],ex:"Mi coche es pequeño.",ez:"我的车很小。",c:[["ir en coche","开车去"],["coche nuevo","新车"]],t:"阳性：el coche / los coches；拉美更常用 carro / auto。"},
+{g:"日常物品 · Objetos",w:"teléfono",pos:"名词",pe:"s. m.",gen:"阳性",num:"单数 teléfono｜复数 teléfonos",pron:"te-LE-fo-no",m:"电话 / 手机",d:["电脑","电视","收音机"],ex:"¿Cuál es tu número de teléfono?",ez:"你的电话号码是多少？",c:[["por teléfono","通过电话"],["llamar por teléfono","打电话"]],t:"阳性：el teléfono / los teléfonos；重音在 lé，带重音符号。"},
+{g:"日常物品 · Objetos",w:"dinero",pos:"名词",pe:"s. m.",gen:"阳性",num:"单数 dinero（一般不用复数）",pron:"di-NE-ro",m:"钱",d:["银行卡","价格","礼物"],ex:"No tengo dinero hoy.",ez:"我今天没带钱。",c:[["ganar dinero","挣钱"],["ahorrar dinero","存钱"]],t:"阳性不可数名词：el dinero；不说「un dinero」表示一笔钱。"},
+{g:"日常物品 · Objetos",w:"ropa",pos:"名词",pe:"s. f.",gen:"阴性",num:"单数 ropa（集合名词，常用单数）",pron:"RO-pa",m:"衣服",d:["鞋子","帽子","包"],ex:"Me gusta tu ropa.",ez:"我喜欢你的衣服。",c:[["ropa nueva","新衣服"],["lavar la ropa","洗衣服"]],t:"阴性集合名词：la ropa 用单数动词（La ropa está limpia）。"},
+{g:"日常物品 · Objetos",w:"zapato",pos:"名词",pe:"s. m.",gen:"阳性",num:"单数 zapato｜复数 zapatos",pron:"sa-PA-to",m:"鞋子",d:["袜子","裤子","手套"],ex:"Estos zapatos son muy cómodos.",ez:"这双鞋很舒服。",c:[["zapatos de deporte","运动鞋"],["ponerse los zapatos","穿鞋"]],t:"阳性：el zapato / los zapatos；说「一双鞋」通常用复数或 un par de zapatos。"},
+{g:"动物与自然 · Naturaleza",w:"perro",pos:"名词",pe:"s. m.",gen:"阳性",num:"单数 perro｜复数 perros（阴性 perra/perras）",pron:"PE-rro",m:"狗",d:["猫","鸟","马"],ex:"Mi perro se llama Toby.",ez:"我的狗叫托比。",c:[["perro pequeño","小狗"],["sacar al perro","遛狗"]],t:"rr 必须发颤音；区别于单 r 的 pero（但是）。"},
+{g:"动物与自然 · Naturaleza",w:"gato",pos:"名词",pe:"s. m.",gen:"阳性",num:"单数 gato｜复数 gatos（阴性 gata/gatas）",pron:"GA-to",m:"猫",d:["狗","兔子","鱼"],ex:"El gato duerme en la silla.",ez:"猫在椅子上睡觉。",c:[["gato negro","黑猫"],["tener gato","养猫"]],t:"阳性：el gato / los gatos；g 在 a/o/u 前发 /g/。"},
+{g:"动物与自然 · Naturaleza",w:"sol",pos:"名词",pe:"s. m.",gen:"阳性",num:"单数 sol｜复数 soles",pron:"SOL",m:"太阳 / 阳光",d:["月亮","雨","风"],ex:"Hoy hace mucho sol.",ez:"今天阳光很好。",c:[["hacer sol","出太阳"],["tomar el sol","晒太阳"]],t:"阳性：el sol / los soles；说天气用动词 hacer（Hace sol）。"},
+{g:"动物与自然 · Naturaleza",w:"lluvia",pos:"名词",pe:"s. f.",gen:"阴性",num:"单数 lluvia｜复数 lluvias",pron:"LLU-via",m:"雨",d:["雪","风","云"],ex:"La lluvia no para.",ez:"雨下个不停。",c:[["día de lluvia","雨天"],["bajo la lluvia","在雨中"]],t:"阴性：la lluvia / las lluvias；动词 llover（下雨），ll 发 /ʝ/ 或 /ʎ/。"},
+{g:"高频动词 · Verbos",w:"ser",pos:"动词",pe:"v. intr.",gen:"无（动词不变性数）",num:"无（按人称变位）",pron:"SER",m:"是（身份 / 本质）",d:["在（位置）","有","做"],ex:"Soy estudiante de español.",ez:"我是学西班牙语的学生。",c:[["ser de...","来自…"],["ser profesor","当老师"]],t:"不规则变位：soy, eres, es, somos, sois, son。用于身份、国籍、职业、本质特征。"},
+{g:"高频动词 · Verbos",w:"estar",pos:"动词",pe:"v. intr.",gen:"无（动词不变性数）",num:"无（按人称变位）",pron:"es-TAR",m:"在 / 处于（状态、位置）",d:["是（身份）","有","去"],ex:"Estoy en casa.",ez:"我在家。",c:[["estar bien / mal","状态好 / 不好"],["estar en...","位于…"]],t:"不规则：estoy, estás, está, estamos, estáis, están。用于位置和临时状态，与 ser 分工。"},
+{g:"高频动词 · Verbos",w:"tener",pos:"动词",pe:"v. tr.",gen:"无（动词不变性数）",num:"无（按人称变位）",pron:"te-NER",m:"有 / 拥有",d:["是","在","要"],ex:"Tengo dos hermanos.",ez:"我有两个兄弟。",c:[["tener ... años","…岁"],["tener hambre / sed","饿 / 渴"]],t:"不规则：tengo, tienes, tiene, tenemos, tenéis, tienen。西语用 tener 表年龄、饥饿、冷热。"},
+{g:"高频动词 · Verbos",w:"hablar",pos:"动词",pe:"v. intr./tr.",gen:"无（动词不变性数）",num:"无（按人称变位）",pron:"a-BLAR",m:"说 / 讲（语言）",d:["听","读","写"],ex:"Hablo un poco de español.",ez:"我会说一点西班牙语。",c:[["hablar español","说西语"],["hablar con alguien","和某人说话"]],t:"规则 -ar 动词：hablo, hablas, habla, hablamos, habláis, hablan。h 不发音。"},
+{g:"高频动词 · Verbos",w:"comer",pos:"动词",pe:"v. tr./intr.",gen:"无（动词不变性数）",num:"无（按人称变位）",pron:"ko-MER",m:"吃",d:["喝","做饭","买"],ex:"Comemos a las dos.",ez:"我们两点吃饭。",c:[["comer fuera","在外就餐"],["comer algo","吃点东西"]],t:"规则 -er 动词：como, comes, come, comemos, coméis, comen。"},
+{g:"高频动词 · Verbos",w:"beber",pos:"动词",pe:"v. tr./intr.",gen:"无（动词不变性数）",num:"无（按人称变位）",pron:"be-BER",m:"喝",d:["吃","倒","煮"],ex:"Bebo agua todos los días.",ez:"我每天喝水。",c:[["beber agua","喝水"],["beber café","喝咖啡"]],t:"规则 -er 动词：bebo, bebes, bebe, bebemos, bebéis, beben；口语也常用 tomar。"},
+{g:"高频动词 · Verbos",w:"vivir",pos:"动词",pe:"v. intr.",gen:"无（动词不变性数）",num:"无（按人称变位）",pron:"bi-VIR",m:"住 / 生活",d:["工作","旅行","离开"],ex:"Vivo en Hainan.",ez:"我住在海南。",c:[["vivir en...","住在…"],["vivir bien","生活得好"]],t:"规则 -ir 动词：vivo, vives, vive, vivimos, vivís, viven。v 发近似 /b/。"},
+{g:"高频动词 · Verbos",w:"trabajar",pos:"动词",pe:"v. intr.",gen:"无（动词不变性数）",num:"无（按人称变位）",pron:"tra-ba-JAR",m:"工作",d:["学习","休息","睡觉"],ex:"Trabajo en un banco.",ez:"我在银行工作。",c:[["trabajar de...","做…工作"],["trabajar mucho","努力工作"]],t:"规则 -ar 动词；j 发喉音 /x/。名词 el trabajo（工作）。"},
+{g:"高频动词 · Verbos",w:"estudiar",pos:"动词",pe:"v. tr./intr.",gen:"无（动词不变性数）",num:"无（按人称变位）",pron:"es-tu-DIAR",m:"学习",d:["教","工作","复习"],ex:"Estudio español por la noche.",ez:"我晚上学西班牙语。",c:[["estudiar para el examen","备考"],["estudiar en la universidad","上大学"]],t:"规则 -ar 动词：estudio, estudias, estudia...；与 aprender（学会）略有区别。"},
+{g:"高频动词 · Verbos",w:"ir",pos:"动词",pe:"v. intr.",gen:"无（动词不变性数）",num:"无（按人称变位）",pron:"IR",m:"去",d:["来","回","停"],ex:"Voy a la escuela en coche.",ez:"我开车去学校。",c:[["ir a...","去…"],["ir a + 动词原形","将要做…"]],t:"高度不规则：voy, vas, va, vamos, vais, van。ir a + 原形动词是 A1 最常用的将来表达。"},
+{g:"高频动词 · Verbos",w:"hacer",pos:"动词",pe:"v. tr.",gen:"无（动词不变性数）",num:"无（按人称变位）",pron:"a-SER",m:"做 / 制作",d:["说","给","拿"],ex:"¿Qué haces?",ez:"你在做什么？",c:[["hacer la comida","做饭"],["hacer preguntas","提问"]],t:"仅 yo 不规则：hago, haces, hace, hacemos, hacéis, hacen。h 不发音。"},
+{g:"高频动词 · Verbos",w:"querer",pos:"动词",pe:"v. tr.",gen:"无（动词不变性数）",num:"无（按人称变位）",pron:"ke-RER",m:"想要 / 爱",d:["需要","能够","讨厌"],ex:"Quiero un café, por favor.",ez:"我想要一杯咖啡，谢谢。",c:[["querer + 名词","想要…"],["querer a alguien","爱某人"]],t:"词干变化 e→ie：quiero, quieres, quiere, queremos, queréis, quieren。querer a + 人 表「爱」。"},
+{g:"高频动词 · Verbos",w:"poder",pos:"动词",pe:"v. tr./aux.",gen:"无（动词不变性数）",num:"无（按人称变位）",pron:"po-DER",m:"能够 / 可以",d:["想要","必须","应该"],ex:"¿Puedes ayudarme?",ez:"你能帮我一下吗？",c:[["poder + 动词原形","能够做…"],["no poder","不能"]],t:"词干变化 o→ue：puedo, puedes, puede, podemos, podéis, pueden。后接动词原形。"},
+{g:"高频动词 · Verbos",w:"gustar",pos:"动词",pe:"v. intr.",gen:"无（动词不变性数）",num:"只有 gusta / gustan 两种形式",pron:"gus-TAR",m:"使…喜欢 / 喜欢",d:["讨厌","需要","想要"],ex:"Me gusta el café.",ez:"我喜欢咖啡。",c:[["me gusta + 单数","我喜欢（单个）"],["me gustan + 复数","我喜欢（多个）"]],t:"结构特殊：用 me / te / le / nos / os / les + gusta(n)，真正主语是「被喜欢的东西」。"},
+{g:"形容词 · Adjetivos",w:"bueno",pos:"形容词",pe:"adj.",gen:"阳性 bueno / 阴性 buena",num:"单数 bueno｜复数 buenos（buena/buenas）",pron:"BUE-no",m:"好的",d:["坏的","大的","旧的"],ex:"Este libro es muy bueno.",ez:"这本书很好。",c:[["buen día","好日子（短尾）"],["estar bueno","好吃 / 身体好"]],t:"在阳性单数名词前短尾为 buen（un buen libro）。ser bueno=品质好；estar bueno=好吃 / 气色好。"},
+{g:"形容词 · Adjetivos",w:"grande",pos:"形容词",pe:"adj.",gen:"阴阳性同形 grande",num:"单数 grande｜复数 grandes",pron:"GRAN-de",m:"大的",d:["小的","新的","好的"],ex:"Vivimos en una casa grande.",ez:"我们住在一栋大房子里。",c:[["una ciudad grande","大城市"],["gran ciudad","伟大的城市"]],t:"阴阳性同形，只变数：grande / grandes；在单数名词前短尾为 gran，且含义可变为「伟大的」。"},
+{g:"形容词 · Adjetivos",w:"pequeño",pos:"形容词",pe:"adj.",gen:"阳性 pequeño / 阴性 pequeña",num:"单数 pequeño｜复数 pequeños（pequeña/pequeñas）",pron:"pe-KE-nyo",m:"小的",d:["大的","高的","长的"],ex:"Tengo un piso pequeño.",ez:"我有一间小公寓。",c:[["un niño pequeño","小男孩"],["de pequeño","小时候"]],t:"四形变化：pequeño / pequeña / pequeños / pequeñas；ñ 发 /ɲ/。"},
+{g:"形容词 · Adjetivos",w:"nuevo",pos:"形容词",pe:"adj.",gen:"阳性 nuevo / 阴性 nueva",num:"单数 nuevo｜复数 nuevos（nueva/nuevas）",pron:"NUE-vo",m:"新的",d:["旧的","大的","便宜的"],ex:"Mi coche es nuevo.",ez:"我的车是新的。",c:[["Año Nuevo","新年"],["de nuevo","再次 / 重新"]],t:"四形变化：nuevo / nueva / nuevos / nuevas；反义词 viejo。"},
+{g:"形容词 · Adjetivos",w:"bonito",pos:"形容词",pe:"adj.",gen:"阳性 bonito / 阴性 bonita",num:"单数 bonito｜复数 bonitos（bonita/bonitas）",pron:"bo-NI-to",m:"漂亮的 / 好看的",d:["丑的","贵的","大的"],ex:"¡Qué vestido tan bonito!",ez:"这条裙子真漂亮！",c:[["un pueblo bonito","美丽的小镇"],["verse bonito","看起来好看"]],t:"四形变化；近义词 guapo（多形容人）、hermoso。拉美也常用 lindo。"},
+{g:"形容词 · Adjetivos",w:"feliz",pos:"形容词",pe:"adj.",gen:"阴阳性同形 feliz",num:"单数 feliz｜复数 felices",pron:"fe-LIS",m:"开心的 / 幸福的",d:["难过的","生气的","累的"],ex:"Estoy muy feliz hoy.",ez:"我今天很开心。",c:[["ser feliz","过得幸福"],["Cumpleaños feliz","生日快乐"]],t:"阴阳性同形；以 -z 结尾，复数变 -ces：felices。ser feliz=长期幸福，estar feliz=此刻开心。"},
+{g:"副词与介词 · Otras palabras",w:"mucho",pos:"形容词 / 副词",pe:"adj./adv.",gen:"阳性 mucho / 阴性 mucha",num:"单数 mucho｜复数 muchos（mucha/muchas）",pron:"MU-cho",m:"很多 / 非常",d:["很少","一点","没有"],ex:"Hay mucha gente en la calle.",ez:"街上有很多人。",c:[["mucho dinero","很多钱"],["muchas gracias","非常感谢"]],t:"作形容词须与名词性数一致（muchas gracias）；作副词不变化（Trabajo mucho）。"},
+{g:"副词与介词 · Otras palabras",w:"poco",pos:"形容词 / 副词",pe:"adj./adv.",gen:"阳性 poco / 阴性 poca",num:"单数 poco｜复数 pocos（poca/pocas）",pron:"PO-co",m:"少量的 / 一点",d:["很多","全部","一半"],ex:"Tengo poco tiempo.",ez:"我时间不多。",c:[["un poco de...","一点儿…"],["poco a poco","慢慢地 / 渐渐地"]],t:"四形变化：poco/poca/pocos/pocas；un poco de + 名词（un poco de agua）。"},
+{g:"副词与介词 · Otras palabras",w:"muy",pos:"副词",pe:"adv.",gen:"无性数变化",num:"无变化",pron:"MUI",m:"很 / 非常",d:["一点","几乎不","太多"],ex:"El café está muy caliente.",ez:"咖啡很烫。",c:[["muy bien","很好"],["muy + 形容词","非常…"]],t:"只修饰形容词 / 副词，不变化（muy grande）；修饰名词或动词用 mucho。"},
+{g:"副词与介词 · Otras palabras",w:"también",pos:"副词",pe:"adv.",gen:"无性数变化",num:"无变化",pron:"tam-BIEN",m:"也 / 同样",d:["也不","只","不"],ex:"Yo también quiero ir.",ez:"我也想去。",c:[["yo también","我也是"],["no... tampoco","也不"]],t:"用于肯定句；否定句对应词是 tampoco。带重音符号。"},
+{g:"副词与介词 · Otras palabras",w:"siempre",pos:"副词",pe:"adv.",gen:"无性数变化",num:"无变化",pron:"SIEM-pre",m:"总是 / 一直",d:["从不","有时","偶尔"],ex:"Siempre desayuno a las siete.",ez:"我总是七点吃早饭。",c:[["siempre que...","每当…"],["para siempre","永远"]],t:"频率副词，常与现在时搭配表习惯；反义词 nunca。"},
+{g:"副词与介词 · Otras palabras",w:"nunca",pos:"副词",pe:"adv.",gen:"无性数变化",num:"无变化",pron:"NUN-ca",m:"从不 / 永不",d:["总是","经常","马上"],ex:"Nunca bebo café por la noche.",ez:"我晚上从不喝咖啡。",c:[["casi nunca","几乎不"],["nunca más","再也不"]],t:"放动词前即可否定（Nunca voy）；也可与 no 构成双重否定 no... nunca。"},
+{g:"副词与介词 · Otras palabras",w:"ahora",pos:"副词",pe:"adv.",gen:"无性数变化",num:"无变化",pron:"a-O-ra",m:"现在",d:["刚才","以后","昨天"],ex:"Ahora estoy trabajando.",ez:"我现在正在工作。",c:[["ahora mismo","马上 / 立刻"],["desde ahora","从现在起"]],t:"h 不发音；常与 estar + 副动词（正在做）搭配。"},
+{g:"副词与介词 · Otras palabras",w:"aquí",pos:"副词",pe:"adv.",gen:"无性数变化",num:"无变化",pron:"a-KI",m:"这里",d:["那里","那边","哪里"],ex:"Aquí hace mucho calor.",ez:"这里很热。",c:[["aquí y ahora","此时此地"],["por aquí","这边 / 这附近"]],t:"近指 aquí / 中指 ahí / 远指 allí；带重音符号。"},
+{g:"副词与介词 · Otras palabras",w:"con",pos:"介词",pe:"prep.",gen:"无性数变化",num:"无变化",pron:"KON",m:"和…一起 / 带有",d:["为了","从","没有"],ex:"Voy al cine con mis amigos.",ez:"我和朋友去看电影。",c:[["con leche","加牛奶"],["café con azúcar","加糖咖啡"]],t:"特殊形式：con + mí = conmigo，con + ti = contigo，con + sí = consigo。"},
+{g:"副词与介词 · Otras palabras",w:"para",pos:"介词",pe:"prep.",gen:"无性数变化",num:"无变化",pron:"PA-ra",m:"为了 / 给 / 去往",d:["因为","通过","在…之后"],ex:"Este regalo es para ti.",ez:"这份礼物是给你的。",c:[["para + 人","给… / 为…"],["para + 动词原形","为了做…"]],t:"表目的、对象、方向；与 por（原因 / 经由 / 交换）是 A1 最易混的一对介词。"},
+{g:"身体与健康 · Cuerpo",w:"cabeza",pos:"名词",pe:"s. f.",gen:"阴性",num:"单数 la cabeza｜复数 las cabezas",pron:"ka-BE-sa",m:"头",d:["手","脚","眼睛"],ex:"Me duele la cabeza.",ez:"我头疼。",c:[["doler la cabeza","头疼"],["de la cabeza a los pies","从头到脚"]],t:"阴性；说「头疼」用 doler：me duele la cabeza。"},
+{g:"身体与健康 · Cuerpo",w:"mano",pos:"名词",pe:"s. f.",gen:"阴性",num:"单数 la mano｜复数 las manos",pron:"MA-no",m:"手",d:["脚","胳膊","手指"],ex:"Lávate las manos, por favor.",ez:"请洗手。",c:[["dar la mano","握手"],["en la mano","在手里"]],t:"以 -o 结尾却是阴性：la mano，重要例外。"},
+{g:"身体与健康 · Cuerpo",w:"pie",pos:"名词",pe:"s. m.",gen:"阳性",num:"单数 el pie｜复数 los pies",pron:"PIE",m:"脚",d:["手","腿","胳膊"],ex:"Me duelen los pies.",ez:"我脚疼。",c:[["a pie","步行"],["de pie","站着"]],t:"复数 pies 不规则；a pie 前不加冠词。"},
+{g:"身体与健康 · Cuerpo",w:"ojo",pos:"名词",pe:"s. m.",gen:"阳性",num:"单数 el ojo｜复数 los ojos",pron:"O-jo",m:"眼睛",d:["耳朵","鼻子","嘴"],ex:"Tiene los ojos azules.",ez:"他有蓝色的眼睛。",c:[["ojo con...","小心…"],["a los ojos","直视"]],t:"j 发喉音 /x/；说眼睛颜色常用复数 los ojos。"},
+{g:"身体与健康 · Cuerpo",w:"boca",pos:"名词",pe:"s. f.",gen:"阴性",num:"单数 la boca｜复数 las bocas",pron:"BO-ka",m:"嘴",d:["鼻子","耳朵","脸"],ex:"Abre la boca, por favor.",ez:"请张开嘴。",c:[["de boca en boca","口口相传"],["en boca de todos","人人都在议论"]],t:"阴性；说「张嘴」用 abrir la boca。"},
+{g:"身体与健康 · Cuerpo",w:"nariz",pos:"名词",pe:"s. f.",gen:"阴性",num:"单数 la nariz｜复数 las narices",pron:"na-RIS",m:"鼻子",d:["嘴","眼睛","耳朵"],ex:"Me duele la nariz.",ez:"我鼻子疼。",c:[["sonarse la nariz","擤鼻涕"],["delante de las narices","就在眼皮底下"]],t:"阴性；以 -z 结尾，复数变 -ces：narices。"},
+{g:"身体与健康 · Cuerpo",w:"oreja",pos:"名词",pe:"s. f.",gen:"阴性",num:"单数 la oreja｜复数 las orejas",pron:"o-RE-ja",m:"耳朵",d:["眼睛","鼻子","嘴"],ex:"Me duelen las orejas.",ez:"我耳朵疼。",c:[["tapar las orejas","捂住耳朵"],["aguzar las orejas","竖起耳朵听"]],t:"阴性；外耳用 oreja，听力用 oído。"},
+{g:"身体与健康 · Cuerpo",w:"brazo",pos:"名词",pe:"s. m.",gen:"阳性",num:"单数 el brazo｜复数 los brazos",pron:"BRA-so",m:"胳膊",d:["腿","手","脚"],ex:"Levanta los brazos.",ez:"举起手臂。",c:[["tomar del brazo","挽着手臂"],["de brazos cruzados","抱着胳膊 / 袖手旁观"]],t:"阳性；z 在 e/i 前发 /θ/ 或 /s/。"},
+{g:"身体与健康 · Cuerpo",w:"pierna",pos:"名词",pe:"s. f.",gen:"阴性",num:"单数 la pierna｜复数 las piernas",pron:"PIER-na",m:"腿",d:["胳膊","脚","手"],ex:"Me duele la pierna derecha.",ez:"我右腿疼。",c:[["cruzar las piernas","翘二郎腿"],["romperse una pierna","摔断腿"]],t:"阴性；重音在 pier。"},
+{g:"身体与健康 · Cuerpo",w:"dedo",pos:"名词",pe:"s. m.",gen:"阳性",num:"单数 el dedo｜复数 los dedos",pron:"DE-do",m:"手指 / 脚趾",d:["手","脚","胳膊"],ex:"Me he cortado el dedo.",ez:"我切到手指了。",c:[["dedo del pie","脚趾"],["no mover un dedo","一根手指都不动 / 不帮忙"]],t:"阳性；手指和脚趾都用 dedo，脚趾说 dedo del pie。"},
+{g:"身体与健康 · Cuerpo",w:"pelo",pos:"名词",pe:"s. m.",gen:"阳性",num:"单数 el pelo｜复数 los pelos",pron:"PE-lo",m:"头发 / 毛发",d:["头","脸","手"],ex:"Tiene el pelo largo y negro.",ez:"她留着又长又黑的头发。",c:[["tomar el pelo a alguien","开某人玩笑"],["con el pelo suelto","披着头发"]],t:"阳性；「留长发」说 tener el pelo largo。"},
+{g:"身体与健康 · Cuerpo",w:"cara",pos:"名词",pe:"s. f.",gen:"阴性",num:"单数 la cara｜复数 las caras",pron:"KA-ra",m:"脸",d:["头","嘴","眼睛"],ex:"Tienes buena cara hoy.",ez:"你今天气色不错。",c:[["cara a cara","面对面"],["poner buena cara","摆出好脸色"]],t:"阴性；「洗脸」说 lavarse la cara。"},
+{g:"衣服与颜色 · Ropa",w:"camisa",pos:"名词",pe:"s. f.",gen:"阴性",num:"单数 la camisa｜复数 las camisas",pron:"ka-MI-sa",m:"衬衫",d:["裤子","裙子","外套"],ex:"Lleva una camisa blanca.",ez:"他穿着一件白衬衫。",c:[["camisa de manga corta","短袖衬衫"],["ponerse la camisa","穿上衬衫"]],t:"阴性；「穿」衣服用 llevar 或 ponerse。"},
+{g:"衣服与颜色 · Ropa",w:"pantalón",pos:"名词",pe:"s. m.",gen:"阳性",num:"单数 el pantalón｜复数 los pantalones（常用复数）",pron:"pan-ta-LON",m:"裤子",d:["衬衫","裙子","鞋"],ex:"Estos pantalones son nuevos.",ez:"这条裤子是新的。",c:[["pantalón corto","短裤"],["pantalones vaqueros","牛仔裤"]],t:"阳性；说一条裤子通常用复数 los pantalones。"},
+{g:"衣服与颜色 · Ropa",w:"vestido",pos:"名词",pe:"s. m.",gen:"阳性",num:"单数 el vestido｜复数 los vestidos",pron:"ves-TI-do",m:"连衣裙",d:["衬衫","裤子","帽子"],ex:"Lleva un vestido rojo.",ez:"她穿着一条红裙子。",c:[["vestido de fiesta","礼服"],["vestido de novia","婚纱"]],t:"阳性；注意与 falda（半身裙）区分。"},
+{g:"衣服与颜色 · Ropa",w:"falda",pos:"名词",pe:"s. f.",gen:"阴性",num:"单数 la falda｜复数 las faldas",pron:"FAL-da",m:"半身裙",d:["衬衫","裤子","大衣"],ex:"La falda es muy bonita.",ez:"这条裙子很漂亮。",c:[["falda larga","长裙"],["falda corta","短裙"]],t:"阴性；falda 是半身裙，vestido 是连衣裙。"},
+{g:"衣服与颜色 · Ropa",w:"abrigo",pos:"名词",pe:"s. m.",gen:"阳性",num:"单数 el abrigo｜复数 los abrigos",pron:"a-BRI-go",m:"大衣 / 外套",d:["衬衫","裤子","帽子"],ex:"Hace frío, ponte el abrigo.",ez:"天冷了，穿上大衣。",c:[["abrigo de invierno","冬大衣"],["ponerse el abrigo","穿上大衣"]],t:"阳性；动词 abrigar 意为「给…保暖」。"},
+{g:"衣服与颜色 · Ropa",w:"sombrero",pos:"名词",pe:"s. m.",gen:"阳性",num:"单数 el sombrero｜复数 los sombreros",pron:"som-BRE-ro",m:"帽子",d:["鞋","袜子","包"],ex:"Lleva un sombrero negro.",ez:"他戴着一顶黑帽子。",c:[["sombrero de paja","草帽"],["quitarse el sombrero","脱帽致敬"]],t:"阳性；戴帽子用 llevar 或 ponerse。"},
+{g:"衣服与颜色 · Ropa",w:"calcetín",pos:"名词",pe:"s. m.",gen:"阳性",num:"单数 el calcetín｜复数 los calcetines",pron:"kal-se-TIN",m:"袜子",d:["鞋","裤子","手套"],ex:"Necesito calcetines limpios.",ez:"我需要干净的袜子。",c:[["un par de calcetines","一双袜子"],["calcetines de deporte","运动袜"]],t:"阳性；通常成双出现，用复数。"},
+{g:"衣服与颜色 · Ropa",w:"bolso",pos:"名词",pe:"s. m.",gen:"阳性",num:"单数 el bolso｜复数 los bolsos",pron:"BOL-so",m:"包 / 手提包",d:["鞋","帽子","眼镜"],ex:"Mi bolso es pequeño pero práctico.",ez:"我的包小但实用。",c:[["bolso de mano","手包"],["llevar el bolso","挎着包"]],t:"阳性；背包用 mochila，钱包用 cartera。"},
+{g:"衣服与颜色 · Ropa",w:"gafas",pos:"名词",pe:"s. f. pl.",gen:"阴性复数",num:"las gafas（常用复数，单数 la gafa 罕用）",pron:"GA-fas",m:"眼镜",d:["帽子","手套","手表"],ex:"Llevo gafas para leer.",ez:"我戴眼镜看书。",c:[["gafas de sol","太阳镜"],["ponerse las gafas","戴上眼镜"]],t:"阴性复数名词；一副眼镜用 unas gafas。"},
+{g:"衣服与颜色 · Ropa",w:"reloj",pos:"名词",pe:"s. m.",gen:"阳性",num:"单数 el reloj｜复数 los relojes",pron:"re-LOJ",m:"手表 / 钟",d:["眼镜","包","帽子"],ex:"Mi reloj no funciona.",ez:"我的表不走了。",c:[["reloj de pulsera","手表"],["mirar el reloj","看表"]],t:"阳性；以 -j 结尾，复数加 -es：relojes。"},
+{g:"衣服与颜色 · Colores",w:"rojo",pos:"形容词",pe:"adj.",gen:"阳性 rojo / 阴性 roja",num:"单 rojo｜复 rojos（roja/rojas）",pron:"RO-jo",m:"红色的",d:["蓝色的","绿色的","黑色的"],ex:"Me gusta el vestido rojo.",ez:"我喜欢那条红裙子。",c:[["ponerse rojo","脸红"],["al rojo vivo","烧得通红"]],t:"四形变化；作名词 el rojo 指「红色」。"},
+{g:"衣服与颜色 · Colores",w:"azul",pos:"形容词",pe:"adj.",gen:"阴阳性同形 azul",num:"单 azul｜复 azules",pron:"a-SUL",m:"蓝色的",d:["红色的","黄色的","灰色的"],ex:"El cielo está azul hoy.",ez:"今天天空是蓝的。",c:[["azul marino","海军蓝"],["azul claro","浅蓝色"]],t:"阴阳同形，只变数：azul / azules。"},
+{g:"衣服与颜色 · Colores",w:"verde",pos:"形容词",pe:"adj.",gen:"阴阳性同形 verde",num:"单 verde｜复 verdes",pron:"BER-de",m:"绿色的",d:["红色的","蓝色的","白色的"],ex:"La manzana es verde.",ez:"这个苹果是绿的。",c:[["verde claro","浅绿色"],["ponerse verde","吃撑了 / 腻了"]],t:"阴阳同形；v 发近似 /b/ 的音。"},
+{g:"衣服与颜色 · Colores",w:"blanco",pos:"形容词",pe:"adj.",gen:"阳性 blanco / 阴性 blanca",num:"单 blanco｜复 blancos（blanca/blancas）",pron:"BLAN-ko",m:"白色的",d:["黑色的","红色的","灰色的"],ex:"El papel es blanco.",ez:"纸是白色的。",c:[["en blanco","空白的"],["blanco y negro","黑白的"]],t:"四形变化；dejar en blanco 意为「留空」。"},
+{g:"衣服与颜色 · Colores",w:"negro",pos:"形容词",pe:"adj.",gen:"阳性 negro / 阴性 negra",num:"单 negro｜复 negros（negra/negras）",pron:"NE-gro",m:"黑色的",d:["白色的","蓝色的","棕色的"],ex:"Tengo un gato negro.",ez:"我有一只黑猫。",c:[["negro como el carbón","漆黑"],["verlo todo negro","觉得一切都很糟"]],t:"四形变化；口语中也可形容人「生气」。"},
+{g:"衣服与颜色 · Colores",w:"amarillo",pos:"形容词",pe:"adj.",gen:"阳性 amarillo / 阴性 amarilla",num:"单 amarillo｜复 amarillos（amarilla/amarillas）",pron:"a-ma-RI-llo",m:"黄色的",d:["红色的","绿色的","紫色的"],ex:"El plátano es amarillo.",ez:"香蕉是黄色的。",c:[["amarillo limón","柠檬黄"],["prensa amarilla","八卦小报"]],t:"四形变化；ll 发 /ʝ/ 或 /ʎ/。"},
+{g:"衣服与颜色 · Colores",w:"gris",pos:"形容词",pe:"adj.",gen:"阴阳性同形 gris",num:"单 gris｜复 grises",pron:"GRIS",m:"灰色的",d:["黑色的","白色的","蓝色的"],ex:"El día está gris y frío.",ez:"天灰蒙蒙的，很冷。",c:[["gris oscuro","深灰色"],["gris claro","浅灰色"]],t:"阴阳同形，复数 grises。"},
+{g:"衣服与颜色 · Colores",w:"naranja",pos:"名词 / 形容词",pe:"s. f. / adj.",gen:"阴性（名词）；作颜色时不变",num:"单 naranja｜复 naranjas",pron:"na-RAN-ja",m:"橙色 / 橙子",d:["红色","黄色","绿色"],ex:"El color naranja me gusta mucho.",ez:"我很喜欢橙色。",c:[["color naranja","橙色"],["zumo de naranja","橙汁"]],t:"作颜色时性数不变：una camisa naranja。"},
+{g:"形容词 · Descripción",w:"alto",pos:"形容词",pe:"adj.",gen:"阳性 alto / 阴性 alta",num:"单 alto｜复 altos（alta/altas）",pron:"AL-to",m:"高的",d:["矮的","瘦的","年轻的"],ex:"Mi hermano es muy alto.",ez:"我哥哥很高。",c:[["en lo alto","在高处"],["en voz alta","大声地"]],t:"身高用 ser alto；alta 作名词也指「停工、病历」。"},
+{g:"形容词 · Descripción",w:"bajo",pos:"形容词",pe:"adj.",gen:"阳性 bajo / 阴性 baja",num:"单 bajo｜复 bajos（baja/bajas）",pron:"BA-jo",m:"矮的 / 低的",d:["高的","胖的","长的"],ex:"La mesa es demasiado baja.",ez:"这张桌子太矮了。",c:[["en voz baja","低声地"],["por lo bajo","私下里"]],t:"四形变化；作介词意为「在…之下」。"},
+{g:"形容词 · Descripción",w:"largo",pos:"形容词",pe:"adj.",gen:"阳性 largo / 阴性 larga",num:"单 largo｜复 largos（larga/largas）",pron:"LAR-go",m:"长的",d:["短的","高的","宽的"],ex:"Es una calle muy larga.",ez:"这是一条很长的街。",c:[["a lo largo de","沿着 / 在…期间"],["de largo","长款 / 从远处"]],t:"四形变化；反义词 corto。"},
+{g:"形容词 · Descripción",w:"corto",pos:"形容词",pe:"adj.",gen:"阳性 corto / 阴性 corta",num:"单 corto｜复 cortos（corta/cortas）",pron:"KOR-to",m:"短的",d:["长的","矮的","小的"],ex:"Lleva el pelo corto.",ez:"他留着短发。",c:[["en corto","简短地"],["corto de vista","近视"]],t:"四形变化；动词 cortar 意为「切、剪」。"},
+{g:"形容词 · Descripción",w:"gordo",pos:"形容词",pe:"adj.",gen:"阳性 gordo / 阴性 gorda",num:"单 gordo｜复 gordos（gorda/gordas）",pron:"GOR-do",m:"胖的",d:["瘦的","高的","矮的"],ex:"El bebé está muy gordo.",ez:"宝宝很胖。",c:[["estar gordo","胖"],["ponerse gordo","发胖"]],t:"形容人用 estar gordo 较口语；礼貌说法是 tener unos kilos de más。"},
+{g:"形容词 · Descripción",w:"delgado",pos:"形容词",pe:"adj.",gen:"阳性 delgado / 阴性 delgada",num:"单 delgado｜复 delgados（delgada/delgadas）",pron:"del-GA-do",m:"瘦的",d:["胖的","高的","老的"],ex:"Es alto y delgado.",ez:"他又高又瘦。",c:[["estar delgado","瘦"],["hilo delgado","细线"]],t:"四形变化；反义词 gordo。"},
+{g:"形容词 · Descripción",w:"joven",pos:"形容词",pe:"adj.",gen:"阴阳性同形 joven",num:"单 joven｜复 jóvenes",pron:"JO-ven",m:"年轻的",d:["老的","高的","小的"],ex:"Mi madre es todavía muy joven.",ez:"我妈妈还很年轻。",c:[["de joven","年轻时"],["gente joven","年轻人"]],t:"阴阳同形，复数 jóvenes（加上了重音符号）。"},
+{g:"形容词 · Descripción",w:"viejo",pos:"形容词",pe:"adj.",gen:"阳性 viejo / 阴性 vieja",num:"单 viejo｜复 viejos（vieja/viejas）",pron:"BIE-jo",m:"老的 / 旧的",d:["年轻的","新的","小的"],ex:"Mi abuelo es muy viejo.",ez:"我爷爷年纪很大了。",c:[["de viejo","年老时"],["viejo amigo","老朋友"]],t:"四形变化；形容人时直接说 viejo 略失礼，可用 mayor。"},
+{g:"形容词 · Descripción",w:"contento",pos:"形容词",pe:"adj.",gen:"阳性 contento / 阴性 contenta",num:"单 contento｜复 contentos（contenta/contentas）",pron:"kon-TEN-to",m:"高兴的 / 满意的",d:["难过的","累的","生气的"],ex:"Estoy contento con mi trabajo.",ez:"我对我的工作很满意。",c:[["estar contento","高兴"],["contento de / con","对…满意"]],t:"四形变化；用 estar contento，不用 ser。"},
+{g:"形容词 · Descripción",w:"triste",pos:"形容词",pe:"adj.",gen:"阴阳性同形 triste",num:"单 triste｜复 tristes",pron:"TRIS-te",m:"难过的",d:["高兴的","累的","无聊的"],ex:"¿Por qué estás triste?",ez:"你为什么难过？",c:[["estar triste","难过"],["ponerse triste","变得难过"]],t:"阴阳同形，复数 tristes。"},
+{g:"形容词 · Descripción",w:"cansado",pos:"形容词",pe:"adj.",gen:"阳性 cansado / 阴性 cansada",num:"单 cansado｜复 cansados（cansada/cansadas）",pron:"kan-SA-do",m:"累的 / 疲倦的",d:["精神的","生病的","饿的"],ex:"Estoy muy cansado hoy.",ez:"我今天很累。",c:[["estar cansado","累"],["cansado de...","厌倦…"]],t:"四形变化；cansado de 表示「厌烦」。"},
+{g:"形容词 · Descripción",w:"enfermo",pos:"形容词",pe:"adj.",gen:"阳性 enfermo / 阴性 enferma",num:"单 enfermo｜复 enfermos（enferma/enfermas）",pron:"en-FER-mo",m:"生病的",d:["健康的","累的","高兴的"],ex:"Mi hijo está enfermo.",ez:"我儿子病了。",c:[["estar enfermo","生病"],["ponerse enfermo","病倒"]],t:"四形变化；名词 el enfermo 指「病人」。"},
+{g:"形容词 · Descripción",w:"aburrido",pos:"形容词",pe:"adj.",gen:"阳性 aburrido / 阴性 aburrida",num:"单 aburrido｜复 aburridos（aburrida/aburridas）",pron:"a-bu-RI-do",m:"无聊的",d:["有趣的","高兴的","累的"],ex:"La película es aburrida.",ez:"这部电影很无聊。",c:[["ser aburrido","本身无聊"],["estar aburrido","觉得无聊"]],t:"ser 指事物本身无聊，estar 指人感到无聊。"},
+{g:"形容词 · Descripción",w:"divertido",pos:"形容词",pe:"adj.",gen:"阳性 divertido / 阴性 divertida",num:"单 divertido｜复 divertidos（divertida/divertidas）",pron:"di-ver-TI-do",m:"有趣的 / 好玩的",d:["无聊的","难过的","累的"],ex:"La fiesta fue muy divertida.",ez:"派对很有意思。",c:[["ser divertido","有趣"],["pasarlo divertido","玩得开心"]],t:"四形变化；动词 divertirse 意为「玩得开心」。"},
+{g:"家庭 · Familia",w:"tío",pos:"名词",pe:"s. m.",gen:"阳性",num:"单数 el tío｜复数 los tíos",pron:"TI-o",m:"叔叔 / 舅舅",d:["阿姨","表哥","爷爷"],ex:"Mi tío vive en Madrid.",ez:"我叔叔住在马德里。",c:[["tío abuelo","叔祖父"],["¡Qué tío!","这家伙真行（口语）"]],t:"阳性；西班牙口语里 tío 也可指「哥们、家伙」。"},
+{g:"家庭 · Familia",w:"tía",pos:"名词",pe:"s. f.",gen:"阴性",num:"单数 la tía｜复数 las tías",pron:"TI-a",m:"阿姨 / 姑姑",d:["叔叔","表姐","奶奶"],ex:"Mi tía es profesora de inglés.",ez:"我姑姑是英语老师。",c:[["tía abuela","姑祖母"],["¡Qué tía!","这女人真行（口语）"]],t:"阴性；口语 tía 也指「姑娘、女人」。"},
+{g:"家庭 · Familia",w:"primo",pos:"名词",pe:"s. m.",gen:"阳性",num:"单数 el primo｜复数 los primos",pron:"PRI-mo",m:"表（堂）兄弟",d:["表姐妹","叔叔","侄子"],ex:"Mi primo tiene diez años.",ez:"我表弟十岁。",c:[["primo hermano","堂 / 表兄弟"],["primo lejano","远房表亲"]],t:"阳性；西语不区分堂/表，也不区分兄/弟。"},
+{g:"家庭 · Familia",w:"prima",pos:"名词",pe:"s. f.",gen:"阴性",num:"单数 la prima｜复数 las primas",pron:"PRI-ma",m:"表（堂）姐妹",d:["表兄弟","阿姨","侄女"],ex:"Mi prima estudia medicina.",ez:"我表姐学医。",c:[["prima hermana","堂 / 表姐妹"],["prima lejana","远房表亲"]],t:"阴性；注意 prima 还有「补贴、奖金」的意思。"},
+{g:"家庭 · Familia",w:"sobrino",pos:"名词",pe:"s. m.",gen:"阳性",num:"单数 el sobrino｜复数 los sobrinos",pron:"so-BRI-no",m:"侄子 / 外甥",d:["侄女","表弟","儿子"],ex:"Mi sobrino es muy pequeño.",ez:"我侄子还很小。",c:[["sobrino nieto","侄孙"],["mi sobrino favorito","我最喜欢的侄子"]],t:"阳性；西语不区分侄子与外甥。"},
+{g:"家庭 · Familia",w:"sobrina",pos:"名词",pe:"s. f.",gen:"阴性",num:"单数 la sobrina｜复数 las sobrinas",pron:"so-BRI-na",m:"侄女 / 外甥女",d:["侄子","表姐","女儿"],ex:"Mi sobrina cumple cinco años.",ez:"我侄女五岁了。",c:[["sobrina nieta","侄孙女"],["una sobrina pequeña","小侄女"]],t:"阴性；与 sobrino 对应。"},
+{g:"食物与饮料 · Comida",w:"tomate",pos:"名词",pe:"s. m.",gen:"阳性",num:"单数 el tomate｜复数 los tomates",pron:"to-MA-te",m:"西红柿",d:["土豆","洋葱","黄瓜"],ex:"La ensalada lleva tomate y cebolla.",ez:"沙拉里有西红柿和洋葱。",c:[["tomate frito","番茄酱"],["tomate cherry","小番茄"]],t:"阳性；西班牙常见的「番茄+橄榄油+面包」吃法叫 pan con tomate。"},
+{g:"食物与饮料 · Comida",w:"patata",pos:"名词",pe:"s. f.",gen:"阴性",num:"单数 la patata｜复数 las patatas",pron:"pa-TA-ta",m:"土豆",d:["西红柿","胡萝卜","米饭"],ex:"Me gustan las patatas fritas.",ez:"我喜欢炸土豆条。",c:[["patatas fritas","炸薯条"],["patata cocida","煮土豆"]],t:"阴性；拉美多说 papa。西班牙小吃 tortilla de patatas 是土豆煎蛋饼。"},
+{g:"食物与饮料 · Comida",w:"cebolla",pos:"名词",pe:"s. f.",gen:"阴性",num:"单数 la cebolla｜复数 las cebollas",pron:"se-BO-lla",m:"洋葱",d:["大蒜","西红柿","土豆"],ex:"Corta la cebolla en trozos pequeños.",ez:"把洋葱切成小块。",c:[["cebolla roja","红洋葱"],["sopa de cebolla","洋葱汤"]],t:"阴性；ll 发 /ʝ/ 或 /ʎ/。切洋葱流泪说 llorar con la cebolla。"},
+{g:"食物与饮料 · Comida",w:"zanahoria",pos:"名词",pe:"s. f.",gen:"阴性",num:"单数 la zanahoria｜复数 las zanahorias",pron:"sa-na-O-ria",m:"胡萝卜",d:["土豆","洋葱","西红柿"],ex:"La zanahoria es buena para la vista.",ez:"胡萝卜对视力有好处。",c:[["zanahoria rallada","胡萝卜丝"],["tarta de zanahoria","胡萝卜蛋糕"]],t:"阴性；h 不发音，重音在 o。"},
+{g:"食物与饮料 · Comida",w:"pollo",pos:"名词",pe:"s. m.",gen:"阳性",num:"单数 el pollo｜复数 los pollos",pron:"PO-llo",m:"鸡肉 / 小鸡",d:["牛肉","鱼肉","猪肉"],ex:"Hoy comemos pollo asado.",ez:"今天我们吃烤鸡。",c:[["pollo asado","烤鸡"],["pechuga de pollo","鸡胸肉"]],t:"阳性；活鸡和鸡肉都用 pollo，小鸡也可说 pollito。"},
+{g:"食物与饮料 · Comida",w:"huevo",pos:"名词",pe:"s. m.",gen:"阳性",num:"单数 el huevo｜复数 los huevos",pron:"UE-vo",m:"鸡蛋",d:["牛奶","奶酪","面包"],ex:"Quiero dos huevos fritos.",ez:"我要两个煎蛋。",c:[["huevo frito","煎蛋"],["huevo cocido","水煮蛋"]],t:"阳性；h 不发音。注意 huevo 与 huevo 的固定搭配 estar hasta los huevos 是粗俗说法。"},
+{g:"食物与饮料 · Comida",w:"azúcar",pos:"名词",pe:"s. m.",gen:"阳性（也有用阴性）",num:"单数 el azúcar（一般不用复数）",pron:"a-SU-kar",m:"糖",d:["盐","油","面粉"],ex:"¿Quieres azúcar en el café?",ez:"咖啡里要加糖吗？",c:[["azúcar moreno","红糖 / 黄糖"],["sin azúcar","无糖"]],t:"通常作阳性 el azúcar，部分地区用阴性；不可数。"},
+{g:"食物与饮料 · Comida",w:"sal",pos:"名词",pe:"s. f.",gen:"阴性",num:"单数 la sal（一般不用复数）",pron:"SAL",m:"盐",d:["糖","油","胡椒"],ex:"Esta sopa tiene demasiada sal.",ez:"这汤太咸了。",c:[["sal y pimienta","盐和胡椒"],["sin sal","无盐"]],t:"阴性；「咸」用形容词 salado。"},
+{g:"食物与饮料 · Comida",w:"aceite",pos:"名词",pe:"s. m.",gen:"阳性",num:"单数 el aceite｜复数 los aceites",pron:"a-SEI-te",m:"油 / 食用油",d:["水","醋","牛奶"],ex:"Cocino con aceite de oliva.",ez:"我用橄榄油做饭。",c:[["aceite de oliva","橄榄油"],["aceite de girasol","葵花籽油"]],t:"阳性；西班牙菜大量使用 aceite de oliva。"},
+{g:"食物与饮料 · Comida",w:"mantequilla",pos:"名词",pe:"s. f.",gen:"阴性",num:"单数 la mantequilla（一般不用复数）",pron:"man-te-KI-lla",m:"黄油",d:["奶酪","牛奶","果酱"],ex:"Pan con mantequilla, por favor.",ez:"请给我抹黄油的面包。",c:[["pan con mantequilla","黄油面包"],["mantequilla de cacahuete","花生酱"]],t:"阴性；拉美多说 manteca。ll 发 /ʝ/ 或 /ʎ/。"},
+{g:"食物与饮料 · Comida",w:"yogur",pos:"名词",pe:"s. m.",gen:"阳性",num:"单数 el yogur｜复数 los yogures",pron:"yo-GUR",m:"酸奶",d:["牛奶","果汁","冰淇淋"],ex:"Como un yogur cada mañana.",ez:"我每天早上吃一杯酸奶。",c:[["yogur natural","原味酸奶"],["yogur de fresa","草莓酸奶"]],t:"阳性；复数 yogures（加 -es）。"},
+{g:"食物与饮料 · Comida",w:"zumo",pos:"名词",pe:"s. m.",gen:"阳性",num:"单数 el zumo｜复数 los zumos",pron:"SU-mo",m:"果汁",d:["牛奶","水","咖啡"],ex:"Un zumo de naranja, por favor.",ez:"请来一杯橙汁。",c:[["zumo de naranja","橙汁"],["zumo natural","鲜榨果汁"]],t:"阳性；拉美多说 jugo。z 发 /θ/ 或 /s/。"},
+{g:"食物与饮料 · Comida",w:"vino",pos:"名词",pe:"s. m.",gen:"阳性",num:"单数 el vino｜复数 los vinos",pron:"BI-no",m:"葡萄酒",d:["啤酒","水","果汁"],ex:"¿Quieres un vaso de vino?",ez:"你要一杯葡萄酒吗？",c:[["vino tinto","红葡萄酒"],["vino blanco","白葡萄酒"]],t:"阳性；v 发近似 /b/ 的音。西班牙饮酒年龄为 18 岁。"},
+{g:"食物与饮料 · Comida",w:"cerveza",pos:"名词",pe:"s. f.",gen:"阴性",num:"单数 la cerveza｜复数 las cervezas",pron:"ser-BE-sa",m:"啤酒",d:["葡萄酒","果汁","水"],ex:"Una cerveza fría, por favor.",ez:"请来一杯冰啤酒。",c:[["cerveza fría","冰啤酒"],["una caña","一小杯生啤"]],t:"阴性；小杯生啤叫 una caña，大杯叫 una jarra。"},
+{g:"食物与饮料 · Comida",w:"té",pos:"名词",pe:"s. m.",gen:"阳性",num:"单数 el té｜复数 los tés",pron:"TE",m:"茶",d:["咖啡","牛奶","水"],ex:"Tomo té por la tarde.",ez:"我下午喝茶。",c:[["té con leche","奶茶"],["té verde","绿茶"]],t:"阳性；带重音符号，复数 tés。"},
+{g:"食物与饮料 · Comida",w:"chocolate",pos:"名词",pe:"s. m.",gen:"阳性",num:"单数 el chocolate｜复数 los chocolates",pron:"cho-ko-LA-te",m:"巧克力",d:["糖果","蛋糕","饼干"],ex:"Me encanta el chocolate negro.",ez:"我很喜欢黑巧克力。",c:[["chocolate negro","黑巧克力"],["chocolate con leche","牛奶巧克力"]],t:"阳性；ch 在西班牙发 /tʃ/。"},
+{g:"食物与饮料 · Comida",w:"tarta",pos:"名词",pe:"s. f.",gen:"阴性",num:"单数 la tarta｜复数 las tartas",pron:"TAR-ta",m:"蛋糕 / 派",d:["面包","饼干","冰淇淋"],ex:"Es mi cumpleaños y hay tarta.",ez:"今天我生日，有蛋糕。",c:[["tarta de cumpleaños","生日蛋糕"],["tarta de queso","芝士蛋糕"]],t:"阴性；「一块蛋糕」说 un trozo de tarta。"},
+{g:"食物与饮料 · Comida",w:"helado",pos:"名词",pe:"s. m.",gen:"阳性",num:"单数 el helado｜复数 los helados",pron:"e-LA-do",m:"冰淇淋",d:["蛋糕","酸奶","果汁"],ex:"En verano me gusta el helado.",ez:"夏天我喜欢吃冰淇淋。",c:[["helado de vainilla","香草冰淇淋"],["helado de chocolate","巧克力冰淇淋"]],t:"阳性；也可作形容词「冰冷的、冰镇的」。"},
+{g:"食物与饮料 · Comida",w:"sopa",pos:"名词",pe:"s. f.",gen:"阴性",num:"单数 la sopa｜复数 las sopas",pron:"SO-pa",m:"汤",d:["沙拉","米饭","面包"],ex:"La sopa está muy caliente.",ez:"汤很烫。",c:[["sopa de verduras","蔬菜汤"],["sopa de pollo","鸡汤"]],t:"阴性；「喝汤」用 tomar 或 comer，不用 beber。"},
+{g:"食物与饮料 · Comida",w:"ensalada",pos:"名词",pe:"s. f.",gen:"阴性",num:"单数 la ensalada｜复数 las ensaladas",pron:"en-sa-LA-da",m:"沙拉",d:["汤","面包","米饭"],ex:"De primero, una ensalada mixta.",ez:"第一道菜，什锦沙拉。",c:[["ensalada mixta","什锦沙拉"],["ensalada de frutas","水果沙拉"]],t:"阴性；西班牙套餐常说 de primero（第一道）。"},
+{g:"食物与饮料 · Comida",w:"bocadillo",pos:"名词",pe:"s. m.",gen:"阳性",num:"单数 el bocadillo｜复数 los bocadillos",pron:"bo-ka-DI-llo",m:"长棍三明治",d:["蛋糕","披萨","汉堡"],ex:"Me como un bocadillo de queso.",ez:"我吃一个奶酪三明治。",c:[["bocadillo de jamón","火腿三明治"],["bocadillo de atún","金枪鱼三明治"]],t:"阳性；用长棍面包做的叫 bocadillo，用切片面包做的叫 sándwich。"},
+{g:"食物与饮料 · Comida",w:"verdura",pos:"名词",pe:"s. f.",gen:"阴性",num:"单数 la verdura｜复数 las verduras",pron:"ber-DU-ra",m:"蔬菜",d:["水果","肉","面包"],ex:"Como verdura todos los días.",ez:"我每天都吃蔬菜。",c:[["verduras frescas","新鲜蔬菜"],["sopa de verduras","蔬菜汤"]],t:"阴性；集合名词，常用复数指多种蔬菜。"},
+{g:"食物与饮料 · Comida",w:"desayuno",pos:"名词",pe:"s. m.",gen:"阳性",num:"单数 el desayuno｜复数 los desayunos",pron:"de-sa-YU-no",m:"早餐",d:["午餐","晚餐","甜点"],ex:"El desayuno es a las ocho.",ez:"早餐八点吃。",c:[["tomar el desayuno","吃早餐"],["desayuno completo","全套早餐"]],t:"阳性；动词 desayunar 意为「吃早餐」。"},
+{g:"食物与饮料 · Comida",w:"almuerzo",pos:"名词",pe:"s. m.",gen:"阳性",num:"单数 el almuerzo｜复数 los almuerzos",pron:"al-MUER-so",m:"午餐",d:["早餐","晚餐","下午茶"],ex:"El almuerzo es a las dos.",ez:"午餐两点吃。",c:[["almuerzo ligero","清淡午餐"],["hora del almuerzo","午餐时间"]],t:"阳性；西班牙日常多说 la comida 指午餐，almuerzo 在拉美更常用。"},
+{g:"食物与饮料 · Comida",w:"cena",pos:"名词",pe:"s. f.",gen:"阴性",num:"单数 la cena｜复数 las cenas",pron:"SE-na",m:"晚餐",d:["早餐","午餐","甜点"],ex:"La cena es a las nueve.",ez:"晚餐九点吃。",c:[["cena de Navidad","圣诞晚餐"],["cena ligera","清淡晚餐"]],t:"阴性；动词 cenar 意为「吃晚饭」。"},
+{g:"食物与饮料 · Comida",w:"plato",pos:"名词",pe:"s. m.",gen:"阳性",num:"单数 el plato｜复数 los platos",pron:"PLA-to",m:"盘子 / 一道菜",d:["杯子","碗","勺子"],ex:"Este plato está delicioso.",ez:"这道菜很好吃。",c:[["plato principal","主菜"],["plato típico","特色菜"]],t:"阳性；既可指「盘子」，也可指「一道菜」。"},
+{g:"食物与饮料 · Comida",w:"vaso",pos:"名词",pe:"s. m.",gen:"阳性",num:"单数 el vaso｜复数 los vasos",pron:"BA-so",m:"玻璃杯",d:["盘子","碗","勺子"],ex:"Un vaso de agua, por favor.",ez:"请给我一杯水。",c:[["vaso de agua","一杯水"],["vaso de plástico","塑料杯"]],t:"阳性；喝水的杯子用 vaso，咖啡杯用 taza。"},
+{g:"食物与饮料 · Comida",w:"taza",pos:"名词",pe:"s. f.",gen:"阴性",num:"单数 la taza｜复数 las tazas",pron:"TA-sa",m:"（咖啡）杯",d:["盘子","玻璃杯","碗"],ex:"Una taza de café, por favor.",ez:"请来一杯咖啡。",c:[["taza de café","一杯咖啡"],["taza de té","一杯茶"]],t:"阴性；taza 指带把的杯子，vaso 指玻璃杯。"},
+{g:"食物与饮料 · Comida",w:"cuchillo",pos:"名词",pe:"s. m.",gen:"阳性",num:"单数 el cuchillo｜复数 los cuchillos",pron:"ku-CHI-llo",m:"刀",d:["叉子","勺子","盘子"],ex:"Necesito un cuchillo para cortar el pan.",ez:"我需要一把刀切面包。",c:[["cuchillo de cocina","厨刀"],["cuchillo y tenedor","刀叉"]],t:"阳性；ll 发 /ʝ/ 或 /ʎ/。"},
+{g:"食物与饮料 · Comida",w:"tenedor",pos:"名词",pe:"s. m.",gen:"阳性",num:"单数 el tenedor｜复数 los tenedores",pron:"te-ne-DOR",m:"叉子",d:["刀","勺子","盘子"],ex:"Come la carne con el tenedor.",ez:"用叉子吃肉。",c:[["tenedor y cuchillo","刀叉"],["tenedor de postre","甜点叉"]],t:"阳性；注意不要与动词 tener 混淆。"},
+{g:"食物与饮料 · Comida",w:"cuchara",pos:"名词",pe:"s. f.",gen:"阴性",num:"单数 la cuchara｜复数 las cucharas",pron:"ku-CHA-ra",m:"勺子",d:["叉子","刀","杯子"],ex:"Toma la sopa con la cuchara.",ez:"用勺子喝汤。",c:[["cuchara de postre","甜点勺"],["una cuchara de azúcar","一勺糖"]],t:"阴性；小勺叫 cucharilla，大勺叫 cucharón。"},
+{g:"食物与饮料 · Comida",w:"servilleta",pos:"名词",pe:"s. f.",gen:"阴性",num:"单数 la servilleta｜复数 las servilletas",pron:"ser-bi-YE-ta",m:"餐巾",d:["桌布","盘子","杯子"],ex:"¿Me trae una servilleta?",ez:"能给我一张餐巾吗？",c:[["servilleta de papel","纸巾"],["servilleta de tela","布餐巾"]],t:"阴性；「纸巾」日常也常说 pañuelo de papel。"},
+{g:"食物与饮料 · Comida",w:"menú",pos:"名词",pe:"s. m.",gen:"阳性",num:"单数 el menú｜复数 los menús",pron:"me-NU",m:"菜单 / 套餐",d:["账单","餐巾","盘子"],ex:"¿Nos trae el menú, por favor?",ez:"请把菜单给我们好吗？",c:[["menú del día","今日套餐"],["menú infantil","儿童套餐"]],t:"阳性；带重音符号，复数 menús。"},
+{g:"食物与饮料 · Comida",w:"cuenta",pos:"名词",pe:"s. f.",gen:"阴性",num:"单数 la cuenta｜复数 las cuentas",pron:"KUEN-ta",m:"账单",d:["菜单","小费","价格"],ex:"La cuenta, por favor.",ez:"请结账。",c:[["pedir la cuenta","叫结账"],["pagar la cuenta","付账"]],t:"阴性；餐厅结账说 traer/pedir la cuenta。"},
+{g:"日常物品 · Casa",w:"cocina",pos:"名词",pe:"s. f.",gen:"阴性",num:"单数 la cocina｜复数 las cocinas",pron:"ko-SI-na",m:"厨房",d:["卧室","客厅","浴室"],ex:"Mi cocina es pequeña pero cómoda.",ez:"我的厨房小但舒适。",c:[["cocina moderna","现代厨房"],["en la cocina","在厨房"]],t:"阴性；也指「烹饪、菜系」，如 cocina española。"},
+{g:"日常物品 · Casa",w:"dormitorio",pos:"名词",pe:"s. m.",gen:"阳性",num:"单数 el dormitorio｜复数 los dormitorios",pron:"dor-mi-TO-rio",m:"卧室",d:["厨房","客厅","浴室"],ex:"El piso tiene dos dormitorios.",ez:"这套公寓有两间卧室。",c:[["dormitorio principal","主卧"],["dormitorio individual","单人间"]],t:"阳性；口语也常说 la habitación。"},
+{g:"日常物品 · Casa",w:"salón",pos:"名词",pe:"s. m.",gen:"阳性",num:"单数 el salón｜复数 los salones",pron:"sa-LON",m:"客厅",d:["厨房","卧室","浴室"],ex:"Vemos la tele en el salón.",ez:"我们在客厅看电视。",c:[["salón comedor","客餐厅"],["salón de actos","礼堂"]],t:"阳性；带重音符号，复数 salones。"},
+{g:"日常物品 · Casa",w:"comedor",pos:"名词",pe:"s. m.",gen:"阳性",num:"单数 el comedor｜复数 los comedores",pron:"ko-me-DOR",m:"餐厅（房间）",d:["厨房","卧室","客厅"],ex:"Comemos en el comedor.",ez:"我们在餐厅吃饭。",c:[["comedor de empresa","公司食堂"],["mesa del comedor","餐桌"]],t:"阳性；指家里吃饭的房间，餐馆是 restaurante。"},
+{g:"日常物品 · Casa",w:"piso",pos:"名词",pe:"s. m.",gen:"阳性",num:"单数 el piso｜复数 los pisos",pron:"PI-so",m:"公寓 / 楼层",d:["别墅","房间","车库"],ex:"Vivo en un piso del centro.",ez:"我住在市中心的一套公寓里。",c:[["piso de alquiler","出租公寓"],["primer piso","二楼（西语一层为 planta baja）"]],t:"阳性；西班牙说 piso，拉美说 apartamento；也指「楼层」。"},
+{g:"日常物品 · Casa",w:"jardín",pos:"名词",pe:"s. m.",gen:"阳性",num:"单数 el jardín｜复数 los jardines",pron:"jar-DIN",m:"花园",d:["阳台","车库","走廊"],ex:"Hay muchas flores en el jardín.",ez:"花园里有很多花。",c:[["jardín público","公园"],["jardín de infancia","幼儿园"]],t:"阳性；带重音符号，复数 jardines。"},
+{g:"日常物品 · Casa",w:"pared",pos:"名词",pe:"s. f.",gen:"阴性",num:"单数 la pared｜复数 las paredes",pron:"pa-RED",m:"墙",d:["地板","天花板","门"],ex:"Hay un cuadro en la pared.",ez:"墙上有一幅画。",c:[["pared blanca","白墙"],["entre cuatro paredes","关在屋里"]],t:"阴性；「外墙」用 muro，室内墙用 pared。"},
+{g:"日常物品 · Casa",w:"suelo",pos:"名词",pe:"s. m.",gen:"阳性",num:"单数 el suelo｜复数 los suelos",pron:"SUE-lo",m:"地板 / 地面",d:["墙","天花板","屋顶"],ex:"El suelo está limpio.",ez:"地板很干净。",c:[["suelo de madera","木地板"],["en el suelo","在地上"]],t:"阳性；也指「土地、地面」。"},
+{g:"日常物品 · Casa",w:"escalera",pos:"名词",pe:"s. f.",gen:"阴性",num:"单数 la escalera｜复数 las escaleras",pron:"es-ka-LE-ra",m:"楼梯",d:["电梯","走廊","阳台"],ex:"Subo por la escalera.",ez:"我走楼梯上去。",c:[["subir la escalera","上楼梯"],["escalera de caracol","旋转楼梯"]],t:"阴性；电梯是 ascensor。"},
+{g:"日常物品 · Casa",w:"llave",pos:"名词",pe:"s. f.",gen:"阴性",num:"单数 la llave｜复数 las llaves",pron:"YA-be",m:"钥匙",d:["门","锁","把手"],ex:"He perdido las llaves de casa.",ez:"我把家里的钥匙弄丢了。",c:[["llave de casa","家门钥匙"],["cerrar con llave","锁上"]],t:"阴性；ll 在词首发 /ʝ/，不要把 llave 读成「拉贝」。"},
+{g:"日常物品 · Casa",w:"cama",pos:"名词",pe:"s. f.",gen:"阴性",num:"单数 la cama｜复数 las camas",pron:"KA-ma",m:"床",d:["沙发","桌子","椅子"],ex:"Mi cama es muy cómoda.",ez:"我的床很舒服。",c:[["hacer la cama","铺床"],["cama doble","双人床"]],t:"阴性；「上床睡觉」说 ir a la cama。"},
+{g:"日常物品 · Casa",w:"sofá",pos:"名词",pe:"s. m.",gen:"阳性",num:"单数 el sofá｜复数 los sofás",pron:"so-FA",m:"沙发",d:["床","椅子","桌子"],ex:"El gato duerme en el sofá.",ez:"猫在沙发上睡觉。",c:[["sofá cama","沙发床"],["sofá de dos plazas","双人沙发"]],t:"阳性；带重音符号，复数 sofás。"},
+{g:"日常物品 · Casa",w:"armario",pos:"名词",pe:"s. m.",gen:"阳性",num:"单数 el armario｜复数 los armarios",pron:"ar-MA-rio",m:"衣柜 / 橱柜",d:["床","沙发","镜子"],ex:"La ropa está en el armario.",ez:"衣服在衣柜里。",c:[["armario ropero","衣柜"],["armario de cocina","橱柜"]],t:"阳性；「出柜」在西班牙语里说 salir del armario。"},
+{g:"日常物品 · Casa",w:"espejo",pos:"名词",pe:"s. m.",gen:"阳性",num:"单数 el espejo｜复数 los espejos",pron:"es-PE-jo",m:"镜子",d:["窗户","门","画"],ex:"Me miro en el espejo.",ez:"我照镜子。",c:[["mirarse en el espejo","照镜子"],["espejo de cuerpo entero","全身镜"]],t:"阳性；j 发喉音 /x/。"},
+{g:"日常物品 · Casa",w:"nevera",pos:"名词",pe:"s. f.",gen:"阴性",num:"单数 la nevera｜复数 las neveras",pron:"ne-BE-ra",m:"冰箱",d:["洗衣机","烤箱","微波炉"],ex:"La leche está en la nevera.",ez:"牛奶在冰箱里。",c:[["en la nevera","在冰箱里"],["nevera llena","塞满的冰箱"]],t:"阴性；拉美多说 refrigerador，西班牙也说 frigorífico。"},
+{g:"日常物品 · Casa",w:"toalla",pos:"名词",pe:"s. f.",gen:"阴性",num:"单数 la toalla｜复数 las toallas",pron:"to-A-lla",m:"毛巾",d:["床单","餐巾","衣服"],ex:"Necesito una toalla limpia.",ez:"我需要一条干净毛巾。",c:[["toalla de baño","浴巾"],["toalla de mano","擦手巾"]],t:"阴性；ll 发 /ʝ/ 或 /ʎ/。"},
+{g:"日常物品 · Casa",w:"lámpara",pos:"名词",pe:"s. f.",gen:"阴性",num:"单数 la lámpara｜复数 las lámparas",pron:"LAM-pa-ra",m:"灯 / 台灯",d:["蜡烛","灯泡","开关"],ex:"Enciende la lámpara, por favor.",ez:"请把灯打开。",c:[["lámpara de mesa","台灯"],["lámpara de techo","吊灯"]],t:"阴性；带重音符号。「开灯」用 encender，「关灯」用 apagar。"},
+{g:"日常物品 · Casa",w:"lavadora",pos:"名词",pe:"s. f.",gen:"阴性",num:"单数 la lavadora｜复数 las lavadoras",pron:"la-ba-DO-ra",m:"洗衣机",d:["冰箱","烤箱","洗碗机"],ex:"La lavadora está en el baño.",ez:"洗衣机在浴室里。",c:[["poner la lavadora","开机洗衣服"],["lavadora nueva","新洗衣机"]],t:"阴性；动词 lavar 意为「洗」，lavarse 是「洗澡」。"},
+{g:"日常物品 · Casa",w:"horno",pos:"名词",pe:"s. m.",gen:"阳性",num:"单数 el horno｜复数 los hornos",pron:"OR-no",m:"烤箱",d:["冰箱","洗衣机","微波炉"],ex:"El pollo está en el horno.",ez:"鸡在烤箱里。",c:[["horno de microondas","微波炉"],["al horno","烤的"]],t:"阳性；h 不发音。「烤」说 al horno 或 asado。"},
+{g:"日常物品 · Casa",w:"ducha",pos:"名词",pe:"s. f.",gen:"阴性",num:"单数 la ducha｜复数 las duchas",pron:"DU-cha",m:"淋浴",d:["浴缸","水槽","马桶"],ex:"Me doy una ducha por la mañana.",ez:"我早上洗个淋浴。",c:[["darse una ducha","洗淋浴"],["ducha de agua fría","冷水澡"]],t:"阴性；动词 ducharse 意为「洗澡」。"},
+{g:"日常物品 · Casa",w:"jabón",pos:"名词",pe:"s. m.",gen:"阳性",num:"单数 el jabón｜复数 los jabones",pron:"ja-BON",m:"肥皂",d:["洗发水","牙膏","毛巾"],ex:"Lávate las manos con jabón.",ez:"用肥皂洗手。",c:[["jabón de manos","洗手液"],["jabón de baño","香皂"]],t:"阳性；带重音符号，复数 jabones。"},
+{g:"日常物品 · Casa",w:"techo",pos:"名词",pe:"s. m.",gen:"阳性",num:"单数 el techo｜复数 los techos",pron:"TE-cho",m:"天花板 / 屋顶",d:["地板","墙","窗户"],ex:"La lámpara cuelga del techo.",ez:"灯挂在天花板上。",c:[["bajo techo","在室内"],["techo alto","挑高天花板"]],t:"阳性；室内天花板和室外屋顶都用 techo。"},
+{g:"场所与城市 · Lugares",w:"plaza",pos:"名词",pe:"s. f.",gen:"阴性",num:"单数 la plaza｜复数 las plazas",pron:"PLA-sa",m:"广场 / 位子",d:["公园","街道","市场"],ex:"Nos vemos en la plaza mayor.",ez:"我们在主广场见。",c:[["plaza mayor","主广场"],["plaza de toros","斗牛场"]],t:"阴性；也指「座位、名额」，如 una plaza libre。"},
+{g:"场所与城市 · Lugares",w:"parque",pos:"名词",pe:"s. m.",gen:"阳性",num:"单数 el parque｜复数 los parques",pron:"PAR-ke",m:"公园",d:["广场","花园","森林"],ex:"Los niños juegan en el parque.",ez:"孩子们在公园玩。",c:[["parque infantil","儿童游乐场"],["parque nacional","国家公园"]],t:"阳性；「停车」是 aparcar，停车场是 aparcamiento。"},
+{g:"场所与城市 · Lugares",w:"banco",pos:"名词",pe:"s. m.",gen:"阳性",num:"单数 el banco｜复数 los bancos",pron:"BAN-ko",m:"银行 / 长椅",d:["商店","医院","学校"],ex:"Tengo que ir al banco.",ez:"我得去银行。",c:[["ir al banco","去银行"],["banco de piedra","石凳"]],t:"阳性；既指「银行」，也指「长椅」。"},
+{g:"场所与城市 · Lugares",w:"farmacia",pos:"名词",pe:"s. f.",gen:"阴性",num:"单数 la farmacia｜复数 las farmacias",pron:"far-MA-sia",m:"药店",d:["医院","超市","银行"],ex:"¿Hay una farmacia cerca?",ez:"附近有药店吗？",c:[["farmacia de guardia","值班药店"],["ir a la farmacia","去药店"]],t:"阴性；药店招牌通常是绿色的十字。"},
+{g:"场所与城市 · Lugares",w:"supermercado",pos:"名词",pe:"s. m.",gen:"阳性",num:"单数 el supermercado｜复数 los supermercados",pron:"su-per-mer-KA-do",m:"超市",d:["市场","商店","药店"],ex:"Compro la comida en el supermercado.",ez:"我在超市买食物。",c:[["ir al supermercado","去超市"],["supermercado abierto","营业中的超市"]],t:"阳性；口语常缩写成 el súper。"},
+{g:"场所与城市 · Lugares",w:"mercado",pos:"名词",pe:"s. m.",gen:"阳性",num:"单数 el mercado｜复数 los mercados",pron:"mer-KA-do",m:"市场",d:["超市","商店","广场"],ex:"El mercado abre los sábados.",ez:"市场周六开门。",c:[["mercado central","中央市场"],["ir al mercado","去市场"]],t:"阳性；西班牙的 mercado 多为室内菜市场，很有生活气息。"},
+{g:"场所与城市 · Lugares",w:"cine",pos:"名词",pe:"s. m.",gen:"阳性",num:"单数 el cine｜复数 los cines",pron:"SI-ne",m:"电影院",d:["剧院","博物馆","公园"],ex:"Vamos al cine esta noche.",ez:"我们今晚去看电影。",c:[["ir al cine","去看电影"],["cine de verano","露天电影院"]],t:"阳性；也指「电影」这门艺术。"},
+{g:"场所与城市 · Lugares",w:"museo",pos:"名词",pe:"s. m.",gen:"阳性",num:"单数 el museo｜复数 los museos",pron:"mu-SE-o",m:"博物馆",d:["电影院","图书馆","剧院"],ex:"El museo del Prado es famoso.",ez:"普拉多博物馆很有名。",c:[["museo de arte","艺术博物馆"],["visitar un museo","参观博物馆"]],t:"阳性；重音在 se。"},
+{g:"场所与城市 · Lugares",w:"hotel",pos:"名词",pe:"s. m.",gen:"阳性",num:"单数 el hotel｜复数 los hoteles",pron:"o-TEL",m:"酒店",d:["餐厅","医院","公寓"],ex:"Dormimos en un hotel del centro.",ez:"我们住在市中心的一家酒店。",c:[["hotel de lujo","豪华酒店"],["reservar un hotel","订酒店"]],t:"阳性；h 不发音，重音在 tel。"},
+{g:"场所与城市 · Lugares",w:"playa",pos:"名词",pe:"s. f.",gen:"阴性",num:"单数 la playa｜复数 las playas",pron:"PLA-ya",m:"海滩",d:["山","公园","湖"],ex:"En verano vamos a la playa.",ez:"夏天我们去海滩。",c:[["ir a la playa","去海边"],["playa tranquila","安静的海滩"]],t:"阴性；ll 发 /ʝ/，近似「亚」。"},
+{g:"场所与城市 · Lugares",w:"iglesia",pos:"名词",pe:"s. f.",gen:"阴性",num:"单数 la iglesia｜复数 las iglesias",pron:"i-GLE-sia",m:"教堂",d:["博物馆","广场","学校"],ex:"La iglesia está en el centro.",ez:"教堂在市中心。",c:[["ir a la iglesia","去教堂"],["iglesia antigua","古老的教堂"]],t:"阴性；g 在 e 前发喉音 /x/。"},
+{g:"场所与城市 · Lugares",w:"edificio",pos:"名词",pe:"s. m.",gen:"阳性",num:"单数 el edificio｜复数 los edificios",pron:"e-di-FI-sio",m:"建筑物 / 大楼",d:["街道","房子","广场"],ex:"Vivo en un edificio alto.",ez:"我住在一栋高楼里。",c:[["edificio antiguo","老建筑"],["edificio de oficinas","写字楼"]],t:"阳性；重音在 fi。"},
+{g:"场所与城市 · Lugares",w:"barrio",pos:"名词",pe:"s. m.",gen:"阳性",num:"单数 el barrio｜复数 los barrios",pron:"BA-rrio",m:"街区 / 社区",d:["城市","街道","广场"],ex:"Mi barrio es muy tranquilo.",ez:"我住的街区很安静。",c:[["barrio antiguo","老城区"],["en el barrio","在街区里"]],t:"阳性；rr 发颤音。"},
+{g:"场所与城市 · Lugares",w:"esquina",pos:"名词",pe:"s. f.",gen:"阴性",num:"单数 la esquina｜复数 las esquinas",pron:"es-KI-na",m:"街角 / 角落",d:["街道","门","桥"],ex:"La farmacia está en la esquina.",ez:"药店在街角。",c:[["en la esquina","在街角"],["doblar la esquina","拐过街角"]],t:"阴性；「转弯」用 doblar 或 girar。"},
+{g:"场所与城市 · Lugares",w:"camarero",pos:"名词",pe:"s. m.",gen:"阳性",num:"单数 el camarero｜复数 los camareros（阴性 camarera）",pron:"ka-ma-RE-ro",m:"服务员",d:["厨师","顾客","老板"],ex:"El camarero nos trae el menú.",ez:"服务员给我们拿来菜单。",c:[["llamar al camarero","叫服务员"],["propina al camarero","给服务员小费"]],t:"阳性；女性服务员用 camarera。"},
+{g:"场所与城市 · Lugares",w:"policía",pos:"名词",pe:"s. f. / m.",gen:"阴性（机构）/ 通性（人）",num:"单数 la policía｜复数 las policías",pron:"po-li-SI-a",m:"警察 / 警察局",d:["消防员","医生","保安"],ex:"Llama a la policía, por favor.",ez:"请报警。",c:[["llamar a la policía","报警"],["policía local","地方警察"]],t:"指机构时用阴性 la policía，指某位警察时用 el/la policía。"},
+{g:"场所与城市 · Lugares",w:"médico",pos:"名词",pe:"s. m.",gen:"阳性",num:"单数 el médico｜复数 los médicos（阴性 médica）",pron:"ME-di-ko",m:"医生",d:["护士","老师","警察"],ex:"Tengo que ir al médico.",ez:"我得去看医生。",c:[["ir al médico","去看医生"],["médico de familia","家庭医生"]],t:"阳性；女性医生用 médica。带重音符号。"},
+{g:"场所与城市 · Lugares",w:"bombero",pos:"名词",pe:"s. m.",gen:"阳性",num:"单数 el bombero｜复数 los bomberos（阴性 bombera）",pron:"bom-BE-ro",m:"消防员",d:["警察","医生","司机"],ex:"Los bomberos apagaron el fuego.",ez:"消防员扑灭了火。",c:[["llamar a los bomberos","叫消防队"],["coche de bomberos","消防车"]],t:"阳性；「消防车」也说 camión de bomberos。"},
+{g:"交通与出行 · Transporte",w:"tren",pos:"名词",pe:"s. m.",gen:"阳性",num:"单数 el tren｜复数 los trenes",pron:"TREN",m:"火车",d:["公交车","飞机","船"],ex:"El tren sale a las ocho.",ez:"火车八点出发。",c:[["tren de alta velocidad","高铁"],["perder el tren","错过火车"]],t:"阳性；复数 trenes。"},
+{g:"交通与出行 · Transporte",w:"autobús",pos:"名词",pe:"s. m.",gen:"阳性",num:"单数 el autobús｜复数 los autobuses",pron:"au-to-BUS",m:"公交车",d:["火车","地铁","出租车"],ex:"Voy al trabajo en autobús.",ez:"我坐公交去上班。",c:[["coger el autobús","坐公交"],["parada de autobús","公交站"]],t:"阳性；带重音符号，复数 autobuses。拉美多说 bus / colectivo。"},
+{g:"交通与出行 · Transporte",w:"avión",pos:"名词",pe:"s. m.",gen:"阳性",num:"单数 el avión｜复数 los aviones",pron:"a-BION",m:"飞机",d:["火车","船","汽车"],ex:"El avión llega a las diez.",ez:"飞机十点到。",c:[["en avión","坐飞机"],["perder el avión","误机"]],t:"阳性；带重音符号，复数 aviones。"},
+{g:"交通与出行 · Transporte",w:"bicicleta",pos:"名词",pe:"s. f.",gen:"阴性",num:"单数 la bicicleta｜复数 las bicicletas",pron:"bi-si-KLE-ta",m:"自行车",d:["摩托车","汽车","公交车"],ex:"Voy en bicicleta al parque.",ez:"我骑自行车去公园。",c:[["montar en bicicleta","骑自行车"],["bicicleta eléctrica","电动自行车"]],t:"阴性；口语常简称为 la bici。"},
+{g:"交通与出行 · Transporte",w:"metro",pos:"名词",pe:"s. m.",gen:"阳性",num:"单数 el metro｜复数 los metros",pron:"ME-tro",m:"地铁 / 米",d:["公交车","火车","出租车"],ex:"Cojo el metro todas las mañanas.",ez:"我每天早上坐地铁。",c:[["coger el metro","坐地铁"],["estación de metro","地铁站"]],t:"阳性；也指长度单位「米」。"},
+{g:"交通与出行 · Transporte",w:"barco",pos:"名词",pe:"s. m.",gen:"阳性",num:"单数 el barco｜复数 los barcos",pron:"BAR-ko",m:"船",d:["飞机","火车","汽车"],ex:"El barco llega al puerto.",ez:"船到港了。",c:[["en barco","坐船"],["barco de pasajeros","客船"]],t:"阳性；小船叫 bote，帆船叫 velero。"},
+{g:"交通与出行 · Transporte",w:"moto",pos:"名词",pe:"s. f.",gen:"阴性",num:"单数 la moto｜复数 las motos",pron:"MO-to",m:"摩托车",d:["自行车","汽车","公交车"],ex:"Va al trabajo en moto.",ez:"他骑摩托上班。",c:[["montar en moto","骑摩托"],["moto nueva","新摩托"]],t:"阴性；完整形式是 motocicleta。"},
+{g:"交通与出行 · Transporte",w:"taxi",pos:"名词",pe:"s. m.",gen:"阳性",num:"单数 el taxi｜复数 los taxis",pron:"TAK-si",m:"出租车",d:["公交车","火车","飞机"],ex:"Vamos en taxi al aeropuerto.",ez:"我们打出租车去机场。",c:[["coger un taxi","打车"],["parada de taxi","出租车站"]],t:"阳性；复数 taxis。"},
+{g:"交通与出行 · Transporte",w:"estación",pos:"名词",pe:"s. f.",gen:"阴性",num:"单数 la estación｜复数 las estaciones",pron:"es-ta-SION",m:"车站 / 季节",d:["机场","港口","站台"],ex:"Te espero en la estación.",ez:"我在车站等你。",c:[["estación de tren","火车站"],["estación del año","季节"]],t:"阴性；兼指「车站」和「季节」。带重音符号。"},
+{g:"交通与出行 · Transporte",w:"aeropuerto",pos:"名词",pe:"s. m.",gen:"阳性",num:"单数 el aeropuerto｜复数 los aeropuertos",pron:"a-e-ro-PUER-to",m:"机场",d:["车站","港口","酒店"],ex:"El aeropuerto está lejos del centro.",ez:"机场离市中心很远。",c:[["ir al aeropuerto","去机场"],["aeropuerto internacional","国际机场"]],t:"阳性；重音在 puer。"},
+{g:"交通与出行 · Transporte",w:"billete",pos:"名词",pe:"s. m.",gen:"阳性",num:"单数 el billete｜复数 los billetes",pron:"bi-YE-te",m:"票 / 纸币",d:["护照","行李","钱包"],ex:"Compro dos billetes de tren.",ez:"我买两张火车票。",c:[["billete de tren","火车票"],["billete de ida y vuelta","往返票"]],t:"阳性；也指「纸币」，硬币是 moneda。"},
+{g:"交通与出行 · Transporte",w:"maleta",pos:"名词",pe:"s. f.",gen:"阴性",num:"单数 la maleta｜复数 las maletas",pron:"ma-LE-ta",m:"行李箱",d:["背包","钱包","手提包"],ex:"Hago la maleta para el viaje.",ez:"我为旅行收拾行李。",c:[["hacer la maleta","收拾行李"],["maleta de mano","登机箱"]],t:"阴性；「收拾行李」固定说 hacer la maleta。"},
+{g:"场所与城市 · Compras",w:"precio",pos:"名词",pe:"s. m.",gen:"阳性",num:"单数 el precio｜复数 los precios",pron:"PRE-sio",m:"价格",d:["折扣","账单","钱"],ex:"¿Cuál es el precio de esta camisa?",ez:"这件衬衫多少钱？",c:[["buen precio","好价钱"],["precio fijo","定价"]],t:"阳性；问价更常说 ¿Cuánto cuesta?"},
+{g:"场所与城市 · Compras",w:"oferta",pos:"名词",pe:"s. f.",gen:"阴性",num:"单数 la oferta｜复数 las ofertas",pron:"o-FER-ta",m:"优惠 / 特价",d:["价格","账单","折扣"],ex:"Estas manzanas están de oferta.",ez:"这些苹果在特价。",c:[["en oferta","特价中"],["oferta especial","特别优惠"]],t:"阴性；「打折」说 estar de oferta 或 las rebajas。"},
+{g:"场所与城市 · Compras",w:"talla",pos:"名词",pe:"s. f.",gen:"阴性",num:"单数 la talla｜复数 las tallas",pron:"TA-lla",m:"尺码",d:["价格","颜色","款式"],ex:"¿Tiene esta camisa en talla M?",ez:"这件衬衫有 M 码吗？",c:[["talla grande","大码"],["talla pequeña","小码"]],t:"阴性；衣服用 talla，鞋用 número。"},
+{g:"场所与城市 · Compras",w:"color",pos:"名词",pe:"s. m.",gen:"阳性",num:"单数 el color｜复数 los colores",pron:"ko-LOR",m:"颜色",d:["尺码","价格","形状"],ex:"¿De qué color es tu coche?",ez:"你的车是什么颜色？",c:[["de color...","…颜色的"],["color favorito","最喜欢的颜色"]],t:"阳性；问颜色用 ¿De qué color...?"},
+{g:"日常物品 · Objetos",w:"regalo",pos:"名词",pe:"s. m.",gen:"阳性",num:"单数 el regalo｜复数 los regalos",pron:"re-GA-lo",m:"礼物",d:["卡片","花","蛋糕"],ex:"Este regalo es para ti.",ez:"这份礼物是给你的。",c:[["regalo de cumpleaños","生日礼物"],["hacer un regalo","送礼物"]],t:"阳性；动词 regalar 意为「赠送」。"},
+{g:"日常物品 · Objetos",w:"foto",pos:"名词",pe:"s. f.",gen:"阴性",num:"单数 la foto｜复数 las fotos",pron:"FO-to",m:"照片",d:["画","信","卡片"],ex:"Hago una foto de la playa.",ez:"我拍一张海滩的照片。",c:[["hacer una foto","拍照"],["foto de familia","全家福"]],t:"以 -o 结尾却是阴性：la foto（来自 fotografía），重要例外。"},
+{g:"日常物品 · Objetos",w:"carta",pos:"名词",pe:"s. f.",gen:"阴性",num:"单数 la carta｜复数 las cartas",pron:"KAR-ta",m:"信 / 菜单",d:["邮件","报纸","卡片"],ex:"Escribo una carta a mi abuela.",ez:"我给奶奶写一封信。",c:[["escribir una carta","写信"],["la carta de vinos","酒单"]],t:"阴性；在餐厅也指「菜单」（la carta）。"},
+{g:"日常物品 · Objetos",w:"noticia",pos:"名词",pe:"s. f.",gen:"阴性",num:"单数 la noticia｜复数 las noticias",pron:"no-TI-sia",m:"新闻 / 消息",d:["报纸","故事","广告"],ex:"He leído una noticia interesante.",ez:"我读到一条有趣的新闻。",c:[["las noticias","新闻节目"],["buena noticia","好消息"]],t:"阴性；「新闻」常用复数 las noticias。"},
+{g:"身体与健康 · Deporte",w:"deporte",pos:"名词",pe:"s. m.",gen:"阳性",num:"单数 el deporte｜复数 los deportes",pron:"de-POR-te",m:"运动",d:["游戏","比赛","锻炼"],ex:"Hago deporte tres veces a la semana.",ez:"我一周运动三次。",c:[["hacer deporte","做运动"],["deporte de equipo","团队运动"]],t:"阳性；「做运动」固定说 hacer deporte。"},
+{g:"身体与健康 · Deporte",w:"fútbol",pos:"名词",pe:"s. m.",gen:"阳性",num:"单数 el fútbol（一般不用复数）",pron:"FUT-bol",m:"足球",d:["篮球","网球","排球"],ex:"Me gusta ver el fútbol.",ez:"我喜欢看足球。",c:[["jugar al fútbol","踢足球"],["partido de fútbol","足球比赛"]],t:"阳性；带重音符号。踢足球说 jugar al fútbol。"},
+{g:"身体与健康 · Deporte",w:"baloncesto",pos:"名词",pe:"s. m.",gen:"阳性",num:"单数 el baloncesto（一般不用复数）",pron:"ba-lon-SES-to",m:"篮球",d:["足球","网球","棒球"],ex:"Juego al baloncesto los domingos.",ez:"我周日打篮球。",c:[["jugar al baloncesto","打篮球"],["cancha de baloncesto","篮球场"]],t:"阳性；拉美多说 básquetbol。"},
+{g:"身体与健康 · Deporte",w:"salud",pos:"名词",pe:"s. f.",gen:"阴性",num:"单数 la salud（一般不用复数）",pron:"sa-LUD",m:"健康",d:["疾病","医生","药"],ex:"La salud es lo más importante.",ez:"健康是最重要的。",c:[["buena salud","身体健康"],["¡Salud!","干杯 / 祝你健康"]],t:"阴性；祝酒时说 ¡Salud!"},
+{g:"日常表达 · Ocio",w:"música",pos:"名词",pe:"s. f.",gen:"阴性",num:"单数 la música｜复数 las músicas",pron:"MU-si-ka",m:"音乐",d:["电影","舞蹈","唱歌"],ex:"Escucho música mientras trabajo.",ez:"我工作时听音乐。",c:[["escuchar música","听音乐"],["música clásica","古典音乐"]],t:"阴性；带重音符号。「听音乐」用 escuchar。"},
+{g:"日常表达 · Ocio",w:"película",pos:"名词",pe:"s. f.",gen:"阴性",num:"单数 la película｜复数 las películas",pron:"pe-LI-ku-la",m:"电影",d:["书","歌曲","电视剧"],ex:"La película empieza a las nueve.",ez:"电影九点开始。",c:[["ver una película","看电影"],["película de terror","恐怖片"]],t:"阴性；带重音符号。注意 cine 指电影院，película 指影片本身。"},
+{g:"学习与工作 · Escuela",w:"profesor",pos:"名词",pe:"s. m.",gen:"阳性",num:"单数 el profesor｜复数 los profesores",pron:"pro-fe-SOR",m:"老师（男）",d:["学生","医生","老板"],ex:"El profesor explica la lección.",ez:"老师在讲解课文。",c:[["profesor de español","西班牙语老师"],["Buenos días, profesor","老师早上好"]],t:"阳性，重音在 sor；女老师用 la profesora。"},
+{g:"学习与工作 · Escuela",w:"profesora",pos:"名词",pe:"s. f.",gen:"阴性",num:"单数 la profesora｜复数 las profesoras",pron:"pro-fe-SO-ra",m:"老师（女）",d:["学生","护士","秘书"],ex:"La profesora habla despacio.",ez:"女老师说话很慢。",c:[["profesora de inglés","英语老师"],["la profesora de mi hijo","我儿子的老师"]],t:"阴性；与 profesor 成对，重音都在 so。"},
+{g:"学习与工作 · Escuela",w:"alumno",pos:"名词",pe:"s. m.",gen:"阳性",num:"单数 el alumno｜复数 los alumnos",pron:"a-LUM-no",m:"学生（男）",d:["老师","校长","家长"],ex:"Los alumnos entran en clase.",ez:"学生们进教室上课。",c:[["alumno nuevo","新同学"],["los alumnos de la clase","班上的学生"]],t:"阳性；阴性为 alumna，复数 alumnos 可泛指男女学生。"},
+{g:"学习与工作 · Escuela",w:"alumna",pos:"名词",pe:"s. f.",gen:"阴性",num:"单数 la alumna｜复数 las alumnas",pron:"a-LUM-na",m:"学生（女）",d:["老师","同学","同事"],ex:"Esta alumna es muy lista.",ez:"这名女学生很聪明。",c:[["alumna de intercambio","交换生"],["una alumna aplicada","用功的女学生"]],t:"阴性；重音在 lum，与 alumno 只差词尾元音。"},
+{g:"学习与工作 · Escuela",w:"estudiante",pos:"名词",pe:"s. m./f.",gen:"通性（el/la）",num:"单数 el/la estudiante｜复数 los/las estudiantes",pron:"es-tu-DIAN-te",m:"学生 / 大学生",d:["老师","工人","顾客"],ex:"Soy estudiante de medicina.",ez:"我是医学生。",c:[["estudiante universitario","大学生"],["carné de estudiante","学生证"]],t:"通性名词：冠词变、词形不变；以 -e 结尾复数加 -s。"},
+{g:"学习与工作 · Escuela",w:"clase",pos:"名词",pe:"s. f.",gen:"阴性",num:"单数 la clase｜复数 las clases",pron:"KLA-se",m:"课 / 班级",d:["考试","作业","假期"],ex:"La clase empieza a las nueve.",ez:"九点开始上课。",c:[["ir a clase","去上课"],["en clase","在课堂上"]],t:"阴性；也可指「教室里的学生整体」，如 toda la clase。"},
+{g:"学习与工作 · Escuela",w:"cuaderno",pos:"名词",pe:"s. m.",gen:"阳性",num:"单数 el cuaderno｜复数 los cuadernos",pron:"kua-DER-no",m:"笔记本 / 练习本",d:["课本","铅笔","书包"],ex:"Escribo en el cuaderno.",ez:"我在本子上写。",c:[["cuaderno de ejercicios","练习册"],["abrir el cuaderno","打开本子"]],t:"阳性；cuaderno 是本子，libro 是书，别混。"},
+{g:"学习与工作 · Escuela",w:"bolígrafo",pos:"名词",pe:"s. m.",gen:"阳性",num:"单数 el bolígrafo｜复数 los bolígrafos",pron:"bo-LI-gra-fo",m:"圆珠笔",d:["橡皮","尺子","铅笔"],ex:"¿Me dejas tu bolígrafo?",ez:"能把你的笔借我吗？",c:[["bolígrafo azul","蓝色圆珠笔"],["escribir con bolígrafo","用圆珠笔写"]],t:"阳性，重音在 lí 带重音符号；口语常简称 boli。"},
+{g:"学习与工作 · Escuela",w:"lápiz",pos:"名词",pe:"s. m.",gen:"阳性",num:"单数 el lápiz｜复数 los lápices",pron:"LA-pis",m:"铅笔",d:["钢笔","橡皮","本子"],ex:"Dibujo con un lápiz.",ez:"我用铅笔画画。",c:[["lápiz de colores","彩色铅笔"],["sacar punta al lápiz","削铅笔"]],t:"阳性；以 -z 结尾，复数变 -ces：lápices，重音也前移。"},
+{g:"学习与工作 · Escuela",w:"papel",pos:"名词",pe:"s. m.",gen:"阳性",num:"单数 el papel｜复数 los papeles",pron:"pa-PEL",m:"纸",d:["书","笔","桌子"],ex:"Necesito un papel y un bolígrafo.",ez:"我需要一张纸和一支笔。",c:[["un papel en blanco","一张白纸"],["papel higiénico","卫生纸"]],t:"阳性；也可指「角色」(hacer un papel)，A1 先记「纸」。"},
+{g:"学习与工作 · Escuela",w:"mochila",pos:"名词",pe:"s. f.",gen:"阴性",num:"单数 la mochila｜复数 las mochilas",pron:"mo-CHI-la",m:"书包 / 双肩包",d:["钱包","手提包","行李箱"],ex:"Llevo los libros en la mochila.",ez:"我把书装在书包里。",c:[["mochila escolar","书包"],["llevar la mochila","背书包"]],t:"阴性；ch 发 /tʃ/，近似「七」。"},
+{g:"学习与工作 · Escuela",w:"pizarra",pos:"名词",pe:"s. f.",gen:"阴性",num:"单数 la pizarra｜复数 las pizarras",pron:"pi-SA-rra",m:"黑板",d:["课桌","窗户","讲台"],ex:"El profesor escribe en la pizarra.",ez:"老师在黑板上写字。",c:[["borrar la pizarra","擦黑板"],["mirar a la pizarra","看黑板"]],t:"阴性；rr 要颤音；白板叫 pizarra blanca。"},
+{g:"学习与工作 · Escuela",w:"examen",pos:"名词",pe:"s. m.",gen:"阳性",num:"单数 el examen｜复数 los exámenes",pron:"ek-SA-men",m:"考试",d:["作业","假期","课程"],ex:"Mañana tengo un examen.",ez:"我明天有一场考试。",c:[["hacer un examen","参加考试"],["aprobar el examen","考试及格"]],t:"阳性；复数重音前移并加重音符号：exámenes。"},
+{g:"学习与工作 · Escuela",w:"nota",pos:"名词",pe:"s. f.",gen:"阴性",num:"单数 la nota｜复数 las notas",pron:"NO-ta",m:"分数 / 笔记",d:["试卷","课本","成绩单"],ex:"He sacado una buena nota.",ez:"我拿了个好分数。",c:[["sacar una nota","取得分数"],["tomar notas","记笔记"]],t:"阴性；tomar notas（记笔记）用复数，sacar una nota 指分数。"},
+{g:"学习与工作 · Escuela",w:"deberes",pos:"名词",pe:"s. m. pl.",gen:"阳性",num:"固定用复数 los deberes",pron:"de-BE-res",m:"家庭作业",d:["考试","课程","笔记"],ex:"Hago los deberes por la tarde.",ez:"我下午写作业。",c:[["hacer los deberes","写作业"],["entregar los deberes","交作业"]],t:"只用复数 los deberes；「做作业」用 hacer，不用 estudiar。"},
+{g:"学习与工作 · Escuela",w:"pregunta",pos:"名词",pe:"s. f.",gen:"阴性",num:"单数 la pregunta｜复数 las preguntas",pron:"pre-GUN-ta",m:"问题 / 提问",d:["回答","答案","考试"],ex:"Tengo una pregunta, profesora.",ez:"老师，我有个问题。",c:[["hacer una pregunta","提一个问题"],["contestar a la pregunta","回答问题"]],t:"阴性；注意 preguntar 是动词「问」，pregunta 是名词。"},
+{g:"学习与工作 · Escuela",w:"respuesta",pos:"名词",pe:"s. f.",gen:"阴性",num:"单数 la respuesta｜复数 las respuestas",pron:"res-PUES-ta",m:"回答 / 答案",d:["问题","题目","试卷"],ex:"No sé la respuesta.",ez:"我不知道答案。",c:[["dar una respuesta","给出回答"],["la respuesta correcta","正确答案"]],t:"阴性；对应动词 responder，与 pregunta 成对记。"},
+{g:"学习与工作 · Escuela",w:"aprender",pos:"动词",pe:"v. tr.",gen:"无（按人称变位）",num:"无变化",pron:"a-pren-DER",m:"学习 / 学会",d:["教","忘记","复习"],ex:"Quiero aprender español.",ez:"我想学西班牙语。",c:[["aprender de memoria","背下来"],["aprender a nadar","学游泳"]],t:"规则 -er 动词：aprendo, aprendes；「学做某事」用 aprender a + 原形动词。"},
+{g:"学习与工作 · Escuela",w:"enseñar",pos:"动词",pe:"v. tr.",gen:"无（按人称变位）",num:"无变化",pron:"en-se-NYAR",m:"教 / 出示",d:["学","藏起来","借"],ex:"Me enseña a cocinar.",ez:"他教我做饭。",c:[["enseñar a leer","教识字"],["enseñar el camino","指路"]],t:"ñ 发 /ɲ/（近似「尼」）；enseñar a + 原形动词表示「教某人做」。"},
+{g:"学习与工作 · Escuela",w:"leer",pos:"动词",pe:"v. tr.",gen:"无（按人称变位）",num:"无变化",pron:"le-ER",m:"读 / 阅读",d:["写","听","说"],ex:"Leo el periódico cada mañana.",ez:"我每天早上看报。",c:[["leer en voz alta","朗读"],["leer un libro","读书"]],t:"两个 e 相连要分开读 le-er；变位 leo, lees, lee。"},
+{g:"学习与工作 · Escuela",w:"escribir",pos:"动词",pe:"v. tr.",gen:"无（按人称变位）",num:"无变化",pron:"es-kri-BIR",m:"写",d:["读","擦","画"],ex:"Escribo una carta a mi amiga.",ez:"我给朋友写一封信。",c:[["escribir a máquina","打字"],["escribir una carta","写信"]],t:"规则 -ir 动词：escribo, escribes；过去分词 escrito 不规则。"},
+{g:"学习与工作 · Escuela",w:"escuchar",pos:"动词",pe:"v. tr.",gen:"无（按人称变位）",num:"无变化",pron:"es-ku-CHAR",m:"听 / 收听",d:["看","说","写"],ex:"Escucho música mientras estudio.",ez:"我学习时听音乐。",c:[["escuchar la radio","听广播"],["escuchar a alguien","听某人说"]],t:"及物动词，直接跟宾语不加 a（escuchar música）；与 oír（听见）区分。"},
+{g:"学习与工作 · Escuela",w:"repetir",pos:"动词",pe:"v. tr.",gen:"无（按人称变位）",num:"无变化",pron:"re-pe-TIR",m:"重复 / 跟读",d:["停止","忘记","翻译"],ex:"¿Puede repetir, por favor?",ez:"能请您再说一遍吗？",c:[["repetir la pregunta","重复问题"],["repetir después de mí","跟我读"]],t:"词干元音变化 e→i：repito, repites；课堂高频用语 ¿Puede repetir?"},
+{g:"学习与工作 · Escuela",w:"universidad",pos:"名词",pe:"s. f.",gen:"阴性",num:"单数 la universidad｜复数 las universidades",pron:"u-ni-ver-si-DAD",m:"大学",d:["中学","图书馆","医院"],ex:"Estudio en la universidad.",ez:"我在上大学。",c:[["ir a la universidad","上大学"],["universidad pública","公立大学"]],t:"阴性，重音在 dad；注意首字母 u 不读 /ju/，直接读 u。"},
+{g:"学习与工作 · Trabajo",w:"trabajo",pos:"名词",pe:"s. m.",gen:"阳性",num:"单数 el trabajo｜复数 los trabajos",pron:"tra-BA-jo",m:"工作 / 上班",d:["假期","学习","休息"],ex:"Voy al trabajo en metro.",ez:"我坐地铁去上班。",c:[["ir al trabajo","去上班"],["buscar trabajo","找工作"]],t:"阳性；j 发喉音 /x/；对应动词 trabajar。"},
+{g:"学习与工作 · Trabajo",w:"oficina",pos:"名词",pe:"s. f.",gen:"阴性",num:"单数 la oficina｜复数 las oficinas",pron:"o-fi-SI-na",m:"办公室",d:["教室","商店","工厂"],ex:"Trabajo en una oficina pequeña.",ez:"我在一间小办公室工作。",c:[["oficina de correos","邮局"],["horario de oficina","办公时间"]],t:"阴性；c 在 i 前发 /θ/ 或 /s/，重音在 si。"},
+{g:"学习与工作 · Trabajo",w:"jefe",pos:"名词",pe:"s. m.",gen:"阳性",num:"单数 el jefe｜复数 los jefes",pron:"JE-fe",m:"老板 / 上司",d:["员工","顾客","同事"],ex:"Mi jefe está de vacaciones.",ez:"我老板在休假。",c:[["el jefe de la empresa","公司老板"],["hablar con el jefe","跟老板谈"]],t:"阳性；阴性为 la jefa；j 发喉音 /x/。"},
+{g:"学习与工作 · Trabajo",w:"empleado",pos:"名词",pe:"s. m.",gen:"阳性",num:"单数 el empleado｜复数 los empleados",pron:"em-ple-A-do",m:"雇员 / 职员",d:["老板","顾客","学生"],ex:"Es empleado de un banco.",ez:"他是一家银行的职员。",c:[["empleado de tienda","店员"],["los empleados de la empresa","公司员工"]],t:"阳性；阴性 empleada；来自动词 emplear（雇用）。"},
+{g:"学习与工作 · Trabajo",w:"empresa",pos:"名词",pe:"s. f.",gen:"阴性",num:"单数 la empresa｜复数 las empresas",pron:"em-PRE-sa",m:"公司 / 企业",d:["学校","商店","办公室"],ex:"Trabajo en una empresa grande.",ez:"我在一家大公司工作。",c:[["una empresa española","一家西班牙公司"],["dueño de la empresa","公司老板"]],t:"阴性；重音在 pre，别与 presa 混淆。"},
+{g:"学习与工作 · Trabajo",w:"ordenador",pos:"名词",pe:"s. m.",gen:"阳性",num:"单数 el ordenador｜复数 los ordenadores",pron:"or-de-na-DOR",m:"电脑 / 计算机",d:["手机","电视","计算器"],ex:"Trabajo con el ordenador todo el día.",ez:"我整天用电脑工作。",c:[["ordenador portátil","笔记本电脑"],["delante del ordenador","在电脑前"]],t:"阳性；西班牙用 ordenador，拉美多用 computadora。"},
+{g:"疑问与限定词 · Interrogativos",w:"qué",pos:"疑问词",pe:"pron. interrog.",gen:"无性数变化",num:"无变化",pron:"KE",m:"什么",d:["谁","哪里","什么时候"],ex:"¿Qué es esto?",ez:"这是什么？",c:[["¿Qué tal?","你好吗 / 怎么样？"],["¿Qué pasa?","怎么了？"]],t:"带重音符号区别于关系词 que；句首句尾都要加 ¿ ?。"},
+{g:"疑问与限定词 · Interrogativos",w:"quién",pos:"疑问词",pe:"pron. interrog.",gen:"无性数变化",num:"复数 quiénes",pron:"KIEN",m:"谁",d:["什么","哪里","哪个"],ex:"¿Quién es esa chica?",ez:"那个女孩是谁？",c:[["¿Quién es?","是谁？"],["¿De quién es?","这是谁的？"]],t:"指人，带重音符号；复数为 quiénes，前可加 de / con 等介词。"},
+{g:"疑问与限定词 · Interrogativos",w:"quiénes",pos:"疑问词",pe:"pron. interrog.",gen:"无性数变化",num:"复数形式（问多个人）",pron:"KIE-nes",m:"哪些人 / 谁们",d:["什么东西","哪里","几点"],ex:"¿Quiénes vienen a la fiesta?",ez:"哪些人来参加聚会？",c:[["¿Quiénes son?","他们是谁？"],["¿Quiénes estáis ahí?","谁在那边？"]],t:"quién 的复数，问两人以上；重音仍在 quié。"},
+{g:"疑问与限定词 · Interrogativos",w:"cuál",pos:"疑问词",pe:"pron. interrog.",gen:"无性数变化",num:"复数 cuáles",pron:"KWAL",m:"哪一个",d:["谁","多少","为什么"],ex:"¿Cuál es tu nombre?",ez:"你叫什么名字？",c:[["¿Cuál prefieres?","你更想要哪个？"],["¿Cuáles son?","是哪些？"]],t:"在多个中选一个用 cuál；问「什么是…」定义时用 qué。"},
+{g:"疑问与限定词 · Interrogativos",w:"cuáles",pos:"疑问词",pe:"pron. interrog.",gen:"无性数变化",num:"复数形式",pron:"KWA-les",m:"哪些",d:["谁","哪里","多少"],ex:"¿Cuáles son tus libros?",ez:"哪些是你的书？",c:[["¿Cuáles quieres?","你要哪些？"],["¿Cuáles son las reglas?","规则有哪些？"]],t:"cuál 的复数；后面常接 ser + 复数名词。"},
+{g:"疑问与限定词 · Interrogativos",w:"dónde",pos:"疑问词",pe:"adv. interrog.",gen:"无性数变化",num:"无变化",pron:"DON-de",m:"哪里 / 在哪儿",d:["什么时候","谁","什么"],ex:"¿Dónde está la estación?",ez:"车站在哪里？",c:[["¿De dónde eres?","你从哪里来？"],["¿Dónde vives?","你住哪儿？"]],t:"带重音；搭配 estar 问位置，a dónde 问去向。"},
+{g:"疑问与限定词 · Interrogativos",w:"cuándo",pos:"疑问词",pe:"adv. interrog.",gen:"无性数变化",num:"无变化",pron:"KWAN-do",m:"什么时候",d:["哪里","谁","多少"],ex:"¿Cuándo llega el tren?",ez:"火车什么时候到？",c:[["¿Cuándo es tu cumpleaños?","你生日是什么时候？"],["¿Desde cuándo?","从什么时候起？"]],t:"带重音符号；回答常用 el lunes / mañana / a las ocho。"},
+{g:"疑问与限定词 · Interrogativos",w:"por qué",pos:"疑问短语",pe:"loc. interrog.",gen:"无性数变化",num:"无变化",pron:"por-KE",m:"为什么",d:["怎么样","什么时候","在哪里"],ex:"¿Por qué estudias español?",ez:"你为什么学西班牙语？",c:[["¿Por qué no?","为什么不呢？"],["No sé por qué","我不知道为什么"]],t:"分开写且 qué 带重音；回答用 porque（因为，连写不带重音）。"},
+{g:"疑问与限定词 · Interrogativos",w:"cómo",pos:"疑问词",pe:"adv. interrog.",gen:"无性数变化",num:"无变化",pron:"KO-mo",m:"怎么样 / 如何",d:["为什么","什么时候","哪里"],ex:"¿Cómo estás?",ez:"你好吗？",c:[["¿Cómo te llamas?","你叫什么名字？"],["¿Cómo se dice...?","…用西语怎么说？"]],t:"带重音；¿Cómo estás? 是 A1 最常用问候句之一。"},
+{g:"疑问与限定词 · Interrogativos",w:"cuánto",pos:"疑问词",pe:"adj./pron. interrog.",gen:"随名词变化：cuánta / cuántos / cuántas",num:"有单复数变化",pron:"KWAN-to",m:"多少",d:["哪个","谁","怎么样"],ex:"¿Cuánto cuesta?",ez:"多少钱？",c:[["¿Cuántos años tienes?","你几岁？"],["¿Cuánto tiempo?","多长时间？"]],t:"问价格时不变形 ¿Cuánto cuesta?；问年龄用 ¿Cuántos años tienes?。"},
+{g:"疑问与限定词 · Determinantes",w:"este",pos:"指示限定词",pe:"adj. demostrativo",gen:"阳性",num:"单数 este｜复数 estos",pron:"ES-te",m:"这个",d:["那个","那边那个","我的"],ex:"Este libro es mío.",ez:"这本书是我的。",c:[["este año","今年"],["este fin de semana","这个周末"]],t:"指离说话人近的阳性名词；阴性 esta、复数 estos/estas。"},
+{g:"疑问与限定词 · Determinantes",w:"esta",pos:"指示限定词",pe:"adj. demostrativo",gen:"阴性",num:"单数 esta｜复数 estas",pron:"ES-ta",m:"这个（阴性）",d:["那个","那边那个","你的"],ex:"Esta casa es muy grande.",ez:"这栋房子很大。",c:[["esta mañana","今天早上"],["esta semana","这周"]],t:"修饰阴性名词；esta mañana 里 esta 相当于「今天」。"},
+{g:"疑问与限定词 · Determinantes",w:"estos",pos:"指示限定词",pe:"adj. demostrativo",gen:"阳性",num:"复数形式",pron:"ES-tos",m:"这些（阳性）",d:["那些","这一个","那一个"],ex:"Estos zapatos son nuevos.",ez:"这些鞋是新的。",c:[["estos días","这几天"],["estos libros","这些书"]],t:"este 的阳性复数，形容词与名词都要用复数：estos zapatos nuevos。"},
+{g:"疑问与限定词 · Determinantes",w:"estas",pos:"指示限定词",pe:"adj. demostrativo",gen:"阴性",num:"复数形式",pron:"ES-tas",m:"这些（阴性）",d:["那些","这一个","那一个"],ex:"Estas sillas están libres.",ez:"这些椅子空着。",c:[["estas vacaciones","这个假期"],["estas palabras","这些词"]],t:"esta 的阴性复数；注意与 está（动词 estar 第三人称）拼写差重音。"},
+{g:"疑问与限定词 · Determinantes",w:"ese",pos:"指示限定词",pe:"adj. demostrativo",gen:"阳性",num:"单数 ese｜复数 esos",pron:"E-se",m:"那个",d:["这个","那边那个","我的"],ex:"Ese hombre es mi tío.",ez:"那个男人是我叔叔。",c:[["ese día","那天"],["por eso","所以"]],t:"指离听话人近、离说话人稍远的阳性名词；阴性 esa。"},
+{g:"疑问与限定词 · Determinantes",w:"esa",pos:"指示限定词",pe:"adj. demostrativo",gen:"阴性",num:"单数 esa｜复数 esas",pron:"E-sa",m:"那个（阴性）",d:["这个","那边那个","你的"],ex:"Esa tienda cierra pronto.",ez:"那家店快关门了。",c:[["esa noche","那天晚上"],["esa vez","那一次"]],t:"修饰阴性名词；与 ésa（代词，旧写法）不同，限定词不带重音。"},
+{g:"疑问与限定词 · Determinantes",w:"aquel",pos:"指示限定词",pe:"adj. demostrativo",gen:"阳性",num:"单数 aquel｜复数 aquellos",pron:"a-KEL",m:"那边那个 / 远处的那个",d:["这个","那个","我的"],ex:"Aquel edificio es el museo.",ez:"远处那栋楼是博物馆。",c:[["aquel día","那一天"],["en aquel momento","在那一刻"]],t:"指离双方都远的事物；阴性 aquella，复数 aquellos/aquellas。"},
+{g:"疑问与限定词 · Determinantes",w:"mi",pos:"物主限定词",pe:"adj. posesivo",gen:"无性变化",num:"复数 mis",pron:"MI",m:"我的",d:["你的","他的","我们的"],ex:"Mi hermana se llama Ana.",ez:"我妹妹叫安娜。",c:[["mi casa","我家"],["mis amigos","我的朋友们"]],t:"只随「所拥有物」的数变：mi libro / mis libros；不随所有者性别变。"},
+{g:"疑问与限定词 · Determinantes",w:"tu",pos:"物主限定词",pe:"adj. posesivo",gen:"无性变化",num:"复数 tus",pron:"TU",m:"你的",d:["我的","他的","他们的"],ex:"¿Dónde está tu mochila?",ez:"你的书包在哪儿？",c:[["tu nombre","你的名字"],["tus padres","你的父母"]],t:"不带重音，与 tú（你，代词）区分；复数 tus。"},
+{g:"疑问与限定词 · Determinantes",w:"su",pos:"物主限定词",pe:"adj. posesivo",gen:"无性变化",num:"复数 sus",pron:"SU",m:"他/她/您（们）的",d:["我的","你的","我们的"],ex:"Su casa está cerca.",ez:"他家离这儿很近。",c:[["su teléfono","他的电话"],["sus hijos","他的孩子们"]],t:"一个 su 可指 él/ella/usted/ellos 的；为避免歧义常说 de él / de ella。"},
+{g:"动物与自然 · Animales",w:"pájaro",pos:"名词",pe:"s. m.",gen:"阳性",num:"单数 el pájaro｜复数 los pájaros",pron:"PA-ja-ro",m:"鸟",d:["鱼","猫","马"],ex:"Un pájaro canta en el árbol.",ez:"一只鸟在树上唱歌。",c:[["pájaro pequeño","小鸟"],["volar como un pájaro","像鸟一样飞"]],t:"阳性，重音在 pá 带符号；j 发喉音 /x/。"},
+{g:"动物与自然 · Animales",w:"pez",pos:"名词",pe:"s. m.",gen:"阳性",num:"单数 el pez｜复数 los peces",pron:"PES",m:"鱼",d:["鸟","猫","牛"],ex:"Hay un pez en el agua.",ez:"水里有一条鱼。",c:[["pez de colores","金鱼"],["pescar un pez","钓到一条鱼"]],t:"阳性；以 -z 结尾复数变 -ces：peces；pescado 指「鱼肉（食物）」。"},
+{g:"动物与自然 · Animales",w:"caballo",pos:"名词",pe:"s. m.",gen:"阳性",num:"单数 el caballo｜复数 los caballos",pron:"ka-BA-llo",m:"马",d:["牛","羊","狗"],ex:"El caballo corre por el campo.",ez:"马在田野里跑。",c:[["montar a caballo","骑马"],["a caballo","骑着马"]],t:"阳性；ll 发 /ʎ/ 或 /ʝ/，近似「列」；阴性 yegua。"},
+{g:"动物与自然 · Animales",w:"vaca",pos:"名词",pe:"s. f.",gen:"阴性",num:"单数 la vaca｜复数 las vacas",pron:"BA-ka",m:"母牛 / 奶牛",d:["马","猪","鸡"],ex:"La vaca da leche.",ez:"奶牛产奶。",c:[["leche de vaca","牛奶"],["una vaca en el campo","田里的牛"]],t:"阴性；公牛是 toro；carne de vaca 指牛肉。"},
+{g:"动物与自然 · Animales",w:"cerdo",pos:"名词",pe:"s. m.",gen:"阳性",num:"单数 el cerdo｜复数 los cerdos",pron:"SER-do",m:"猪",d:["牛","羊","马"],ex:"El cerdo está en la granja.",ez:"猪在农场里。",c:[["carne de cerdo","猪肉"],["cerdo ibérico","伊比利亚黑猪"]],t:"阳性；c 在 e 前发 /θ/ 或 /s/；肉用 carne de cerdo。"},
+{g:"动物与自然 · Animales",w:"oveja",pos:"名词",pe:"s. f.",gen:"阴性",num:"单数 la oveja｜复数 las ovejas",pron:"o-BE-ja",m:"绵羊",d:["山羊","牛","猪"],ex:"Las ovejas comen hierba.",ez:"绵羊吃草。",c:[["lana de oveja","羊毛"],["un rebaño de ovejas","一群羊"]],t:"阴性；j 发喉音 /x/；羊肉说 cordero。"},
+{g:"动物与自然 · Animales",w:"ratón",pos:"名词",pe:"s. m.",gen:"阳性",num:"单数 el ratón｜复数 los ratones",pron:"ra-TON",m:"老鼠 / 鼠标",d:["猫","鸟","兔子"],ex:"El gato corre detrás del ratón.",ez:"猫追着老鼠跑。",c:[["ratón de ordenador","鼠标"],["un ratón pequeño","小老鼠"]],t:"阳性；复数重音消失：ratones；也指电脑鼠标。"},
+{g:"动物与自然 · Animales",w:"insecto",pos:"名词",pe:"s. m.",gen:"阳性",num:"单数 el insecto｜复数 los insectos",pron:"in-SEK-to",m:"昆虫",d:["鸟","鱼","花"],ex:"Hay un insecto en la mesa.",ez:"桌上有一只虫子。",c:[["picadura de insecto","虫咬"],["insecto volador","飞虫"]],t:"阳性；重音在 sec，别读成 ínsekto。"},
+{g:"动物与自然 · Naturaleza",w:"flor",pos:"名词",pe:"s. f.",gen:"阴性",num:"单数 la flor｜复数 las flores",pron:"FLOR",m:"花",d:["树","草","叶子"],ex:"La flor es roja.",ez:"这朵花是红色的。",c:[["una flor bonita","一朵漂亮的花"],["flores frescas","鲜花"]],t:"阴性，虽以 -r 结尾；复数 flores 重音前移。常见例外词。"},
+{g:"动物与自然 · Naturaleza",w:"árbol",pos:"名词",pe:"s. m.",gen:"阳性",num:"单数 el árbol｜复数 los árboles",pron:"AR-bol",m:"树",d:["花","草","石头"],ex:"Hay un árbol delante de casa.",ez:"房前有一棵树。",c:[["subir a un árbol","爬树"],["a la sombra del árbol","在树荫下"]],t:"阳性；重音在 ár 带符号，复数 árboles 重音不变位置但加 -es。"},
+{g:"动物与自然 · Naturaleza",w:"hoja",pos:"名词",pe:"s. f.",gen:"阴性",num:"单数 la hoja｜复数 las hojas",pron:"O-ja",m:"叶子 / 纸张",d:["花","树枝","根"],ex:"Las hojas caen en otoño.",ez:"秋天叶子落下来。",c:[["hoja de papel","一张纸"],["hojas verdes","绿叶"]],t:"阴性；h 不发音；一词两义：树叶 / 一页纸。"},
+{g:"动物与自然 · Naturaleza",w:"bosque",pos:"名词",pe:"s. m.",gen:"阳性",num:"单数 el bosque｜复数 los bosques",pron:"BOS-ke",m:"森林",d:["河","山","海滩"],ex:"Caminamos por el bosque.",ez:"我们在森林里散步。",c:[["un bosque grande","大片森林"],["perderse en el bosque","在林中迷路"]],t:"阳性；重音在 bos；que 里 u 不发音。"},
+{g:"动物与自然 · Naturaleza",w:"montaña",pos:"名词",pe:"s. f.",gen:"阴性",num:"单数 la montaña｜复数 las montañas",pron:"mon-TA-nya",m:"山 / 山脉",d:["河","海","森林"],ex:"La montaña está lejos.",ez:"那座山很远。",c:[["subir la montaña","爬山"],["montaña alta","高山"]],t:"阴性；ñ 发 /ɲ/，近似「尼」；山区说 la sierra。"},
+{g:"动物与自然 · Naturaleza",w:"río",pos:"名词",pe:"s. m.",gen:"阳性",num:"单数 el río｜复数 los ríos",pron:"RI-o",m:"河 / 河流",d:["湖","山","海"],ex:"El río pasa por la ciudad.",ez:"这条河穿过城市。",c:[["a orillas del río","在河边"],["cruzar el río","过河"]],t:"阳性；í 带重音表示两个音节分开读 rí-o，不是双元音。"},
+{g:"动物与自然 · Naturaleza",w:"mar",pos:"名词",pe:"s. m./f.",gen:"阳/阴均可（常用 el mar）",num:"单数 el mar｜复数 los mares",pron:"MAR",m:"海",d:["河","湖","山"],ex:"Vamos al mar en verano.",ez:"夏天我们去海边。",c:[["ir al mar","去海边"],["mar azul","蔚蓝的大海"]],t:"日常用阳性 el mar；诗歌/航海语境可用 la mar。与 playa（海滩）区分。"},
+{g:"动物与自然 · Naturaleza",w:"cielo",pos:"名词",pe:"s. m.",gen:"阳性",num:"单数 el cielo｜复数 los cielos",pron:"SIE-lo",m:"天空",d:["大地","大海","云"],ex:"El cielo está despejado.",ez:"天空晴朗无云。",c:[["cielo azul","蓝天"],["al cielo","向天空"]],t:"阳性；c 在 i 前发 /θ/ 或 /s/；也可指「天堂」。"},
+{g:"动物与自然 · Naturaleza",w:"nube",pos:"名词",pe:"s. f.",gen:"阴性",num:"单数 la nube｜复数 las nubes",pron:"NU-be",m:"云",d:["雨","风","雪"],ex:"Hay nubes en el cielo.",ez:"天上有云。",c:[["nube gris","乌云"],["cielo nublado","多云的天"]],t:"阴性；「多云」用 está nublado，不说 hay muchas nubes 也能表达。"},
+{g:"动物与自然 · Naturaleza",w:"viento",pos:"名词",pe:"s. m.",gen:"阳性",num:"单数 el viento｜复数 los vientos",pron:"VIEN-to",m:"风",d:["雨","云","雪"],ex:"Hoy hace mucho viento.",ez:"今天风很大。",c:[["hacer viento","刮风"],["viento fuerte","大风"]],t:"阳性；说天气用 hace viento（动词 hacer），不用 es/está。"},
+{g:"动物与自然 · Naturaleza",w:"nieve",pos:"名词",pe:"s. f.",gen:"阴性",num:"单数 la nieve（一般不用复数）",pron:"NIE-ve",m:"雪",d:["雨","风","冰"],ex:"La nieve cubre la montaña.",ez:"雪覆盖了山。",c:[["caer la nieve","下雪"],["blanco como la nieve","雪白"]],t:"阴性；「下雪」说 nevar 或 cae nieve，天气句用 nieva。"},
+{g:"动物与自然 · Naturaleza",w:"fuego",pos:"名词",pe:"s. m.",gen:"阳性",num:"单数 el fuego｜复数 los fuegos",pron:"FUE-go",m:"火",d:["水","土","空气"],ex:"No juegues con fuego.",ez:"别玩火。",c:[["hacer fuego","生火"],["¡Fuego!","着火啦！"]],t:"阳性；fue- 是双元音；「生火/点火」用 hacer 或 encender。"},
+{g:"动物与自然 · Naturaleza",w:"tierra",pos:"名词",pe:"s. f.",gen:"阴性",num:"单数 la tierra｜复数 las tierras",pron:"TIE-rra",m:"土地 / 泥土 / 地球",d:["天空","海洋","火"],ex:"La planta crece en la tierra.",ez:"植物在土里生长。",c:[["la Tierra","地球"],["tierra seca","干土"]],t:"阴性；rr 颤音；首字母大写 la Tierra 指地球。"},
+{g:"动物与自然 · Naturaleza",w:"luna",pos:"名词",pe:"s. f.",gen:"阴性",num:"单数 la luna｜复数 las lunas",pron:"LU-na",m:"月亮",d:["太阳","星星","云"],ex:"La luna sale por la noche.",ez:"月亮在夜里升起。",c:[["luna llena","满月"],["a la luz de la luna","月光下"]],t:"阴性；与 el sol（太阳）成对；luna de miel 是「蜜月」。"},
+{g:"动物与自然 · Naturaleza",w:"estrella",pos:"名词",pe:"s. f.",gen:"阴性",num:"单数 la estrella｜复数 las estrellas",pron:"es-TRE-lla",m:"星星",d:["月亮","太阳","云"],ex:"Se ven muchas estrellas.",ez:"能看见很多星星。",c:[["estrella fugaz","流星"],["cielo de estrellas","满天星斗"]],t:"阴性；ll 发 /ʎ/ 或 /ʝ/；也可指「明星」。"},
+{g:"动物与自然 · Naturaleza",w:"campo",pos:"名词",pe:"s. m.",gen:"阳性",num:"单数 el campo｜复数 los campos",pron:"KAM-po",m:"田野 / 乡下",d:["城市","海边","森林"],ex:"Vivimos en el campo.",ez:"我们住在乡下。",c:[["ir al campo","去乡下"],["trabajar en el campo","干农活"]],t:"阳性；与 la ciudad（城市）相对；也可指「球场/场地」。"},
+{g:"动物与自然 · Naturaleza",w:"animal",pos:"名词",pe:"s. m.",gen:"阳性",num:"单数 el animal｜复数 los animales",pron:"a-ni-MAL",m:"动物",d:["植物","人","昆虫"],ex:"El perro es mi animal favorito.",ez:"狗是我最喜欢的动物。",c:[["animal doméstico","家养动物"],["los animales del bosque","森林里的动物"]],t:"阳性，重音在 mal；以 -l 结尾，复数加 -es：animales。"},
+{g:"数字 · Números",w:"seis",pos:"数词",pe:"numeral",gen:"无性数变化",num:"无变化",pron:"SEIS",m:"六",d:["七","八","九"],ex:"Tengo seis años.",ez:"我六岁。",c:[["las seis","六点钟"],["seis personas","六个人"]],t:"不变形；问年龄用 tener：tengo seis años。"},
+{g:"数字 · Números",w:"siete",pos:"数词",pe:"numeral",gen:"无性数变化",num:"无变化",pron:"SIE-te",m:"七",d:["六","八","十"],ex:"Son las siete de la mañana.",ez:"现在是早上七点。",c:[["a las siete","七点时"],["siete días","七天"]],t:"不变形；一周七天说 los siete días de la semana。"},
+{g:"数字 · Números",w:"ocho",pos:"数词",pe:"numeral",gen:"无性数变化",num:"无变化",pron:"O-cho",m:"八",d:["七","九","六"],ex:"La clase empieza a las ocho.",ez:"八点开始上课。",c:[["las ocho","八点钟"],["ocho horas","八小时"]],t:"不变形；ch 发 /tʃ/；报时用 Son las ocho。"},
+{g:"数字 · Números",w:"nueve",pos:"数词",pe:"numeral",gen:"无性数变化",num:"无变化",pron:"NUE-ve",m:"九",d:["八","十","七"],ex:"Trabajo nueve horas al día.",ez:"我一天工作九小时。",c:[["las nueve","九点钟"],["nueve meses","九个月"]],t:"不变形；nue- 是双元音，与 nuevo（新的）同根。"},
+{g:"数字 · Números",w:"once",pos:"数词",pe:"numeral",gen:"无性数变化",num:"无变化",pron:"ON-se",m:"十一",d:["十","十二","十三"],ex:"Son las once de la noche.",ez:"现在是晚上十一点。",c:[["a las once","十一点"],["once jugadores","十一名球员"]],t:"11–15 是独立词形，不按「十+一」拼；c 在 e 前发 /θ/ 或 /s/。"},
+{g:"数字 · Números",w:"doce",pos:"数词",pe:"numeral",gen:"无性数变化",num:"无变化",pron:"DO-se",m:"十二",d:["十一","十三","二十"],ex:"Un año tiene doce meses.",ez:"一年有十二个月。",c:[["las doce","十二点 / 中午"],["doce euros","十二欧元"]],t:"不变形；las doce 也指「中午十二点」(mediodía)。"},
+{g:"数字 · Números",w:"trece",pos:"数词",pe:"numeral",gen:"无性数变化",num:"无变化",pron:"TRE-se",m:"十三",d:["十二","十四","三十"],ex:"Hay trece alumnos en clase.",ez:"班上有十三名学生。",c:[["trece personas","十三人"],["el día trece","十三号"]],t:"11–15 用 -ce 结尾；16 起才用 dieci-：dieciséis。"},
+{g:"数字 · Números",w:"catorce",pos:"数词",pe:"numeral",gen:"无性数变化",num:"无变化",pron:"ka-TOR-se",m:"十四",d:["十三","十五","四十"],ex:"Mi hermana tiene catorce años.",ez:"我妹妹十四岁。",c:[["catorce días","十四天 / 两周"],["el catorce de julio","七月十四日"]],t:"不变形；catorce días 在口语里常指「两周」。"},
+{g:"数字 · Números",w:"quince",pos:"数词",pe:"numeral",gen:"无性数变化",num:"无变化",pron:"KIN-se",m:"十五",d:["十四","十六","五十"],ex:"Llego a las quince horas.",ez:"我十五点到（下午三点）。",c:[["quince minutos","一刻钟"],["las quince","十五点"]],t:"不变形；24 小时制里 las quince = 下午三点。"},
+{g:"数字 · Números",w:"veinte",pos:"数词",pe:"numeral",gen:"无性数变化",num:"无变化",pron:"VEIN-te",m:"二十",d:["十二","三十","十九"],ex:"Cuesta veinte euros.",ez:"这个要二十欧元。",c:[["veinte personas","二十人"],["los años veinte","二十年代"]],t:"不变形；21–29 写作 veintiuno / veintidós 等连写。"},
+{g:"数字 · Números",w:"treinta",pos:"数词",pe:"numeral",gen:"无性数变化",num:"无变化",pron:"TREIN-ta",m:"三十",d:["十三","二十","四十"],ex:"Un mes tiene treinta días.",ez:"一个月有三十天。",c:[["treinta euros","三十欧元"],["las treinta","三十岁上下（口语）"]],t:"不变形；31 起用 y：treinta y uno，不再连写。"},
+{g:"数字 · Números",w:"mil",pos:"数词",pe:"numeral",gen:"无性数变化",num:"复数 miles（表「数千」）",pron:"MIL",m:"一千",d:["一百","一万","一百万"],ex:"Gané mil euros.",ez:"我赚了一千欧元。",c:[["mil personas","一千人"],["miles de personas","数千人"]],t:"mil 前不加 un（不说 un mil）；「数千」用 miles de + 名词。"},
+{g:"数字 · Números",w:"primero",pos:"序数词",pe:"numeral ordinal",gen:"阳性（阴性 primera）",num:"单数 primero｜复数 primeros",pron:"pri-ME-ro",m:"第一",d:["第二","最后","下一个"],ex:"Hoy es mi primer día de clase.",ez:"今天是我第一天上课。",c:[["el primero de enero","一月一日"],["en primer lugar","首先"]],t:"阳性名词前短尾成 primer（mi primer día）；日期用 el primero。"},
+{g:"时间与日期 · Tiempo",w:"martes",pos:"名词",pe:"s. m.",gen:"阳性",num:"单复数同形 el martes｜los martes",pron:"MAR-tes",m:"星期二",d:["星期一","星期三","星期四"],ex:"El martes tengo examen.",ez:"我星期二有考试。",c:[["el martes que viene","下周二"],["los martes","每逢周二"]],t:"阳性，单复数同形；星期名不大写，加 el 表示「在周二」。"},
+{g:"时间与日期 · Tiempo",w:"miércoles",pos:"名词",pe:"s. m.",gen:"阳性",num:"单复数同形 el miércoles｜los miércoles",pron:"MIER-ko-les",m:"星期三",d:["星期二","星期四","星期五"],ex:"Nos vemos el miércoles.",ez:"我们周三见。",c:[["el miércoles por la tarde","周三下午"],["todos los miércoles","每周三"]],t:"阳性，重音在 miér 带符号；单复数同形，靠冠词区分。"},
+{g:"时间与日期 · Tiempo",w:"jueves",pos:"名词",pe:"s. m.",gen:"阳性",num:"单复数同形 el jueves｜los jueves",pron:"JUE-ves",m:"星期四",d:["星期三","星期五","星期六"],ex:"El jueves voy al médico.",ez:"我周四去看医生。",c:[["el jueves Santo","圣周四"],["los jueves","每逢周四"]],t:"阳性，单复数同形；j 发喉音 /x/。"},
+{g:"时间与日期 · Tiempo",w:"viernes",pos:"名词",pe:"s. m.",gen:"阳性",num:"单复数同形 el viernes｜los viernes",pron:"VIER-nes",m:"星期五",d:["星期四","星期六","星期日"],ex:"El viernes salimos con amigos.",ez:"周五我们和朋友出去。",c:[["el viernes por la noche","周五晚上"],["Viernes Santo","耶稣受难日"]],t:"阳性，单复数同形；注意 -nes 结尾与 lunes / martes 同类。"},
+{g:"时间与日期 · Tiempo",w:"sábado",pos:"名词",pe:"s. m.",gen:"阳性",num:"单数 el sábado｜复数 los sábados",pron:"SA-ba-do",m:"星期六",d:["星期五","星期日","星期一"],ex:"El sábado no trabajo.",ez:"我周六不上班。",c:[["el sábado por la mañana","周六上午"],["todos los sábados","每个周六"]],t:"阳性，重音在 sá 带符号；周末是 el fin de semana。"},
+{g:"时间与日期 · Tiempo",w:"domingo",pos:"名词",pe:"s. m.",gen:"阳性",num:"单数 el domingo｜复数 los domingos",pron:"do-MIN-go",m:"星期日",d:["星期六","星期一","星期五"],ex:"Los domingos comemos en familia.",ez:"周日我们全家一起吃饭。",c:[["el domingo por la tarde","周日下午"],["todos los domingos","每个周日"]],t:"阳性；一周从 lunes 开始、domingo 结束，日历上常标 D。"},
+{g:"时间与日期 · Tiempo",w:"fin de semana",pos:"名词短语",pe:"loc. s. m.",gen:"阳性",num:"单数 el fin de semana｜复数 los fines de semana",pron:"fin-de-se-MA-na",m:"周末",d:["工作日","假期","周一"],ex:"¿Qué haces el fin de semana?",ez:"你周末做什么？",c:[["el fin de semana que viene","下周末"],["pasar el fin de semana","过周末"]],t:"阳性；复数时只把 fin 变 fines：los fines de semana。"},
+{g:"时间与日期 · Tiempo",w:"tarde",pos:"名词",pe:"s. f.",gen:"阴性",num:"单数 la tarde｜复数 las tardes",pron:"TAR-de",m:"下午 / 傍晚",d:["早上","夜里","中午"],ex:"Por la tarde estudio español.",ez:"我下午学西语。",c:[["buenas tardes","下午好"],["por la tarde","在下午"]],t:"阴性；也作副词「晚」(llegar tarde 迟到)，两种用法都常用。"},
+{g:"时间与日期 · Tiempo",w:"mediodía",pos:"名词",pe:"s. m.",gen:"阳性",num:"单数 el mediodía｜复数 los mediodías",pron:"me-dio-DI-a",m:"中午",d:["午夜","傍晚","清晨"],ex:"Comemos al mediodía.",ez:"我们中午吃饭。",c:[["al mediodía","在中午"],["las doce del mediodía","中午十二点"]],t:"阳性（复合词，虽含 día 仍为阳性）；í 带重音。"},
+{g:"时间与日期 · Tiempo",w:"minuto",pos:"名词",pe:"s. m.",gen:"阳性",num:"单数 el minuto｜复数 los minutos",pron:"mi-NU-to",m:"分钟",d:["小时","秒钟","星期"],ex:"Espera un minuto, por favor.",ez:"请等一分钟。",c:[["un minuto","一分钟"],["a las ocho y cinco minutos","八点零五分"]],t:"阳性；报时常用 y / menos：las ocho y diez（八点十分）。"},
+{g:"时间与日期 · Tiempo",w:"fecha",pos:"名词",pe:"s. f.",gen:"阴性",num:"单数 la fecha｜复数 las fechas",pron:"FE-cha",m:"日期",d:["时间","小时","星期"],ex:"¿Cuál es la fecha de hoy?",ez:"今天是几号？",c:[["fecha de nacimiento","出生日期"],["poner la fecha","写上日期"]],t:"阴性；ch 发 /tʃ/；日期用「el + 数字 + de + 月份」，只有一号用 primero。"},
+{g:"时间与日期 · Tiempo",w:"cumpleaños",pos:"名词",pe:"s. m.",gen:"阳性",num:"单复数同形 el cumpleaños｜los cumpleaños",pron:"kum-ple-A-nyos",m:"生日",d:["节日","假期","婚礼"],ex:"Hoy es mi cumpleaños.",ez:"今天是我的生日。",c:[["feliz cumpleaños","生日快乐"],["la tarta de cumpleaños","生日蛋糕"]],t:"阳性，单复数同形；祝贺说 ¡Feliz cumpleaños!，不用 feliz cumple。"},
+{g:"高频动词 · Verbos",w:"llamarse",pos:"反身动词",pe:"v. prnl.",gen:"无（按人称变位）",num:"无变化",pron:"lla-MAR-se",m:"名叫 / 名字是",d:["打电话","称呼别人","写字"],ex:"Me llamo Carlos. ¿Y tú?",ez:"我叫卡洛斯，你呢？",c:[["¿Cómo te llamas?","你叫什么名字？"],["llamarse Ana","名叫安娜"]],t:"反身动词：me llamo / te llamas / se llama；问名字固定用 ¿Cómo te llamas?"},
+{g:"高频动词 · Verbos",w:"llamar",pos:"动词",pe:"v. tr.",gen:"无（按人称变位）",num:"无变化",pron:"lla-MAR",m:"叫 / 打电话",d:["回答","挂断","写字"],ex:"Te llamo esta tarde.",ez:"我下午给你打电话。",c:[["llamar por teléfono","打电话"],["llamar a la puerta","敲门"]],t:"规则 -ar；「给某人打电话」用 llamar a + 人；与 llamarse（名叫）区分。"},
+{g:"高频动词 · Verbos",w:"decir",pos:"动词",pe:"v. tr.",gen:"无（按人称变位）",num:"无变化",pron:"de-SIR",m:"说 / 告诉",d:["听","问","读"],ex:"¿Qué dices?",ez:"你说什么？",c:[["decir la verdad","说实话"],["¿Cómo se dice...?","…怎么说？"]],t:"不规则：digo, dices, dice, dicen；过去分词 dicho。c 在 i 前发 /θ/ 或 /s/。"},
+{g:"高频动词 · Verbos",w:"preguntar",pos:"动词",pe:"v. tr.",gen:"无（按人称变位）",num:"无变化",pron:"pre-gun-TAR",m:"问 / 提问",d:["回答","解释","重复"],ex:"Quiero preguntar una cosa.",ez:"我想问一件事。",c:[["preguntar por alguien","问候某人"],["hacer una pregunta","提个问题"]],t:"规则 -ar；名词是 la pregunta；「问某人」用 preguntar a + 人。"},
+{g:"高频动词 · Verbos",w:"responder",pos:"动词",pe:"v. tr./intr.",gen:"无（按人称变位）",num:"无变化",pron:"res-pon-DER",m:"回答",d:["提问","忘记","打断"],ex:"Responde a mi pregunta, por favor.",ez:"请回答我的问题。",c:[["responder a una pregunta","回答问题"],["responder bien","答得好"]],t:"规则 -er；回答「问题」时介词用 a：responder a la pregunta。"},
+{g:"高频动词 · Verbos",w:"saber",pos:"动词",pe:"v. tr.",gen:"无（按人称变位）",num:"无变化",pron:"sa-BER",m:"知道 / 会（技能）",d:["认识","忘记","教"],ex:"No sé la respuesta.",ez:"我不知道答案。",c:[["saber español","会西班牙语"],["no sé","我不知道"]],t:"第一人称不规则：sé, sabes, sabe；saber + 原形动词表示「会做某事」。"},
+{g:"高频动词 · Verbos",w:"conocer",pos:"动词",pe:"v. tr.",gen:"无（按人称变位）",num:"无变化",pron:"ko-no-SER",m:"认识 / 熟悉（人或地方）",d:["知道某事","忘记","背诵"],ex:"Conozco a tu hermana.",ez:"我认识你姐姐。",c:[["conocer a alguien","认识某人"],["conocer la ciudad","熟悉这座城市"]],t:"第一人称不规则：conozco；认识「人」要加介词 a：conocer a Ana。与 saber 区分。"},
+{g:"高频动词 · Verbos",w:"pensar",pos:"动词",pe:"v. tr./intr.",gen:"无（按人称变位）",num:"无变化",pron:"pen-SAR",m:"想 / 认为",d:["知道","说","忘记"],ex:"Pienso que es una buena idea.",ez:"我觉得这是个好主意。",c:[["pensar en alguien","想念某人"],["pensar que...","认为…"]],t:"词干变化 e→ie：pienso, piensas；「考虑某事」用 pensar en。"},
+{g:"高频动词 · Verbos",w:"creer",pos:"动词",pe:"v. tr.",gen:"无（按人称变位）",num:"无变化",pron:"kre-ER",m:"相信 / 认为",d:["怀疑","知道","否认"],ex:"Creo que sí.",ez:"我觉得是的。",c:[["creer en algo","相信某事物"],["¡No lo creo!","我不信！"]],t:"两个 e 相连要分读 cre-er；变位 creo, crees, cree；与 pensar 近义。"},
+{g:"高频动词 · Verbos",w:"mirar",pos:"动词",pe:"v. tr.",gen:"无（按人称变位）",num:"无变化",pron:"mi-RAR",m:"看 / 注视",d:["听见","摸","说"],ex:"Mira la pizarra, por favor.",ez:"请看黑板。",c:[["mirar la televisión","看电视"],["¡Mira!","你看！"]],t:"规则 -ar；主动「去看」用 mirar，被动「看见」用 ver。"},
+{g:"高频动词 · Verbos",w:"ver",pos:"动词",pe:"v. tr.",gen:"无（按人称变位）",num:"无变化",pron:"BER",m:"看见 / 看",d:["听见","触摸","闻"],ex:"No veo nada.",ez:"我什么也看不见。",c:[["ver la tele","看电视"],["nos vemos","回头见"]],t:"不规则：veo, ves, ve；过去分词 visto。Nos vemos 是常用道别语。"},
+{g:"高频动词 · Verbos",w:"oír",pos:"动词",pe:"v. tr.",gen:"无（按人称变位）",num:"无变化",pron:"o-IR",m:"听见",d:["看见","说","摸"],ex:"Oigo un ruido.",ez:"我听见一个声音。",c:[["oír la radio","听广播"],["¡Oye!","喂 / 听我说！"]],t:"极不规则：oigo, oyes, oye, oímos；í 带重音。与 escuchar（主动听）区分。"},
+{g:"高频动词 · Verbos",w:"tocar",pos:"动词",pe:"v. tr.",gen:"无（按人称变位）",num:"无变化",pron:"to-KAR",m:"摸 / 弹（乐器）",d:["看","听","闻"],ex:"No toques la puerta, está pintada.",ez:"别碰门，刚刷了漆。",c:[["tocar el piano","弹钢琴"],["tocar la puerta","敲门"]],t:"规则 -ar，但过去时 yo 变 toqué（c→qu）；也指「轮到」：me toca a mí。"},
+{g:"高频动词 · Verbos",w:"abrir",pos:"动词",pe:"v. tr.",gen:"无（按人称变位）",num:"无变化",pron:"a-BRIR",m:"打开",d:["关上","锁上","打破"],ex:"Abre la ventana, por favor.",ez:"请把窗户打开。",c:[["abrir la puerta","开门"],["abrir un libro","翻开书"]],t:"规则 -ir：abro, abres；过去分词不规则 abierto。反义 cerrar。"},
+{g:"高频动词 · Verbos",w:"cerrar",pos:"动词",pe:"v. tr.",gen:"无（按人称变位）",num:"无变化",pron:"se-RRAR",m:"关上",d:["打开","清洁","修理"],ex:"Cierra la puerta al salir.",ez:"出门时把门关上。",c:[["cerrar la tienda","打烊 / 关店"],["cerrar con llave","上锁"]],t:"词干变化 e→ie：cierro, cierras；rr 要颤音。反义 abrir。"},
+{g:"高频动词 · Verbos",w:"coger",pos:"动词",pe:"v. tr.",gen:"无（按人称变位）",num:"无变化",pron:"ko-JER",m:"拿 / 取 / 乘（车）",d:["放下","丢掉","买"],ex:"Cojo el autobús cada mañana.",ez:"我每天早上坐公交。",c:[["coger el tren","赶火车"],["coger un taxi","打车"]],t:"第一人称变 cojo（g→j）；西班牙常用，部分拉美国家改用 tomar/agarrar。"},
+{g:"高频动词 · Verbos",w:"tomar",pos:"动词",pe:"v. tr.",gen:"无（按人称变位）",num:"无变化",pron:"to-MAR",m:"拿 / 喝 / 吃（早饭等）",d:["放下","给","卖"],ex:"Tomo un café con leche.",ez:"我喝一杯牛奶咖啡。",c:[["tomar el desayuno","吃早餐"],["tomar notas","记笔记"]],t:"规则 -ar；搭配很广：tomar el sol（晒太阳）、tomar una decisión（做决定）。"},
+{g:"高频动词 · Verbos",w:"dar",pos:"动词",pe:"v. tr.",gen:"无（按人称变位）",num:"无变化",pron:"DAR",m:"给",d:["拿","收","买"],ex:"Dame el libro, por favor.",ez:"请把书给我。",c:[["dar la mano","握手"],["dar las gracias","道谢"]],t:"第一人称不规则：doy, das, da；命令式 dame（给我）。"},
+{g:"高频动词 · Verbos",w:"recibir",pos:"动词",pe:"v. tr.",gen:"无（按人称变位）",num:"无变化",pron:"re-si-BIR",m:"收到 / 接待",d:["寄出","买","丢"],ex:"He recibido tu carta.",ez:"我收到你的信了。",c:[["recibir una carta","收到信"],["recibir a los invitados","接待客人"]],t:"规则 -ir：recibo, recibes；c 在 i 前发 /θ/ 或 /s/。"},
+{g:"高频动词 · Verbos",w:"comprar",pos:"动词",pe:"v. tr.",gen:"无（按人称变位）",num:"无变化",pron:"kom-PRAR",m:"买",d:["卖","付钱","借"],ex:"Compro pan en la panadería.",ez:"我在面包店买面包。",c:[["comprar comida","买吃的"],["ir de compras","去购物"]],t:"规则 -ar；「去购物」说 ir de compras，不说 ir a comprar cosas。"},
+{g:"高频动词 · Verbos",w:"vender",pos:"动词",pe:"v. tr.",gen:"无（按人称变位）",num:"无变化",pron:"ben-DER",m:"卖",d:["买","送","租"],ex:"Venden fruta en el mercado.",ez:"他们在市场卖水果。",c:[["vender caro","卖得贵"],["se vende","出售 / 转让"]],t:"规则 -er：vendo, vendes；招牌 Se vende 是「此房/此物出售」。"},
+{g:"高频动词 · Verbos",w:"pagar",pos:"动词",pe:"v. tr.",gen:"无（按人称变位）",num:"无变化",pron:"pa-GAR",m:"付钱 / 支付",d:["收钱","欠钱","找零"],ex:"¿Pago con tarjeta?",ez:"可以刷卡吗？",c:[["pagar en efectivo","付现金"],["pagar la cuenta","买单"]],t:"规则 -ar，过去时 yo 变 pagué（g→gu）；「请结账」说 la cuenta, por favor。"},
+{g:"高频动词 · Verbos",w:"costar",pos:"动词",pe:"v. intr.",gen:"无（按人称变位）",num:"只用第三人称 cuesta / cuestan",pron:"kos-TAR",m:"花费 / 价钱是",d:["免费送","赚","值钱（另义）"],ex:"¿Cuánto cuesta este bolso?",ez:"这个包多少钱？",c:[["¿Cuánto cuesta?","多少钱？"],["costar caro","很贵"]],t:"词干 o→ue：cuesta / cuestan；主语是「东西」，问价固定 ¿Cuánto cuesta?"},
+{g:"高频动词 · Verbos",w:"necesitar",pos:"动词",pe:"v. tr.",gen:"无（按人称变位）",num:"无变化",pron:"ne-se-si-TAR",m:"需要",d:["拥有","想要（另义）","给"],ex:"Necesito ayuda.",ez:"我需要帮助。",c:[["necesitar tiempo","需要时间"],["necesitar hacer algo","需要做某事"]],t:"规则 -ar；后接名词或 + 原形动词：necesito descansar。"},
+{g:"高频动词 · Verbos",w:"buscar",pos:"动词",pe:"v. tr.",gen:"无（按人称变位）",num:"无变化",pron:"bus-KAR",m:"找 / 寻找",d:["找到","藏","丢"],ex:"Busco mis llaves.",ez:"我在找我的钥匙。",c:[["buscar trabajo","找工作"],["buscar en internet","上网搜"]],t:"规则 -ar，过去时 yo 变 busqué；与 encontrar（找到）是「过程 vs 结果」。"},
+{g:"高频动词 · Verbos",w:"encontrar",pos:"动词",pe:"v. tr.",gen:"无（按人称变位）",num:"无变化",pron:"en-kon-TRAR",m:"找到 / 遇见",d:["寻找","丢失","躲开"],ex:"Por fin encuentro mis gafas.",ez:"我终于找到眼镜了。",c:[["encontrar trabajo","找到工作"],["encontrarse con alguien","偶遇某人"]],t:"词干 o→ue：encuentro, encuentras；反身 encontrarse 表「碰面/位于」。"},
+{g:"高频动词 · Verbos",w:"perder",pos:"动词",pe:"v. tr.",gen:"无（按人称变位）",num:"无变化",pron:"per-DER",m:"丢失 / 错过",d:["找到","捡到","保存"],ex:"He perdido el tren.",ez:"我误了火车。",c:[["perder el autobús","错过公交"],["perderse","迷路"]],t:"词干 e→ie：pierdo, pierdes；反身 perderse 是「迷路」，A1 很常用。"},
+{g:"高频动词 · Verbos",w:"poner",pos:"动词",pe:"v. tr.",gen:"无（按人称变位）",num:"无变化",pron:"po-NER",m:"放 / 摆",d:["拿走","收起","打破"],ex:"Pon el libro en la mesa.",ez:"把书放在桌上。",c:[["poner la mesa","摆餐具"],["ponerse de pie","站起来"]],t:"第一人称不规则：pongo；过去分词 puesto。Pon la mesa 是「摆饭桌」。"},
+{g:"高频动词 · Verbos",w:"dejar",pos:"动词",pe:"v. tr.",gen:"无（按人称变位）",num:"无变化",pron:"de-JAR",m:"留下 / 放下 / 让",d:["拿走","带上","藏"],ex:"Deja las llaves aquí.",ez:"把钥匙留在这儿。",c:[["dejar un mensaje","留言"],["dejar de + 原形动词","停止做…"]],t:"规则 -ar；dejar de fumar 是「戒烟」，j 发喉音 /x/。"},
+{g:"高频动词 · Verbos",w:"salir",pos:"动词",pe:"v. intr.",gen:"无（按人称变位）",num:"无变化",pron:"sa-LIR",m:"出去 / 离开",d:["进来","到达","留下"],ex:"Salgo de casa a las ocho.",ez:"我八点出门。",c:[["salir de casa","出门"],["salir con amigos","和朋友出去玩"]],t:"第一人称不规则：salgo；「从…出去」用 salir de，反义 entrar en。"},
+{g:"高频动词 · Verbos",w:"entrar",pos:"动词",pe:"v. intr.",gen:"无（按人称变位）",num:"无变化",pron:"en-TRAR",m:"进入",d:["出去","离开","返回"],ex:"Entra, por favor.",ez:"请进。",c:[["entrar en la casa","进屋"],["¡Adelante! / ¡Entra!","请进！"]],t:"规则 -ar；「进入某地」用 entrar en，反义 salir de。"},
+{g:"高频动词 · Verbos",w:"llegar",pos:"动词",pe:"v. intr.",gen:"无（按人称变位）",num:"无变化",pron:"lle-GAR",m:"到达",d:["离开","出发","返回"],ex:"El tren llega a las seis.",ez:"火车六点到。",c:[["llegar a tiempo","准时到"],["llegar tarde","迟到"]],t:"规则 -ar，过去时 yo 变 llegué（g→gu）；「到某地」用 llegar a。"},
+{g:"高频动词 · Verbos",w:"volver",pos:"动词",pe:"v. intr.",gen:"无（按人称变位）",num:"无变化",pron:"bol-BER",m:"返回 / 回来",d:["出发","离开","到达"],ex:"Vuelvo a casa a las siete.",ez:"我七点回家。",c:[["volver a casa","回家"],["volver a + 原形动词","再做一次"]],t:"词干 o→ue：vuelvo；过去分词 vuelto；volver a + 动词表示「再次做」。"},
+{g:"高频动词 · Verbos",w:"venir",pos:"动词",pe:"v. intr.",gen:"无（按人称变位）",num:"无变化",pron:"ve-NIR",m:"来",d:["去","离开","返回"],ex:"¿Vienes con nosotros?",ez:"你和我们一起去吗？",c:[["venir a casa","来家里"],["¡Ven aquí!","过来！"]],t:"不规则：vengo, vienes, viene；命令式 ven。与 ir（去）成对记。"},
+{g:"高频动词 · Verbos",w:"caminar",pos:"动词",pe:"v. intr.",gen:"无（按人称变位）",num:"无变化",pron:"ka-mi-NAR",m:"走路 / 步行",d:["跑","开车","坐车"],ex:"Camino al trabajo todos los días.",ez:"我每天走路上班。",c:[["caminar por la calle","沿街走"],["ir caminando","走着去"]],t:"规则 -ar；「步行去」也说 ir a pie 或 ir andando。"},
+{g:"高频动词 · Verbos",w:"correr",pos:"动词",pe:"v. intr.",gen:"无（按人称变位）",num:"无变化",pron:"ko-RRER",m:"跑",d:["走","跳","停"],ex:"Corro por el parque por la mañana.",ez:"我早上在公园跑步。",c:[["correr deprisa","快跑"],["salir a correr","去跑步"]],t:"规则 -er：corro, corres；rr 要颤音，与单 r 的 caro 区分。"},
+{g:"高频动词 · Verbos",w:"viajar",pos:"动词",pe:"v. intr.",gen:"无（按人称变位）",num:"无变化",pron:"bia-JAR",m:"旅行",d:["搬家","工作","停留"],ex:"Me gusta viajar en tren.",ez:"我喜欢坐火车旅行。",c:[["viajar en avión","坐飞机旅行"],["viajar por España","在西班牙旅行"]],t:"规则 -ar；j 发喉音 /x/；「坐某种交通工具」用 en + 工具。"},
+{g:"高频动词 · Verbos",w:"dormir",pos:"动词",pe:"v. intr.",gen:"无（按人称变位）",num:"无变化",pron:"dor-MIR",m:"睡觉",d:["起床","醒来","工作"],ex:"Duermo ocho horas cada noche.",ez:"我每晚睡八小时。",c:[["dormir bien","睡得好"],["irse a dormir","去睡觉"]],t:"词干 o→ue：duermo, duermes；「去睡」常说 irse a dormir 或 acostarse。"},
+{g:"高频动词 · Verbos",w:"levantarse",pos:"反身动词",pe:"v. prnl.",gen:"无（按人称变位）",num:"无变化",pron:"le-van-TAR-se",m:"起床 / 站起来",d:["躺下","睡觉","坐下"],ex:"Me levanto a las siete.",ez:"我七点起床。",c:[["levantarse temprano","早起"],["levantarse de la silla","从椅子上站起来"]],t:"规则 -ar 反身：me levanto / te levantas；与 acostarse（上床）相对。"},
+{g:"高频动词 · Verbos",w:"lavarse",pos:"反身动词",pe:"v. prnl.",gen:"无（按人称变位）",num:"无变化",pron:"la-VAR-se",m:"洗漱 / 洗（身体部位）",d:["弄脏","穿衣服","擦干"],ex:"Me lavo las manos antes de comer.",ez:"我饭前洗手。",c:[["lavarse las manos","洗手"],["lavarse los dientes","刷牙"]],t:"反身动词；身体部位用定冠词：me lavo las manos，不用 mis manos。"},
+{g:"高频动词 · Verbos",w:"desayunar",pos:"动词",pe:"v. intr.",gen:"无（按人称变位）",num:"无变化",pron:"de-sa-llu-NAR",m:"吃早餐",d:["吃午餐","吃晚餐","做饭"],ex:"Desayuno café y tostadas.",ez:"我早餐喝咖啡吃吐司。",c:[["desayunar fuerte","早餐吃得多"],["sin desayunar","没吃早饭"]],t:"规则 -ar；对应名词 el desayuno；ll 发 /ʎ/ 或 /ʝ/。"},
+{g:"高频动词 · Verbos",w:"cenar",pos:"动词",pe:"v. intr.",gen:"无（按人称变位）",num:"无变化",pron:"se-NAR",m:"吃晚餐",d:["吃早餐","吃午餐","喝咖啡"],ex:"Cenamos a las nueve.",ez:"我们九点吃晚饭。",c:[["cenar fuera","在外面吃晚饭"],["salir a cenar","出去吃晚餐"]],t:"规则 -ar；对应名词 la cena；c 在 e 前发 /θ/ 或 /s/。"},
+{g:"高频动词 · Verbos",w:"cocinar",pos:"动词",pe:"v. tr./intr.",gen:"无（按人称变位）",num:"无变化",pron:"ko-si-NAR",m:"做饭 / 烹饪",d:["洗碗","买菜","点外卖"],ex:"Mi padre cocina muy bien.",ez:"我爸爸做饭很好吃。",c:[["cocinar la cena","做晚饭"],["saber cocinar","会做饭"]],t:"规则 -ar；对应名词 la cocina（厨房/菜式），注意一词两义。"},
+{g:"高频动词 · Verbos",w:"limpiar",pos:"动词",pe:"v. tr.",gen:"无（按人称变位）",num:"无变化",pron:"lim-PIAR",m:"打扫 / 擦干净",d:["弄脏","整理（另义）","打碎"],ex:"Limpio mi habitación los sábados.",ez:"我每周六打扫房间。",c:[["limpiar la casa","打扫屋子"],["limpiar la mesa","擦桌子"]],t:"规则 -ar；形容词 limpio（干净的）与之同根，反义 sucio。"},
+{g:"高频动词 · Verbos",w:"ayudar",pos:"动词",pe:"v. tr.",gen:"无（按人称变位）",num:"无变化",pron:"a-llu-DAR",m:"帮助",d:["打扰","拒绝","妨碍"],ex:"¿Me puedes ayudar?",ez:"你能帮我一下吗？",c:[["ayudar a alguien","帮某人"],["ayudar en casa","帮忙做家务"]],t:"规则 -ar；「帮某人」用 ayudar a + 人；求助常说 ¿Me ayudas?"},
+{g:"高频动词 · Verbos",w:"esperar",pos:"动词",pe:"v. tr./intr.",gen:"无（按人称变位）",num:"无变化",pron:"es-pe-RAR",m:"等待 / 希望",d:["离开","出发","忘记"],ex:"Espero el autobús en la parada.",ez:"我在车站等公交。",c:[["esperar a alguien","等某人"],["¡Espera un momento!","等一下！"]],t:"规则 -ar；等「人」要加 a：espero a mi amiga；也可表示「希望」。"},
+{g:"高频动词 · Verbos",w:"empezar",pos:"动词",pe:"v. tr./intr.",gen:"无（按人称变位）",num:"无变化",pron:"em-pe-SAR",m:"开始",d:["结束","继续","暂停"],ex:"La clase empieza a las nueve.",ez:"课九点开始。",c:[["empezar a + 原形动词","开始做…"],["al empezar","一开始"]],t:"词干 e→ie：empiezo；「开始做某事」用 empezar a + 原形动词。反义 terminar。"},
+{g:"高频动词 · Verbos",w:"terminar",pos:"动词",pe:"v. tr./intr.",gen:"无（按人称变位）",num:"无变化",pron:"ter-mi-NAR",m:"结束 / 完成",d:["开始","继续","推迟"],ex:"Termino el trabajo a las seis.",ez:"我六点做完工作。",c:[["terminar de + 原形动词","做完…"],["al terminar","结束时"]],t:"规则 -ar；terminar de + 原形动词表示「做完某事」；反义 empezar。"},
+{g:"高频动词 · Verbos",w:"entender",pos:"动词",pe:"v. tr.",gen:"无（按人称变位）",num:"无变化",pron:"en-ten-DER",m:"懂 / 理解",d:["忘记","重复","翻译"],ex:"No entiendo la pregunta.",ez:"我听不懂这个问题。",c:[["no entiendo","我不明白"],["entender español","听得懂西语"]],t:"词干 e→ie：entiendo, entiendes；课堂常用 ¿Entiendes? / No entiendo。"},
+{g:"高频动词 · Verbos",w:"cantar",pos:"动词",pe:"v. tr./intr.",gen:"无（按人称变位）",num:"无变化",pron:"kan-TAR",m:"唱歌",d:["跳舞","画画","演奏"],ex:"Me gusta cantar en la ducha.",ez:"我喜欢在洗澡时唱歌。",c:[["cantar una canción","唱一首歌"],["cantar bien","唱得好"]],t:"规则 -ar；对应名词 la canción（歌曲），A1 常与 bailar 一起记。"},
+{g:"副词与介词 · Adverbios",w:"bien",pos:"副词",pe:"adv.",gen:"无性数变化",num:"无变化",pron:"BIEN",m:"好 / 很好地",d:["差","快","慢"],ex:"Hablo bien el español.",ez:"我西语说得不错。",c:[["muy bien","非常好"],["¿Cómo estás? Bien","你好吗？挺好"]],t:"修饰动词用 bien（Hablo bien），修饰名词才用 bueno/a。"},
+{g:"副词与介词 · Adverbios",w:"mal",pos:"副词",pe:"adv.",gen:"无性数变化",num:"无变化",pron:"MAL",m:"差 / 不好地",d:["好","快","早"],ex:"Lo he hecho mal.",ez:"我做错了 / 做得很差。",c:[["estar mal","不舒服 / 状态不好"],["ir mal","不顺利"]],t:"修饰动词用 mal；修饰名词用 malo/a：un día malo。"},
+{g:"副词与介词 · Adverbios",w:"mejor",pos:"副词",pe:"adv. comparativo",gen:"无性数变化",num:"无变化",pron:"me-JOR",m:"更好 / 最好（首选）",d:["更差","一样","更早"],ex:"Mejor vamos mañana.",ez:"我们最好明天去。",c:[["mucho mejor","好得多"],["mejor que","比…更好"]],t:"bien 的比较级，不变化；比较用 mejor que，反义 peor。"},
+{g:"副词与介词 · Adverbios",w:"rápido",pos:"副词",pe:"adv.",gen:"无性数变化",num:"无变化",pron:"RA-pi-do",m:"快地",d:["慢地","安静地","仔细地"],ex:"No conduzcas tan rápido.",ez:"别开那么快。",c:[["ir rápido","走得快"],["hablar rápido","说得快"]],t:"作副词时不变形；作形容词要随名词变：un coche rápido / una chica rápida。"},
+{g:"副词与介词 · Adverbios",w:"despacio",pos:"副词",pe:"adv.",gen:"无性数变化",num:"无变化",pron:"des-PA-sio",m:"慢地 / 慢慢来",d:["快地","大声地","立刻"],ex:"Habla más despacio, por favor.",ez:"请说慢一点。",c:[["ir despacio","慢慢走"],["¡Despacio!","慢点儿！"]],t:"不变形，反义 rápido；c 在 i 前发 /θ/ 或 /s/。课堂高频请求句。"},
+{g:"副词与介词 · Adverbios",w:"cerca",pos:"副词",pe:"adv.",gen:"无性数变化",num:"无变化",pron:"SER-ka",m:"近 / 在附近",d:["远","上面","外面"],ex:"Mi casa está cerca de aquí.",ez:"我家离这儿很近。",c:[["cerca de","离…近"],["muy cerca","很近"]],t:"「离某地近」用 cerca de + 地点，反义 lejos de。"},
+{g:"副词与介词 · Adverbios",w:"lejos",pos:"副词",pe:"adv.",gen:"无性数变化",num:"无变化",pron:"LE-jos",m:"远 / 在远处",d:["近","里面","旁边"],ex:"El aeropuerto está lejos.",ez:"机场很远。",c:[["lejos de","离…远"],["no muy lejos","不算太远"]],t:"j 发喉音 /x/；「离某地远」用 lejos de；反义 cerca。"},
+{g:"副词与介词 · Adverbios",w:"arriba",pos:"副词",pe:"adv.",gen:"无性数变化",num:"无变化",pron:"a-RRI-ba",m:"在上面 / 往上",d:["在下面","在里面","在外面"],ex:"Mi habitación está arriba.",ez:"我的房间在楼上。",c:[["hacia arriba","向上"],["de arriba","上面的"]],t:"rr 要颤音；反义 abajo；「楼上」也可说 en el piso de arriba。"},
+{g:"副词与介词 · Adverbios",w:"abajo",pos:"副词",pe:"adv.",gen:"无性数变化",num:"无变化",pron:"a-BA-jo",m:"在下面 / 往下",d:["在上面","在里面","在外面"],ex:"El gato está abajo.",ez:"猫在楼下 / 在下面。",c:[["hacia abajo","向下"],["de abajo","下面的"]],t:"j 发喉音 /x/；反义 arriba；招牌 Abajo 也指「楼下」。"},
+{g:"副词与介词 · Adverbios",w:"delante",pos:"副词",pe:"adv.",gen:"无性数变化",num:"无变化",pron:"de-LAN-te",m:"在前面",d:["在后面","在里面","在上面"],ex:"Siéntate delante.",ez:"坐前面吧。",c:[["delante de","在…前面"],["por delante","在前头"]],t:"「在某物前面」用 delante de；反义 detrás de。"},
+{g:"副词与介词 · Adverbios",w:"detrás",pos:"副词",pe:"adv.",gen:"无性数变化",num:"无变化",pron:"de-TRAS",m:"在后面",d:["在前面","在里面","在上面"],ex:"El jardín está detrás de la casa.",ez:"花园在房子后面。",c:[["detrás de","在…后面"],["por detrás","从后面"]],t:"带重音符号；「在某物后面」用 detrás de；反义 delante de。"},
+{g:"副词与介词 · Adverbios",w:"dentro",pos:"副词",pe:"adv.",gen:"无性数变化",num:"无变化",pron:"DEN-tro",m:"在里面 / 内部",d:["在外面","在上面","在远处"],ex:"Las llaves están dentro del bolso.",ez:"钥匙在包里。",c:[["dentro de","在…里面"],["por dentro","从内部"]],t:"「在某物里面」用 dentro de；反义 fuera de。"},
+{g:"副词与介词 · Adverbios",w:"fuera",pos:"副词",pe:"adv.",gen:"无性数变化",num:"无变化",pron:"FUE-ra",m:"在外面",d:["在里面","在上面","在近处"],ex:"Hace frío fuera.",ez:"外面很冷。",c:[["fuera de","在…外面"],["comer fuera","在外面吃饭"]],t:"反义 dentro；fuera de casa 是「不在家/出门在外」。"},
+{g:"副词与介词 · Preposiciones",w:"entre",pos:"介词",pe:"prep.",gen:"无性数变化",num:"无变化",pron:"EN-tre",m:"在…之间",d:["在…上面","在…之后","在…旁边"],ex:"El banco está entre la farmacia y el bar.",ez:"银行在药店和酒吧之间。",c:[["entre A y B","在 A 和 B 之间"],["entre todos","大家一起"]],t:"常配 entre...y...；后接人称代词用 entre tú y yo（不用 ti/mí 之外的形式）。"},
+{g:"副词与介词 · Preposiciones",w:"sobre",pos:"介词",pe:"prep.",gen:"无性数变化",num:"无变化",pron:"SO-bre",m:"在…上面 / 关于",d:["在…下面","在…之前","没有"],ex:"El libro está sobre la mesa.",ez:"书在桌子上。",c:[["sobre la mesa","在桌上"],["un libro sobre España","一本关于西班牙的书"]],t:"两义都常用：「在…之上」与 encima de 近义；「关于」= acerca de。"},
+{g:"副词与介词 · Preposiciones",w:"desde",pos:"介词",pe:"prep.",gen:"无性数变化",num:"无变化",pron:"DES-de",m:"从…（起点）",d:["直到","朝向","没有"],ex:"Trabajo desde las nueve.",ez:"我从九点开始工作。",c:[["desde hoy","从今天起"],["desde hace dos años","两年前开始"]],t:"表时间或空间起点；与 hasta（直到）配成 desde...hasta...。"},
+{g:"副词与介词 · Preposiciones",w:"hasta",pos:"介词",pe:"prep.",gen:"无性数变化",num:"无变化",pron:"AS-ta",m:"直到 / 到…为止",d:["从…起","在…之间","没有"],ex:"Trabajo hasta las seis.",ez:"我工作到六点。",c:[["hasta mañana","明天见"],["de lunes a viernes / hasta el viernes","到周五"]],t:"h 不发音；配 desde...hasta...；道别语 Hasta luego 用的就是它。"},
+{g:"副词与介词 · Preposiciones",w:"por",pos:"介词",pe:"prep.",gen:"无性数变化",num:"无变化",pron:"POR",m:"为了 / 因为 / 经由 / 通过",d:["给（另义）","没有","在…上面"],ex:"Gracias por tu ayuda.",ez:"谢谢你的帮助。",c:[["por favor","请"],["por la mañana","在上午"]],t:"与 para 易混：por 表原因/经由/时段，para 表目的/对象/期限。Gracias por + 名词。"},
+{g:"副词与介词 · Preposiciones",w:"sin",pos:"介词",pe:"prep.",gen:"无性数变化",num:"无变化",pron:"SIN",m:"没有 / 不带",d:["带有","为了","通过"],ex:"Un café sin azúcar, por favor.",ez:"请来一杯不加糖的咖啡。",c:[["sin azúcar","不加糖"],["sin problema","没问题"]],t:"反义 con；后接名词不加冠词时表泛指：sin dinero（没钱）。"},
+{g:"副词与介词 · Preposiciones",w:"en",pos:"介词",pe:"prep.",gen:"无性数变化",num:"无变化",pron:"EN",m:"在…里 / 在…上 / 乘（车）",d:["从…来","为了","没有"],ex:"Estoy en casa.",ez:"我在家。",c:[["en casa","在家"],["en autobús","坐公交"]],t:"表地点、时间（en enero）和交通方式（en tren）；与 a（去向）区分。"},
+{g:"副词与介词 · Conjunciones",w:"y",pos:"连词",pe:"conj.",gen:"无性数变化",num:"无变化",pron:"I",m:"和 / 并且",d:["但是","或者","因为"],ex:"Pan y queso, por favor.",ez:"请给我面包和奶酪。",c:[["tú y yo","你和我"],["pan y agua","面包和水"]],t:"遇 i-/hi- 开头的词变 e：padres e hijos；遇 o-/ho- 开头的 y 不变。"},
+{g:"副词与介词 · Conjunciones",w:"pero",pos:"连词",pe:"conj.",gen:"无性数变化",num:"无变化",pron:"PE-ro",m:"但是",d:["和","或者","所以"],ex:"Es pequeño, pero muy cómodo.",ez:"它很小，但很舒服。",c:[["sí, pero...","是的，不过…"],["no solo... sino también","不但…而且"]],t:"表转折；与 sino（而是，用于否定后纠正）不同。"},
+{g:"副词与介词 · Conjunciones",w:"porque",pos:"连词",pe:"conj.",gen:"无性数变化",num:"无变化",pron:"POR-ke",m:"因为",d:["所以","但是","虽然"],ex:"Estudio español porque me gusta.",ez:"我学西语是因为喜欢。",c:[["porque sí","不为什么 / 就是"],["...porque...","…因为…"]],t:"连写、不带重音；提问用分开的 por qué，回答用 porque。"},
+{g:"副词与介词 · Adverbios",w:"todavía",pos:"副词",pe:"adv.",gen:"无性数变化",num:"无变化",pron:"to-da-BI-a",m:"还 / 仍然 / 还没",d:["已经","永远","从不"],ex:"Todavía no he terminado.",ez:"我还没做完。",c:[["todavía no","还没有"],["todavía está aquí","还在这儿"]],t:"带重音在 ví；todavía no = 还没，ya = 已经，两者成对记。"},
+{g:"副词与介词 · Adverbios",w:"ya",pos:"副词",pe:"adv.",gen:"无性数变化",num:"无变化",pron:"LLA",m:"已经 / 马上",d:["还没","从不","仍然"],ex:"Ya he comido.",ez:"我已经吃过了。",c:[["ya no","已经不…了"],["¡Ya voy!","马上来！"]],t:"ll 发 /ʎ/ 或 /ʝ/；ya no 是「已经不再」，与 todavía 相对。"},
+{g:"日常表达 · Saludos",w:"hasta luego",pos:"告别语",pe:"fórmula",gen:"无性数变化",num:"无变化",pron:"AS-ta LUE-go",m:"回头见 / 待会儿见",d:["早上好","晚安","欢迎"],ex:"Me voy. ¡Hasta luego!",ez:"我走啦，回头见！",c:[["hasta luego","回头见"],["hasta ahora","一会儿见"]],t:"最通用的道别语，比 adiós 更轻；h 不发音，luego 里 u 不发音。"},
+{g:"日常表达 · Saludos",w:"hasta mañana",pos:"告别语",pe:"fórmula",gen:"无性数变化",num:"无变化",pron:"AS-ta ma-NYA-na",m:"明天见",d:["再见（永久）","早上好","晚安"],ex:"Buenas noches, hasta mañana.",ez:"晚安，明天见。",c:[["hasta mañana","明天见"],["hasta el lunes","周一见"]],t:"hasta + 时间点可任意替换：hasta el lunes / hasta la semana que viene。"},
+{g:"日常表达 · Saludos",w:"buenas tardes",pos:"问候语",pe:"fórmula",gen:"阴性复数",num:"固定用复数",pron:"BUE-nas TAR-des",m:"下午好",d:["早上好","晚安","再见"],ex:"Buenas tardes, ¿tiene mesa para dos?",ez:"下午好，有两人桌吗？",c:[["buenas tardes a todos","大家下午好"],["por la tarde","在下午"]],t:"约中午到日落前用；buenas 与 tardes 都用复数，对应 buenos días / buenas noches。"},
+{g:"日常表达 · Cortesía",w:"de nada",pos:"礼貌用语",pe:"fórmula",gen:"无性数变化",num:"无变化",pron:"de-NA-da",m:"不客气",d:["谢谢","对不起","请"],ex:"Gracias. — De nada.",ez:"谢谢。——不客气。",c:[["de nada","不客气"],["no hay de qué","不用谢"]],t:"回应 gracias 的标准说法；也可说 no hay de qué / con gusto。"},
+{g:"日常表达 · Cortesía",w:"lo siento",pos:"礼貌用语",pe:"fórmula",gen:"无性数变化",num:"无变化",pron:"lo SIEN-to",m:"对不起 / 很遗憾",d:["不客气","没关系","谢谢"],ex:"Lo siento, llego tarde.",ez:"抱歉，我迟到了。",c:[["lo siento mucho","非常抱歉"],["lo siento, no puedo","抱歉我不行"]],t:"表歉意或遗憾，来自 sentir；轻微碰撞/借过用 perdón 更自然。"},
+{g:"日常表达 · Cortesía",w:"con permiso",pos:"礼貌用语",pe:"fórmula",gen:"无性数变化",num:"无变化",pron:"kom-per-MI-so",m:"借过 / 打扰一下",d:["不客气","欢迎","再见"],ex:"Con permiso, ¿puedo pasar?",ez:"借过，我能过去吗？",c:[["con permiso","借过"],["pedir permiso","请求许可"]],t:"挤过去、离席、打断别人时用；也可说 perdón / disculpe。"},
+{g:"日常表达 · Cortesía",w:"disculpe",pos:"礼貌用语",pe:"fórmula",gen:"无性数变化",num:"无变化",pron:"dis-KUL-pe",m:"打扰一下 / 劳驾",d:["不客气","没关系","再见"],ex:"Disculpe, ¿dónde está la estación?",ez:"劳驾，请问车站在哪儿？",c:[["disculpe, por favor","打扰一下"],["disculpe las molestias","抱歉添麻烦了"]],t:"usted 的正式命令式，问路必备；对熟人可说 disculpa（tú）。"},
+{g:"日常表达 · Presentaciones",w:"encantado",pos:"礼貌用语",pe:"fórmula",gen:"阳性（阴性 encantada）",num:"单数 encantado/a｜复数 encantados/as",pron:"en-kan-TA-do",m:"很高兴认识你",d:["再见","抱歉","不客气"],ex:"Mucho gusto. — Encantado.",ez:"幸会。——很高兴认识你。",c:[["encantado de conocerte","很高兴认识你"],["encantada","（女性说）幸会"]],t:"说话人性别决定词尾：男性 encantado，女性 encantada，别跟着对方变。"},
+{g:"日常表达 · Presentaciones",w:"mucho gusto",pos:"礼貌用语",pe:"fórmula",gen:"无性数变化",num:"无变化",pron:"MU-cho GUS-to",m:"幸会 / 很高兴认识你",d:["再见","谢谢","抱歉"],ex:"Me llamo Ana. — Mucho gusto.",ez:"我叫安娜。——幸会。",c:[["mucho gusto","幸会"],["con mucho gusto","很乐意"]],t:"初次见面的固定说法，男女通用；回应可说 encantado/a 或 igualmente。"},
+{g:"日常表达 · Saludos",w:"bienvenido",pos:"欢迎语",pe:"fórmula",gen:"阳性（阴性 bienvenida）",num:"单数 bienvenido/a｜复数 bienvenidos/as",pron:"bien-ve-NI-do",m:"欢迎",d:["再见","告别","祝好运"],ex:"Bienvenido a mi casa.",ez:"欢迎来我家。",c:[["bienvenido a","欢迎来到…"],["¡Bienvenidos todos!","欢迎大家！"]],t:"随「被欢迎的人」变性数：对一群人说 bienvenidos；招牌常用 ¡Bienvenidos!"},
+{g:"日常表达 · Felicitaciones",w:"felicidades",pos:"祝贺语",pe:"fórmula",gen:"阴性复数",num:"固定用复数",pron:"fe-li-si-DA-des",m:"恭喜 / 祝贺",d:["抱歉","谢谢","节哀"],ex:"¡Felicidades por tu nuevo trabajo!",ez:"恭喜你找到新工作！",c:[["felicidades","恭喜"],["mis felicidades","谨致祝贺"]],t:"生日、升职、考试通过都能用；后面接 por + 原因。"},
+{g:"日常表达 · Felicitaciones",w:"feliz cumpleaños",pos:"祝贺语",pe:"fórmula",gen:"无性数变化",num:"无变化",pron:"fe-LIS kum-ple-A-nyos",m:"生日快乐",d:["新年快乐","圣诞快乐","晚安"],ex:"¡Feliz cumpleaños, abuela!",ez:"奶奶，生日快乐！",c:[["feliz cumpleaños","生日快乐"],["cantar el cumpleaños","唱生日歌"]],t:"feliz 在名词前不变形；ñ 发 /ɲ/；西语习惯唱 Cumpleaños feliz。"},
+{g:"日常表达 · Respuestas",w:"por supuesto",pos:"应答语",pe:"fórmula",gen:"无性数变化",num:"无变化",pron:"por-su-PUES-to",m:"当然 / 那是自然",d:["绝不","也许","不行"],ex:"¿Me ayudas? — ¡Por supuesto!",ez:"能帮我吗？——当然！",c:[["por supuesto","当然"],["por supuesto que sí","那当然"]],t:"比 sí 更强调，语气肯定；近义 claro / desde luego。"},
+{g:"日常表达 · Respuestas",w:"claro",pos:"应答语",pe:"fórmula",gen:"无性数变化",num:"无变化",pron:"KLA-ro",m:"当然 / 可不是嘛",d:["也许","绝不","稍后"],ex:"¿Vienes? — ¡Claro!",ez:"你来吗？——当然来！",c:[["¡Claro!","当然！"],["claro que sí","那当然"]],t:"作应答语不变形；作形容词「清楚的/浅色的」时要随名词变：agua clara。"},
+{g:"日常表达 · Respuestas",w:"vale",pos:"应答语",pe:"fórmula",gen:"无性数变化",num:"无变化",pron:"BA-le",m:"好的 / 行（西班牙口语）",d:["不行","也许","抱歉"],ex:"Nos vemos a las ocho. — Vale.",ez:"八点见。——好嘞。",c:[["vale, gracias","好的，谢谢"],["¡Vale!","行！"]],t:"西班牙极高频，表示同意；拉美多用 de acuerdo / bien。也指「优惠券/代金券」。"},
+{g:"日常表达 · Respuestas",w:"de acuerdo",pos:"应答语",pe:"fórmula",gen:"无性数变化",num:"无变化",pron:"de-a-KUER-do",m:"同意 / 好的",d:["反对","也许","不行"],ex:"De acuerdo, lo hacemos así.",ez:"好，就这么办。",c:[["de acuerdo","同意"],["estar de acuerdo con","同意某人"]],t:"通用西语，比 vale 稍正式；estar de acuerdo con + 人 表「赞同某人」。"},
+{g:"日常表达 · Respuestas",w:"no importa",pos:"应答语",pe:"fórmula",gen:"无性数变化",num:"无变化",pron:"no-im-POR-ta",m:"没关系 / 不要紧",d:["谢谢","抱歉","当然"],ex:"Lo siento. — No importa.",ez:"抱歉。——没关系。",c:[["no importa","没关系"],["no importa qué","无论什么"]],t:"来自 importar（要紧），回应道歉；近义 no pasa nada / da igual。"},
+{g:"日常表达 · Saludos",w:"qué tal",pos:"问候语",pe:"fórmula",gen:"无性数变化",num:"无变化",pron:"ke-TAL",m:"你好吗 / 怎么样",d:["多少钱","谁","哪里"],ex:"Hola, ¿qué tal?",ez:"嗨，最近怎么样？",c:[["¿Qué tal?","你好吗？"],["¿Qué tal el viaje?","旅途怎么样？"]],t:"qué 带重音；可单独问候，也可接名词问「…怎么样」。回答 Bien, ¿y tú?"},
+{g:"日常表达 · Cortesía",w:"un momento",pos:"礼貌用语",pe:"fórmula",gen:"阳性",num:"单数 un momento｜复数 unos momentos",pron:"un-mo-MEN-to",m:"等一下 / 稍等",d:["马上走","不用等","很久"],ex:"Un momento, por favor.",ez:"请稍等一下。",c:[["un momento","稍等"],["espera un momento","等一下"]],t:"商店、电话里最常用；也常说 un segundo / un momentito（更客气）。"},
+{g:"日常表达 · Respuestas",w:"ahora mismo",pos:"副词短语",pe:"loc. adv.",gen:"无性数变化",num:"无变化",pron:"a-O-ra MIS-mo",m:"马上 / 立刻",d:["以后","昨天","从不"],ex:"Ahora mismo lo hago.",ez:"我马上就做。",c:[["ahora mismo","立刻"],["ahora mismo vuelvo","我马上回来"]],t:"mismo 此处加强语气，不变形；近义 en seguida / ya mismo。"},
+{g:"日常表达 · Buenos deseos",w:"buen viaje",pos:"祝愿语",pe:"fórmula",gen:"阳性",num:"无变化",pron:"buen BIA-je",m:"旅途愉快",d:["一路平安（另义）","生日快乐","欢迎回来"],ex:"¡Buen viaje y hasta pronto!",ez:"旅途愉快，回头见！",c:[["buen viaje","旅途愉快"],["tener un buen viaje","一路顺利"]],t:"bueno 在阳性单数名词前短尾为 buen；j 发喉音 /x/。"},
+{g:"日常表达 · Buenos deseos",w:"buena suerte",pos:"祝愿语",pe:"fórmula",gen:"阴性",num:"无变化",pron:"BUE-na SUER-te",m:"祝好运",d:["抱歉","恭喜","小心"],ex:"Mañana tienes examen: ¡buena suerte!",ez:"明天考试，祝你好运！",c:[["buena suerte","祝好运"],["tener suerte","运气好"]],t:"suerte 是阴性；「运气好」用 tener suerte（动词 tener，不用 ser）。"},
+{g:"日常表达 · Avisos",w:"cuidado",pos:"提醒语",pe:"fórmula",gen:"阳性",num:"无变化",pron:"kui-DA-do",m:"小心 / 当心",d:["放心","欢迎","谢谢"],ex:"¡Cuidado con el escalón!",ez:"小心台阶！",c:[["¡Cuidado!","小心！"],["tener cuidado","当心 / 留意"]],t:"来自 cuidar（照顾）；提醒危险时单用 ¡Cuidado!，也可说 ten cuidado。"},
+{g:"日常表达 · Saludos",w:"saludos",pos:"问候语",pe:"fórmula",gen:"阳性复数",num:"固定用复数",pron:"sa-LU-dos",m:"问候 / 问好",d:["告别","道歉","祝贺"],ex:"Saludos a tu familia.",ez:"向你家人问好。",c:[["saludos a...","向…问好"],["un saludo","致意"]],t:"书信/消息结尾常用 Un saludo；动词 saludar 是「打招呼」。"},
+{g:"日常表达 · Felicitaciones",w:"feliz año",pos:"祝愿语",pe:"fórmula",gen:"阳性",num:"无变化",pron:"fe-LIS A-nyo",m:"新年快乐",d:["生日快乐","圣诞快乐","晚安"],ex:"¡Feliz año nuevo a todos!",ez:"大家新年快乐！",c:[["feliz año nuevo","新年快乐"],["Feliz Año","新年快乐（简写）"]],t:"完整说法 ¡Feliz año nuevo!；ñ 发 /ɲ/；西语跨年常吃 12 颗葡萄。"},
+{g:"食物与饮料 · Comida",w:"jamón",pos:"名词",pe:"s. m.",gen:"阳性",num:"单数 el jamón｜复数 los jamones",pron:"ja-MON",m:"火腿",d:["奶酪","面包","香肠"],ex:"Un bocadillo de jamón, por favor.",ez:"请来一个火腿三明治。",c:[["jamón serrano","西班牙风干火腿"],["bocadillo de jamón","火腿三明治"]],t:"阳性，重音在 món 带符号；j 发喉音 /x/；复数 jamones 重音符号消失。"},
+{g:"食物与饮料 · Comida",w:"tortilla",pos:"名词",pe:"s. f.",gen:"阴性",num:"单数 la tortilla｜复数 las tortillas",pron:"tor-TI-lla",m:"土豆蛋饼 / 玉米饼",d:["炒饭","汤","沙拉"],ex:"La tortilla de patatas es típica de España.",ez:"土豆蛋饼是西班牙特色菜。",c:[["tortilla de patatas","西班牙土豆蛋饼"],["un trozo de tortilla","一块蛋饼"]],t:"阴性；ll 发 /ʎ/ 或 /ʝ/；在墨西哥指玉米薄饼，注意语境。"},
+{g:"食物与饮料 · Comida",w:"paella",pos:"名词",pe:"s. f.",gen:"阴性",num:"单数 la paella｜复数 las paellas",pron:"pa-E-lla",m:"海鲜饭 / 西班牙烩饭",d:["面条","烤肉","炖菜"],ex:"Comemos paella los domingos.",ez:"我们周日吃海鲜饭。",c:[["paella de marisco","海鲜烩饭"],["hacer una paella","做一锅烩饭"]],t:"阴性；ll 发 /ʎ/ 或 /ʝ/，e 与 lla 分读；源自瓦伦西亚。"},
+{g:"食物与饮料 · Comida",w:"galleta",pos:"名词",pe:"s. f.",gen:"阴性",num:"单数 la galleta｜复数 las galletas",pron:"ga-LLE-ta",m:"饼干",d:["蛋糕","面包","糖果"],ex:"Desayuno galletas con leche.",ez:"我早餐吃饼干配牛奶。",c:[["galleta de chocolate","巧克力饼干"],["una caja de galletas","一盒饼干"]],t:"阴性；ll 发 /ʎ/ 或 /ʝ/；拉美部分地区说 galleta 也指「薄脆饼」。"},
+{g:"食物与饮料 · Comida",w:"pastel",pos:"名词",pe:"s. m.",gen:"阳性",num:"单数 el pastel｜复数 los pasteles",pron:"pas-TEL",m:"蛋糕 / 糕点",d:["饼干","面包","冰淇淋"],ex:"Hemos comprado un pastel de cumpleaños.",ez:"我们买了个生日蛋糕。",c:[["pastel de chocolate","巧克力蛋糕"],["un trozo de pastel","一块蛋糕"]],t:"阳性，重音在 tel；西班牙更常说 tarta，拉美常用 pastel。"},
+{g:"食物与饮料 · Comida",w:"mermelada",pos:"名词",pe:"s. f.",gen:"阴性",num:"单数 la mermelada｜复数 las mermeladas",pron:"mer-me-LA-da",m:"果酱",d:["黄油","蜂蜜","奶酪"],ex:"Pongo mermelada en la tostada.",ez:"我在吐司上抹果酱。",c:[["mermelada de fresa","草莓酱"],["pan con mermelada","抹果酱的面包"]],t:"阴性；「…味果酱」用 de + 水果名。"},
+{g:"食物与饮料 · Comida",w:"lechuga",pos:"名词",pe:"s. f.",gen:"阴性",num:"单数 la lechuga｜复数 las lechugas",pron:"le-CHU-ga",m:"生菜",d:["番茄","土豆","胡萝卜"],ex:"Añado lechuga a la ensalada.",ez:"我往沙拉里加生菜。",c:[["hoja de lechuga","生菜叶"],["ensalada de lechuga","生菜沙拉"]],t:"阴性；ch 发 /tʃ/；gu 在 a 前读 /g/，u 不发音。"},
+{g:"食物与饮料 · Comida",w:"plátano",pos:"名词",pe:"s. m.",gen:"阳性",num:"单数 el plátano｜复数 los plátanos",pron:"PLA-ta-no",m:"香蕉",d:["苹果","橙子","葡萄"],ex:"Como un plátano cada mañana.",ez:"我每天早上吃一根香蕉。",c:[["plátano maduro","熟香蕉"],["un racimo de plátanos","一串香蕉"]],t:"阳性，重音在 plá 带符号；部分拉美地区说 banana。"},
+{g:"食物与饮料 · Comida",w:"uva",pos:"名词",pe:"s. f.",gen:"阴性",num:"单数 la uva｜复数 las uvas",pron:"U-ba",m:"葡萄",d:["草莓","柠檬","西瓜"],ex:"En Nochevieja comemos doce uvas.",ez:"跨年夜我们吃十二颗葡萄。",c:[["uvas pasas","葡萄干"],["un racimo de uvas","一串葡萄"]],t:"阴性；西班牙跨年习俗吃 12 颗 uvas，A1 文化常识。"},
+{g:"食物与饮料 · Comida",w:"fresa",pos:"名词",pe:"s. f.",gen:"阴性",num:"单数 la fresa｜复数 las fresas",pron:"FRE-sa",m:"草莓",d:["香蕉","葡萄","樱桃"],ex:"Las fresas están muy dulces.",ez:"这些草莓很甜。",c:[["fresa con nata","奶油草莓"],["mermelada de fresa","草莓酱"]],t:"阴性；拉美部分地区说 frutilla。"},
+{g:"食物与饮料 · Comida",w:"limón",pos:"名词",pe:"s. m.",gen:"阳性",num:"单数 el limón｜复数 los limones",pron:"li-MON",m:"柠檬",d:["橙子","苹果","香蕉"],ex:"Añado un poco de limón al pescado.",ez:"我往鱼里加一点柠檬。",c:[["zumo de limón","柠檬汁"],["limonada","柠檬水"]],t:"阳性，重音在 món；复数 limones 去掉重音符号。"},
+{g:"食物与饮料 · Comida",w:"merienda",pos:"名词",pe:"s. f.",gen:"阴性",num:"单数 la merienda｜复数 las meriendas",pron:"me-RIEN-da",m:"下午点心 / 下午茶",d:["早餐","午餐","夜宵"],ex:"Los niños toman la merienda a las cinco.",ez:"孩子们五点吃下午点心。",c:[["tomar la merienda","吃下午点心"],["la merienda de los niños","孩子们的下午茶"]],t:"阴性；对应动词 merendar；西班牙一日常有 desayuno / comida / merienda / cena。"},
+{g:"场所与城市 · Lugares",w:"colegio",pos:"名词",pe:"s. m.",gen:"阳性",num:"单数 el colegio｜复数 los colegios",pron:"ko-LE-jio",m:"中小学 / 学校",d:["大学","医院","图书馆"],ex:"Mi hija va al colegio andando.",ez:"我女儿走路上学。",c:[["ir al colegio","上学"],["colegio de primaria","小学"]],t:"阳性；g 在 e/i 前发喉音 /x/；西班牙口语常简称 el cole。"},
+{g:"场所与城市 · Lugares",w:"panadería",pos:"名词",pe:"s. f.",gen:"阴性",num:"单数 la panadería｜复数 las panaderías",pron:"pa-na-de-RI-a",m:"面包店",d:["肉店","书店","药店"],ex:"Compro el pan en la panadería.",ez:"我在面包店买面包。",c:[["ir a la panadería","去面包店"],["panadería de la esquina","街角的面包店"]],t:"阴性；í 带重音；-ería 表示「卖…的店」，可类推 librería / carnicería。"},
+{g:"场所与城市 · Lugares",w:"librería",pos:"名词",pe:"s. f.",gen:"阴性",num:"单数 la librería｜复数 las librerías",pron:"li-bre-RI-a",m:"书店",d:["图书馆","面包店","文具店"],ex:"Busco un diccionario en la librería.",ez:"我在书店找一本词典。",c:[["librería de segunda mano","二手书店"],["ir a la librería","去书店"]],t:"阴性；注意 librería 是「书店」，biblioteca 才是「图书馆」，别混。"},
+{g:"场所与城市 · Lugares",w:"peluquería",pos:"名词",pe:"s. f.",gen:"阴性",num:"单数 la peluquería｜复数 las peluquerías",pron:"pe-lu-ke-RI-a",m:"理发店",d:["药店","面包店","邮局"],ex:"Tengo cita en la peluquería.",ez:"我在理发店约了时间。",c:[["ir a la peluquería","去理发"],["peluquería de barrio","社区理发店"]],t:"阴性；理发师是 peluquero/a；「剪头发」说 cortarse el pelo。"},
+{g:"场所与城市 · Lugares",w:"correos",pos:"名词",pe:"s. m. pl.",gen:"阳性",num:"固定用复数（Correos）",pron:"ko-RRE-os",m:"邮局",d:["银行","警察局","车站"],ex:"Voy a Correos a enviar un paquete.",ez:"我去邮局寄个包裹。",c:[["ir a Correos","去邮局"],["oficina de Correos","邮政营业厅"]],t:"固定复数形式；也可说 la oficina de correos；rr 要颤音。"},
+{g:"场所与城市 · Lugares",w:"estadio",pos:"名词",pe:"s. m.",gen:"阳性",num:"单数 el estadio｜复数 los estadios",pron:"es-TA-dio",m:"体育场",d:["剧院","游泳池","健身房"],ex:"El estadio está lleno de gente.",ez:"体育场里坐满了人。",c:[["ir al estadio","去体育场"],["estadio de fútbol","足球场"]],t:"阳性；重音在 ta；与 estación（车站）只差词尾，别看错。"},
+{g:"场所与城市 · Lugares",w:"teatro",pos:"名词",pe:"s. m.",gen:"阳性",num:"单数 el teatro｜复数 los teatros",pron:"te-A-tro",m:"剧院 / 戏剧",d:["电影院","体育场","博物馆"],ex:"Esta noche vamos al teatro.",ez:"今晚我们去看戏。",c:[["ir al teatro","去看戏"],["obra de teatro","话剧"]],t:"阳性；te-a 分读，重音在 a；与 techo（屋顶）区分。"},
+{g:"场所与城市 · Lugares",w:"piscina",pos:"名词",pe:"s. f.",gen:"阴性",num:"单数 la piscina｜复数 las piscinas",pron:"pis-SI-na",m:"游泳池",d:["海滩","体育场","公园"],ex:"En verano vamos a la piscina.",ez:"夏天我们去游泳池。",c:[["ir a la piscina","去游泳"],["piscina cubierta","室内泳池"]],t:"阴性；c 在 i 前发 /θ/ 或 /s/；与 playa（海滩）区分。"},
+{g:"场所与城市 · Lugares",w:"gimnasio",pos:"名词",pe:"s. m.",gen:"阳性",num:"单数 el gimnasio｜复数 los gimnasios",pron:"jim-NA-sio",m:"健身房",d:["游泳池","剧院","学校"],ex:"Voy al gimnasio tres veces por semana.",ez:"我一周去三次健身房。",c:[["ir al gimnasio","去健身"],["gimnasio del barrio","社区健身房"]],t:"阳性；g 在 i 前发喉音 /x/（近似「喝」），重音在 na。"},
+{g:"场所与城市 · Lugares",w:"ascensor",pos:"名词",pe:"s. m.",gen:"阳性",num:"单数 el ascensor｜复数 los ascensores",pron:"as-sen-SOR",m:"电梯",d:["楼梯","扶梯","走廊"],ex:"Subimos en ascensor al quinto piso.",ez:"我们坐电梯上六楼。",c:[["tomar el ascensor","坐电梯"],["el ascensor está averiado","电梯坏了"]],t:"阳性，重音在 sor；c 在 e 前发 /θ/ 或 /s/；「楼梯」是 la escalera。"},
+{g:"衣服与颜色 · Ropa",w:"guantes",pos:"名词",pe:"s. m. pl.",gen:"阳性",num:"常用复数 los guantes｜单数 el guante",pron:"GUAN-tes",m:"手套",d:["围巾","帽子","袜子"],ex:"En invierno llevo guantes.",ez:"冬天我戴手套。",c:[["un par de guantes","一副手套"],["ponerse los guantes","戴上手套"]],t:"成对物品常用复数；gu 在 a 前 u 不发音；「一副」用 un par de。"},
+{g:"衣服与颜色 · Ropa",w:"bufanda",pos:"名词",pe:"s. f.",gen:"阴性",num:"单数 la bufanda｜复数 las bufandas",pron:"bu-FAN-da",m:"围巾",d:["手套","腰带","帽子"],ex:"Me regalaron una bufanda de lana.",ez:"有人送了我一条羊毛围巾。",c:[["llevar bufanda","戴围巾"],["bufanda de lana","羊毛围巾"]],t:"阴性；「穿戴」用 llevar 或 ponerse。"},
+{g:"衣服与颜色 · Ropa",w:"cinturón",pos:"名词",pe:"s. m.",gen:"阳性",num:"单数 el cinturón｜复数 los cinturones",pron:"sin-tu-RON",m:"腰带 / 皮带",d:["围巾","鞋带","领带"],ex:"El cinturón es demasiado grande.",ez:"这条腰带太大了。",c:[["cinturón de cuero","皮腰带"],["abrocharse el cinturón","系上安全带 / 腰带"]],t:"阳性，重音在 rón；复数 cinturones 去符号；c 在 i 前发 /θ/ 或 /s/。"},
+{g:"衣服与颜色 · Ropa",w:"botas",pos:"名词",pe:"s. f. pl.",gen:"阴性",num:"常用复数 las botas｜单数 la bota",pron:"BO-tas",m:"靴子",d:["凉鞋","拖鞋","袜子"],ex:"Con lluvia me pongo las botas.",ez:"下雨天我穿靴子。",c:[["un par de botas","一双靴子"],["botas de agua","雨靴"]],t:"阴性，成对用复数；un par de botas 是「一双靴子」。"},
+{g:"衣服与颜色 · Ropa",w:"camiseta",pos:"名词",pe:"s. f.",gen:"阴性",num:"单数 la camiseta｜复数 las camisetas",pron:"ka-mi-SE-ta",m:"T 恤 / 背心",d:["衬衫","外套","裙子"],ex:"Llevo una camiseta blanca.",ez:"我穿一件白 T 恤。",c:[["camiseta de manga corta","短袖 T 恤"],["camiseta de fútbol","球衣"]],t:"阴性；camisa 是「衬衫」，camiseta 是 T 恤，只差后缀。"},
+{g:"身体与健康 · Cuerpo",w:"cuello",pos:"名词",pe:"s. m.",gen:"阳性",num:"单数 el cuello｜复数 los cuellos",pron:"KUE-llo",m:"脖子 / 衣领",d:["肩膀","后背","膝盖"],ex:"Me duele el cuello.",ez:"我脖子疼。",c:[["dolor de cuello","脖子疼"],["cuello de la camisa","衬衫领子"]],t:"阳性；ll 发 /ʎ/ 或 /ʝ/；一词两义：脖子 / 衣领。"},
+{g:"身体与健康 · Cuerpo",w:"espalda",pos:"名词",pe:"s. f.",gen:"阴性",num:"单数 la espalda｜复数 las espaldas",pron:"es-PAL-da",m:"后背 / 背部",d:["胸口","肚子","脖子"],ex:"Me duele la espalda.",ez:"我后背疼。",c:[["dolor de espalda","背疼"],["a mis espaldas","在我背后"]],t:"阴性；说身体部位疼痛用 doler：me duele la espalda。"},
+{g:"身体与健康 · Cuerpo",w:"estómago",pos:"名词",pe:"s. m.",gen:"阳性",num:"单数 el estómago｜复数 los estómagos",pron:"es-TO-ma-go",m:"胃 / 肚子",d:["心脏","肺","肝"],ex:"Tengo dolor de estómago.",ez:"我胃疼 / 肚子疼。",c:[["dolor de estómago","胃疼"],["con el estómago vacío","空腹"]],t:"阳性，重音在 tó 带符号；口语「肚子疼」也常说 me duele la barriga。"},
+{g:"身体与健康 · Cuerpo",w:"rodilla",pos:"名词",pe:"s. f.",gen:"阴性",num:"单数 la rodilla｜复数 las rodillas",pron:"ro-DI-lla",m:"膝盖",d:["手肘","脚踝","手腕"],ex:"Me he caído y me duele la rodilla.",ez:"我摔了一跤，膝盖疼。",c:[["de rodillas","跪着"],["dolor de rodilla","膝盖疼"]],t:"阴性；ll 发 /ʎ/ 或 /ʝ/；「跪下」说 ponerse de rodillas。"},
+{g:"身体与健康 · Cuerpo",w:"diente",pos:"名词",pe:"s. m.",gen:"阳性",num:"单数 el diente｜复数 los dientes",pron:"DIEN-te",m:"牙齿",d:["舌头","嘴唇","牙龈"],ex:"Me lavo los dientes tres veces al día.",ez:"我一天刷三次牙。",c:[["lavarse los dientes","刷牙"],["dolor de dientes","牙疼"]],t:"阳性；刷牙用复数 los dientes；牙医是 el/la dentista。"},
+{g:"交通与出行 · Transporte",w:"aparcamiento",pos:"名词",pe:"s. m.",gen:"阳性",num:"单数 el aparcamiento｜复数 los aparcamientos",pron:"a-par-ka-MIEN-to",m:"停车场 / 停车位",d:["加油站","车站","车库"],ex:"No hay aparcamiento en el centro.",ez:"市中心没有停车位。",c:[["aparcamiento gratuito","免费停车"],["buscar aparcamiento","找车位"]],t:"阳性；来自动词 aparcar（停车）；拉美常用 estacionamiento。"},
+{g:"交通与出行 · Transporte",w:"gasolina",pos:"名词",pe:"s. f.",gen:"阴性",num:"单数 la gasolina（一般不用复数）",pron:"ga-so-LI-na",m:"汽油",d:["柴油","电力","水"],ex:"Tengo que echar gasolina.",ez:"我得去加油。",c:[["echar gasolina","加油"],["gasolinera","加油站"]],t:"阴性；「加油」说 echar gasolina 或 repostar；加油站是 la gasolinera。"},
+{g:"交通与出行 · Transporte",w:"carretera",pos:"名词",pe:"s. f.",gen:"阴性",num:"单数 la carretera｜复数 las carreteras",pron:"ka-rre-TE-ra",m:"公路 / 国道",d:["街道","人行道","高速路（另义）"],ex:"La carretera está cerrada por la nieve.",ez:"公路因下雪封闭了。",c:[["por carretera","走公路"],["carretera principal","主干道"]],t:"阴性；rr 要颤音；与 la calle（城市街道）区分。"},
+{g:"交通与出行 · Transporte",w:"semáforo",pos:"名词",pe:"s. m.",gen:"阳性",num:"单数 el semáforo｜复数 los semáforos",pron:"se-MA-fo-ro",m:"红绿灯",d:["路牌","斑马线","停车标志"],ex:"El semáforo está en rojo.",ez:"红灯亮着。",c:[["semáforo en verde","绿灯"],["parar en el semáforo","在红绿灯前停下"]],t:"阳性，重音在 má；「红灯」说 en rojo，不用 con luz roja。"},
+{g:"交通与出行 · Transporte",w:"pasajero",pos:"名词",pe:"s. m.",gen:"阳性",num:"单数 el pasajero｜复数 los pasajeros",pron:"pa-sa-JE-ro",m:"乘客",d:["司机","售票员","行人"],ex:"El autobús lleva veinte pasajeros.",ez:"公交车上有二十名乘客。",c:[["pasajero de avión","飞机乘客"],["los pasajeros del tren","列车乘客"]],t:"阳性，阴性 pasajera；j 发喉音 /x/；对应 el conductor（司机）。"},
+{g:"交通与出行 · Transporte",w:"equipaje",pos:"名词",pe:"s. m.",gen:"阳性",num:"单数 el equipaje（集合名词，常用单数）",pron:"e-ki-PA-je",m:"行李（总称）",d:["车票","护照","座位"],ex:"Dejo el equipaje en el hotel.",ez:"我把行李放在酒店。",c:[["facturar el equipaje","托运行李"],["equipaje de mano","手提行李"]],t:"阳性集合名词，通常不用复数；「一件行李」说 una maleta 或 una pieza de equipaje。"},
+{g:"形容词 · Descripción",w:"simpático",pos:"形容词",pe:"adj.",gen:"阳性（阴性 simpática）",num:"单数 simpático｜复数 simpáticos",pron:"sim-PA-ti-ko",m:"友善的 / 讨人喜欢的",d:["不友好的","严肃的","害羞的"],ex:"Mi profesora es muy simpática.",ez:"我的老师很和蔼可亲。",c:[["ser simpático","人很好"],["una chica simpática","友善的女孩"]],t:"随名词变性数；反义 antipático；搭配动词 ser（表性格）。"},
+{g:"形容词 · Descripción",w:"inteligente",pos:"形容词",pe:"adj.",gen:"通性（阴阳性同形）",num:"单数 inteligente｜复数 inteligentes",pron:"in-te-li-JEN-te",m:"聪明的",d:["笨的","懒惰的","认真的"],ex:"Es un niño muy inteligente.",ez:"这是个很聪明的孩子。",c:[["muy inteligente","很聪明"],["una respuesta inteligente","机智的回答"]],t:"以 -e 结尾，阴阳性同形，只变数；g 在 e 前发喉音 /x/。"},
+{g:"形容词 · Descripción",w:"guapo",pos:"形容词",pe:"adj.",gen:"阳性（阴性 guapa）",num:"单数 guapo｜复数 guapos",pron:"GUA-po",m:"好看的 / 帅的 / 漂亮的",d:["丑的","老的","高的"],ex:"Tu hermano es muy guapo.",ez:"你哥哥很帅。",c:[["ser guapo","长得好看"],["¡Qué guapa estás!","你今天真漂亮！"]],t:"随名词变性数；ser guapo 说长相，estar guapo 说「今天打扮得好看」。"},
+{g:"形容词 · Descripción",w:"feo",pos:"形容词",pe:"adj.",gen:"阳性（阴性 fea）",num:"单数 feo｜复数 feos",pron:"FE-o",m:"丑的 / 难看的",d:["漂亮的","干净的","新的"],ex:"El sombrero es un poco feo.",ez:"这顶帽子有点难看。",c:[["ser feo","长得丑 / 不好看"],["un día feo","天气糟的一天"]],t:"两个音节分读 fe-o；反义 guapo/bonito；也可形容天气或事情。"},
+{g:"形容词 · Descripción",w:"limpio",pos:"形容词",pe:"adj.",gen:"阳性（阴性 limpia）",num:"单数 limpio｜复数 limpios",pron:"LIM-pio",m:"干净的",d:["脏的","乱的","湿的"],ex:"La cocina está limpia.",ez:"厨房是干净的。",c:[["estar limpio","是干净的"],["poner limpio","擦干净"]],t:"随名词变性数；常配 estar（表状态）；对应动词 limpiar、反义 sucio。"},
+{g:"形容词 · Descripción",w:"sucio",pos:"形容词",pe:"adj.",gen:"阳性（阴性 sucia）",num:"单数 sucio｜复数 sucios",pron:"SU-sio",m:"脏的",d:["干净的","新的","整齐的"],ex:"Los zapatos están sucios.",ez:"鞋子脏了。",c:[["estar sucio","是脏的"],["ponerse sucio","弄脏"]],t:"随名词变性数；c 在 i 前发 /θ/ 或 /s/；反义 limpio。"},
+{g:"形容词 · Descripción",w:"caro",pos:"形容词",pe:"adj.",gen:"阳性（阴性 cara）",num:"单数 caro｜复数 caros",pron:"KA-ro",m:"贵的",d:["便宜的","免费的","打折的"],ex:"Este restaurante es demasiado caro.",ez:"这家餐厅太贵了。",c:[["ser caro","价格贵"],["costar caro","代价高 / 卖得贵"]],t:"随名词变性数；问价 ¿Cuánto cuesta?；反义 barato。"},
+{g:"形容词 · Descripción",w:"barato",pos:"形容词",pe:"adj.",gen:"阳性（阴性 barata）",num:"单数 barato｜复数 baratos",pron:"ba-RA-to",m:"便宜的",d:["贵的","昂贵的","全新的"],ex:"El mercado es más barato.",ez:"市场里更便宜。",c:[["ser barato","价格便宜"],["vender barato","卖得便宜"]],t:"随名词变性数；反义 caro；单 r 不颤音，别读成 barra。"},
+{g:"形容词 · Descripción",w:"fácil",pos:"形容词",pe:"adj.",gen:"通性（阴阳性同形）",num:"单数 fácil｜复数 fáciles",pron:"FA-sil",m:"容易的 / 简单的",d:["困难的","复杂的","漫长的"],ex:"El examen ha sido fácil.",ez:"考试挺容易的。",c:[["ser fácil","很简单"],["fácil de hacer","容易做"]],t:"阴阳性同形；复数 fáciles 重音不变（仍带符号）；fácil de + 原形动词。"},
+{g:"形容词 · Descripción",w:"difícil",pos:"形容词",pe:"adj.",gen:"通性（阴阳性同形）",num:"单数 difícil｜复数 difíciles",pron:"di-FI-sil",m:"困难的",d:["容易的","简单的","轻松的"],ex:"El español no es difícil.",ez:"西班牙语不难。",c:[["ser difícil","很难"],["difícil de entender","难懂"]],t:"阴阳性同形；重音在 fí 带符号，复数 difíciles；反义 fácil。"},
+{g:"形容词 · Descripción",w:"ocupado",pos:"形容词",pe:"adj.",gen:"阳性（阴性 ocupada）",num:"单数 ocupado｜复数 ocupados",pron:"o-ku-PA-do",m:"忙的 / 被占用的",d:["空闲的","休息的","迟到的"],ex:"Estoy ocupado esta tarde.",ez:"我今天下午没空。",c:[["estar ocupado","在忙 / 没空"],["el baño está ocupado","厕所有人"]],t:"随名词变性数；常配 estar；「没空」说 estar ocupado，反义 estar libre。"},
+{g:"形容词 · Descripción",w:"libre",pos:"形容词",pe:"adj.",gen:"通性（阴阳性同形）",num:"单数 libre｜复数 libres",pron:"LI-bre",m:"空闲的 / 自由的",d:["忙的","被占的","关闭的"],ex:"¿Estás libre el viernes?",ez:"你周五有空吗？",c:[["estar libre","有空 / 空闲"],["tiempo libre","空闲时间"]],t:"以 -e 结尾阴阳性同形；tiempo libre 是「业余时间」；反义 ocupado。"}
+];
+
+/* 18 个主题的标准顺序；分组显示由每条的 g 字段驱动，此表用于一致性核对 */
+const GORDER=["问候与礼貌","人称与身份","家庭","数字","时间与日期","食物与饮料","场所与城市","日常物品","动物与自然","身体与健康","衣服与颜色","学习与工作","交通与出行","高频动词","形容词","副词与介词","疑问与限定词","日常表达"];
+const KEY="es_a1_vocab_v1";
+let store={}; try{store=JSON.parse(localStorage.getItem(KEY)||"{}")||{}}catch(e){store={}}
+/* 记录以「单词」为键：增删词、重排分组都不会错位。旧版按序号存，这里自动迁移一次。 */
+const sk=i=>DATA[i].w;
+(function migrate(){let changed=false;const out={};Object.keys(store).forEach(k=>{if(/^\d+$/.test(k)){const d=DATA[+k];if(d)out[d.w]=store[k];changed=true}else out[k]=store[k]});if(changed){store=out;try{localStorage.setItem(KEY,JSON.stringify(store))}catch(e){}}})();
+let filter="all", order=[], idx=0;
+
+const $=s=>document.querySelector(s);
+const track=$("#track");
+const esc=s=>String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+function groupOf(i){return DATA[i].g||"A1 · Vocabulario"}
+function shuffled(arr,seed){const a=arr.slice();let s=(seed*9301+49297)%233280;for(let i=a.length-1;i>0;i--){s=(s*9301+49297)%233280;const j=Math.floor(s/233280*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(store))}catch(e){}}
+function count(k){return Object.values(store).filter(v=>v===k).length}
+
+function buildOrder(){
+  order=DATA.map((_,i)=>i).filter(i=>{const s=store[sk(i)];return filter==="all"||s===filter||(filter==="unseen"&&!s)});
+  idx=0; render();
+}
+
+function detailHTML(d){
+  const coll=d.c.map(x=>`<div class="row"><span class="es">${esc(x[0])}</span><span class="zh">${esc(x[1])}</span></div>`).join("");
+  return `<div class="dsec"><h4>例句 · EJEMPLO</h4>
+      <div class="esline">${esc(d.ex)}<span class="spk" data-say="${esc(d.ex)}">▶ 朗读</span></div>
+      <div class="zhline">${esc(d.ez)}</div></div>
+    <div class="dsec"><h4>常见固定搭配 · COLOCACIONES</h4><div class="coll">${coll}</div></div>
+    ${d.t?`<div class="dsec"><h4>语法小注 · NOTA</h4><div class="tip">${esc(d.t)}</div></div>`:""}`;
+}
+function lockedHTML(){return `<div class="locked"><div class="lk">🔒</div><p>先在上面选出正确含义<br>答对后自动解锁例句、搭配与语法说明</p></div>`}
+
+function render(){
+  track.innerHTML="";
+  if(order.length===0){
+    track.innerHTML=`<section class="card"><div class="sheet summary"><h2>这一组是空的 🎉</h2><p>当前筛选条件下没有单词。<br>换个分类，或者重置记录从头再刷一遍吧。</p><div class="sum-btns"><button class="pri" data-act="all">刷全部单词</button><button data-act="reset">重置记录</button></div></div></section>`;
+    updateChrome();return;
+  }
+  order.forEach((i,p)=>{
+    const d=DATA[i], opts=shuffled([{t:d.m,c:1},{t:d.d[0]},{t:d.d[1]},{t:d.d[2]}],i+7);
+    const prev=store[sk(i)];
+    const solved=prev==="ok";
+    const card=document.createElement("section");
+    card.className="card";card.dataset.i=i;card.dataset.w=d.w;card.dataset.solved=solved?"1":"0";
+    card.innerHTML=`<div class="sheet">
+      <div class="chead"><span class="group">${esc(groupOf(i))}</span>
+        <span style="display:flex;align-items:center;gap:8px">${prev?`<span class="prev-mark ${prev}">${prev==="ok"?"✓ 已记住":"✗ 上次没记住"}</span>`:""}<span class="counter">${p+1} / ${order.length}</span></span></div>
+      <div class="wordblock">
+        <div class="wordrow"><h1 class="word">${esc(d.w)}</h1><div class="wordbtns"><button class="speak" data-say="${esc(d.w)}" title="朗读单词" aria-label="朗读单词">${SPK_SVG}</button><button class="copy" data-copy="${esc(d.w)}" title="复制单词" aria-label="复制单词">${COPY_SVG}</button></div></div>
+        <div class="pron">${esc(d.pron)}</div>
+        <div class="tags">
+          <span class="tag pos"><b>${esc(d.pos)}</b><em>${esc(d.pe)}</em></span>
+          <span class="tag gen"><b>性</b> ${esc(d.gen)}</span>
+          <span class="tag num"><b>数</b> ${esc(d.num)}</span>
+        </div>
+      </div>
+      <div class="quiz">
+        <div class="quiz-title">选出它的意思 <span>选对才能标记「记住」</span></div>
+        <div class="opts">${opts.map((o,k)=>`<button class="opt ${solved&&o.c?"right":""} ${solved&&!o.c?"dim":""}" data-k="${k}" data-c="${o.c?1:0}" ${solved?"disabled":""}><span class="k">${k+1}</span>${esc(o.t)}</button>`).join("")}</div>
+        <div class="fb ${solved?"ok":""}">${solved?"✅ 已答对，详解已展开":""}</div>
+      </div>
+      <div class="detail">${solved?detailHTML(d):lockedHTML()}</div>
+      <div class="actions">
+        <button class="btn-no">没记住</button>
+        <button class="btn-ok" ${solved?"":"disabled"}>${prev==="ok"?"✓ 已记住":"🔒 先选对含义"}</button>
+      </div>
+      <div class="pager">
+        <button class="pg-prev" ${p===0?"disabled":""}>← 上一个</button>
+        <span class="pg-pos">${p+1} / ${order.length}</span>
+        <button class="pg-next">下一个 →</button>
+      </div>
+    </div>`;
+    track.appendChild(card);
+  });
+  // 末尾总结卡
+  const s=document.createElement("section");s.className="card";s.dataset.summary="1";
+  s.innerHTML=`<div class="sheet summary"><div style="font-size:40px">🇪🇸</div><h2>这一轮刷完啦</h2>
+    <div class="big"><span id="sumOk">${count("ok")}</span><span style="font-size:17px;color:var(--muted);font-weight:600"> / ${DATA.length}</span></div>
+    <div class="sum-grid"><div><b style="color:var(--ok)" id="sumOk2">${count("ok")}</b><span>已记住</span></div><div><b style="color:var(--bad)" id="sumNo">${count("no")}</b><span>没记住</span></div><div><b style="color:var(--muted)" id="sumUnseen">${DATA.length-count("ok")-count("no")}</b><span>未学</span></div></div>
+    <p>没记住的词可以单独再刷一轮，<br>学习记录会自动保存在这台设备上。</p>
+    <div class="sum-btns"><button class="pri" data-act="no">只刷没记住的</button><button data-act="unseen">继续刷未学</button><button data-act="reset">重置记录</button></div></div>`;
+  track.appendChild(s);
+  updateChrome();
+}
+
+function updateChrome(){
+  const total=order.length+(order.length?1:0);
+  const ok=count("ok"), no=count("no"), unseen=DATA.length-ok-no;
+  $("#pbarFill").style.width=(total?((idx+1)/total*100):0)+"%";
+  $("#stat").innerHTML=`✓ <b>${ok}</b> · ✗ <i>${no}</i> · ${unseen} 未学`;
+  const set=(id,v)=>{const el=document.getElementById(id);if(el)el.textContent=v};
+  set("sumOk",ok);set("sumOk2",ok);set("sumNo",no);set("sumUnseen",unseen);
+  $("#track").style.transform=`translateY(-${idx*100}%)`;
+  track.querySelectorAll(".card").forEach((c,k)=>c.classList.toggle("active",k===idx));
+  document.querySelectorAll("#seg button").forEach(b=>b.classList.toggle("on",b.dataset.f===filter));
+}
+
+function go(delta){
+  const total=order.length+(order.length?1:0);
+  const n=Math.max(0,Math.min(total-1,idx+delta));
+  if(n===idx)return;
+  idx=n;updateChrome();
+}
+function cardAt(k){return track.children[k]}
+let markTimer=null;
+function mark(i,val){
+  store[sk(i)]=val;save();
+  const card=cardAt(idx);
+  if(card&&!card.dataset.summary){
+    const head=card.querySelector(".chead"), chip=head.querySelector(".prev-mark");
+    const label=val==="ok"?"✓ 已记住":"✗ 没记住";
+    if(chip){chip.className="prev-mark "+val;chip.textContent=label}
+    else head.querySelector(".counter").insertAdjacentHTML("beforebegin",`<span class="prev-mark ${val}">${label}</span>`);
+  }
+  updateChrome();
+  clearTimeout(markTimer);markTimer=setTimeout(()=>go(1),280);
+}
+
+function speak(text){
+  if(!("speechSynthesis" in window))return;
+  try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);u.lang="es-ES";u.rate=.82;u.pitch=1;speechSynthesis.speak(u)}catch(e){}
+}
+
+/* ---------- 复制单词（file:// 下 clipboard API 不可用时降级 execCommand） ---------- */
+const COPY_SVG='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>';
+const SPK_SVG='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4V5Z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9 9 0 0 1 0 13"/></svg>';
+function copyWord(btn,text){
+  const flash=ok=>{
+    btn.classList.remove("ok","bad");
+    btn.classList.add(ok?"ok":"bad");
+    btn.innerHTML=`<span class="cpy-flash">${ok?"✓":"✗"}</span>`;
+    clearTimeout(btn._ct);
+    btn._ct=setTimeout(()=>{btn.innerHTML=COPY_SVG;btn.classList.remove("ok","bad")},1200);
+  };
+  const legacy=()=>{
+    const ta=document.createElement("textarea");
+    ta.value=text;ta.setAttribute("readonly","");
+    ta.style.cssText="position:fixed;top:0;left:-9999px;opacity:0";
+    document.body.appendChild(ta);ta.select();ta.setSelectionRange(0,text.length);
+    let ok=false;try{ok=document.execCommand("copy")}catch(e){}
+    document.body.removeChild(ta);return ok;
+  };
+  if(navigator.clipboard&&navigator.clipboard.writeText){
+    navigator.clipboard.writeText(text).then(()=>flash(true)).catch(()=>flash(legacy()));
+  }else flash(legacy());
+}
+
+/* ---------- 交互 ---------- */
+track.addEventListener("click",e=>{
+  const act=e.target.closest("[data-act]");
+  if(act){const a=act.dataset.act;if(a==="reset"){if(confirm("确定清空全部学习记录，从头再刷一遍吗？")){store={};save();filter="all";buildOrder()}}else{filter=a;buildOrder()}return}
+  const say=e.target.closest("[data-say]");
+  if(say){speak(say.dataset.say);return}
+  const cp=e.target.closest("[data-copy]");
+  if(cp){copyWord(cp,cp.dataset.copy);return}
+  const pg=e.target.closest(".pg-prev,.pg-next");
+  if(pg){go(pg.classList.contains("pg-prev")?-1:1);return}
+  const card=e.target.closest(".card");if(!card||card.dataset.summary)return;
+  const i=+card.dataset.i;
+  if(e.target.closest(".btn-no")){mark(i,"no");return}
+  if(e.target.closest(".btn-ok")){if(card.dataset.solved==="1")mark(i,"ok");return}
+  const opt=e.target.closest(".opt");
+  if(!opt||opt.disabled||card.dataset.solved==="1")return;
+  const d=DATA[i],fb=card.querySelector(".fb");
+  opt.classList.add("picked");
+  if(opt.dataset.c==="1"){
+    card.dataset.solved="1";
+    card.querySelectorAll(".opt").forEach(o=>{o.disabled=true;if(o.dataset.c==="1")o.classList.add("right");else o.classList.add("dim")});
+    fb.className="fb ok";fb.textContent="✅ 答对了！详解已解锁，现在可以标记「记住」";
+    card.querySelector(".detail").innerHTML=detailHTML(d);
+    const ok=card.querySelector(".btn-ok");ok.disabled=false;ok.textContent=store[sk(i)]==="ok"?"✓ 已记住":"✓ 记住了";
+    const chip=card.querySelector(".prev-mark");if(chip&&chip.textContent.indexOf("没记住")>-1){chip.className="prev-mark ok";chip.textContent="✓ 已答对"}
+  }else{
+    opt.classList.add("wrong");opt.disabled=true;
+    fb.className="fb bad";fb.textContent="❌ 不对，再看看其他选项～";
+  }
+});
+
+$("#seg").addEventListener("click",e=>{const b=e.target.closest("button[data-f]");if(!b)return;filter=b.dataset.f;buildOrder()});
+$("#resetBtn").addEventListener("click",()=>{if(confirm("确定清空全部学习记录，从头再刷一遍吗？")){store={};save();filter="all";buildOrder()}});
+/* 键盘 */
+document.addEventListener("keydown",e=>{
+  if($("#themeMask").classList.contains("open")){if(e.key==="Escape")closeTheme();return}
+  if(e.key==="ArrowRight"||e.key==="ArrowDown"||e.key==="PageDown"||e.key===" "){e.preventDefault();go(1)}
+  else if(e.key==="ArrowLeft"||e.key==="ArrowUp"||e.key==="PageUp"){e.preventDefault();go(-1)}
+  else if(/^[1-4]$/.test(e.key)){
+    const c=cardAt(idx);if(!c||c.dataset.summary)return;
+    const o=c.querySelectorAll(".opt")[+e.key-1];if(o&&!o.disabled)o.click();
+  }
+});
+
+
+/* ---------- 界面风格切换器 ---------- */
+const THEMES=[
+  {k:"dopamine",n:"多巴胺",d:"亮紫导航 + 高饱和撞色 · 按钮最突出",c:["#5B2BE0","#FF2E63","#FFD400"]},
+  {k:"mono",    n:"黑白灰",d:"纯黑白灰 · 极简硬描边 · 零干扰",c:["#121212","#F1F1F1","#FFFFFF"]}
+];
+const TMASK=$("#themeMask");
+$("#themeList").innerHTML=THEMES.map(t=>`<button class="tp-item" data-k="${t.k}"><span class="tp-sw"><i style="background:${t.c[0]}"></i><i style="background:${t.c[1]}"></i><i style="background:${t.c[2]}"></i></span><span class="tp-txt"><b>${t.n}</b><small>${t.d}</small></span><span class="tp-tick">✓</span></button>`).join("");
+function setTheme(k){
+  if(!THEMES.some(t=>t.k===k))k="dopamine";
+  document.documentElement.dataset.theme=k;
+  try{localStorage.setItem("es_a1_theme",k)}catch(e){}
+  document.querySelectorAll("#themeList .tp-item").forEach(b=>b.classList.toggle("on",b.dataset.k===k));
+}
+setTheme(document.documentElement.dataset.theme||"dopamine");
+$("#themeBtn").addEventListener("click",()=>TMASK.classList.add("open"));
+const closeTheme=()=>TMASK.classList.remove("open");
+$("#themeClose").addEventListener("click",closeTheme);
+TMASK.addEventListener("click",e=>{if(e.target===TMASK)closeTheme()});
+$("#themeList").addEventListener("click",e=>{const b=e.target.closest(".tp-item");if(!b)return;setTheme(b.dataset.k);setTimeout(closeTheme,180)});
+
+buildOrder();
+</script>
+</body>
+</html>

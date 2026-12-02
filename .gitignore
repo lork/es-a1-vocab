@@ -1,0 +1,20 @@
+# 签名密钥 —— 绝对不能上传！
+西语A1-签名密钥.keystore
+*.keystore
+*.jks
+*.idsig
+
+# 生成的音频（1020 段 .m4a，约 10MB，用 scripts/gen_audio.py 重新生成）
+audio/
+*.m4a
+
+# 构建中间产物
+build/
+project/
+toolchain/
+dl/
+tmp/
+
+# 工作区与系统文件
+.workbuddy/
+.DS_Store
