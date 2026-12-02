@@ -28,7 +28,7 @@ VOICE = 'es-ES-ElviraNeural'
 
 # speak()：App 内优先播放本地音频，失败回退原生 TTS，再回退浏览器 Web Speech
 SPEAK_FN = '''function speak(text){
-  const af=window.AUDIO_MAP&&AUDIO_MAP[text];
+  const af=(typeof AUDIO_MAP!=="undefined")&&AUDIO_MAP[text];
   if(af&&window.EsNative&&EsNative.playAudio){try{if(EsNative.playAudio(af))return}catch(e){}}
   if(window.EsNative&&EsNative.speak){try{EsNative.speak(text);return}catch(e){}}
   if(!("speechSynthesis" in window))return;

@@ -19,3 +19,5 @@ tmp/
 # 工作区与系统文件
 .workbuddy/
 .DS_Store
+__pycache__/
+*.pyc

@@ -16,7 +16,7 @@
 | 文件 | 说明 |
 |---|---|
 | `西班牙语A1单词本.html` | 单文件网页版，浏览器直接打开即用 |
-| `西班牙语A1单词本.apk` | Android 安装包 v3（约 8.8MB，零权限，minSdk 24） |
+| `西班牙语A1单词本.apk` | Android 安装包 v3.1（约 18MB，零权限，minSdk 24，1408 段离线发音） |
 | `界面风格对比.png` | 两套主题的界面对比图 |
 | `scripts/audio/` | 1408 段 mp3 离线发音（edge-tts 生成，随仓库分发） |
 | `scripts/` | 构建与验证脚本；`words.json` 词表、`conjugations.json` 动词变位表 |

@@ -5,13 +5,14 @@ JDK=/tmp/es_apk/toolchain/jdk/amazon-corretto-17.jdk/Contents/Home
 PLAT=/tmp/es_apk/toolchain/platform/android-35
 PROJ=/tmp/es_apk/project
 BUILD=/tmp/es_apk/build
+APP="$(cd "$(dirname "$0")/.." && pwd)"
 KS="/Users/lork/WorkBuddy/2026-12-01-11-21-18/西语A1-签名密钥.keystore"
-OUT="/Users/lork/WorkBuddy/2026-12-01-11-21-18/西班牙语A1单词本.apk"
+OUT="$APP/西班牙语A1单词本.apk"
 export JAVA_HOME="$JDK"
 export PATH="$JDK/bin:$PATH"
 
 echo "[1/8] 重新生成 App 工程（HTML 注入 / 图标 / Manifest / MainActivity）"
-python3 /tmp/es_apk/make_project.py
+python3 "$APP/scripts/make_project.py"
 
 echo "[2/8] aapt2 compile"
 rm -rf "$BUILD/compiled" && mkdir -p "$BUILD/compiled"
@@ -37,7 +38,7 @@ echo "[6/8] 组装 stage 并打包（音频 STORED）"
 rm -rf "$BUILD/stage" && mkdir -p "$BUILD/stage/assets/audio"
 cp "$BUILD/dex/classes.dex" "$BUILD/stage/"
 cp "$PROJ/assets/index.html" "$BUILD/stage/assets/"
-cp /tmp/es_apk/audio/*.m4a "$BUILD/stage/assets/audio/"
+cp "$APP/scripts/audio/"*.mp3 "$BUILD/stage/assets/audio/"
 cp "$BUILD/base.apk" "$BUILD/unsigned.apk"
 (cd "$BUILD/stage" && zip -X -0 -q -r "$BUILD/unsigned.apk" .)
 

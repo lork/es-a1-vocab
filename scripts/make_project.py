@@ -1,8 +1,10 @@
 import pathlib, zlib, struct, shutil
 
-ROOT = pathlib.Path('/tmp/es_apk/project')
-SRC = pathlib.Path('/Users/lork/WorkBuddy/2026-12-01-11-21-18/西班牙语A1单词本.html')
-SDK = pathlib.Path('/tmp/es_apk')
+HERE = pathlib.Path(__file__).resolve().parent   # 项目 scripts/ 目录
+APP = HERE.parent                                # 项目根目录
+ROOT = pathlib.Path('/tmp/es_apk/project')       # 临时 WebView 工程
+SRC = APP / '西班牙语A1单词本.html'
+SDK = HERE                                       # audio_map.js / speak_fn.js 位于 scripts/
 if ROOT.exists():
     shutil.rmtree(ROOT)
 for d in ['assets', 'res/mipmap-mdpi', 'res/mipmap-hdpi', 'res/mipmap-xhdpi',
@@ -67,8 +69,8 @@ print('图标: 5 个密度已生成')
 (ROOT / 'AndroidManifest.xml').write_text('''<?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     package="com.buddy.esa1vocab"
-    android:versionCode="3"
-    android:versionName="3.0">
+    android:versionCode="4"
+    android:versionName="3.1.0">
     <uses-sdk android:minSdkVersion="24" android:targetSdkVersion="34" />
     <application
         android:label="西语A1"

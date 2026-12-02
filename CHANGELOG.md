@@ -20,6 +20,11 @@
 ### Bug 修复
 - 移除界面风格弹框中「当前只是预览…」的调试字样
 - 修正「性 无性数变化」文案为「性 无变化」（涉及 88 处）
+- 修复 APK 内 `speak()` 用 `window.AUDIO_MAP` 判断导致本地音频不触发、全部回退 TTS 的问题（改用 `typeof AUDIO_MAP`）
+
+### APK
+- 重新打包签名 v3.1（versionCode 4 / versionName 3.1.0，与旧版同密钥可覆盖安装），约 18MB
+- 构建脚本适配项目内路径与 mp3 音频：`make_project.py` / `build_v3.sh` / `verify_v3.py`
 
 ## [3.0.0] - 2026-12-02
 
