@@ -25,20 +25,44 @@ for _c in sorted(pathlib.Path(TOOLCHAIN).glob('**/bin/keytool')):
     break
 PLAT = _find_dir(f'{TOOLCHAIN}/platform', 'android-*')
 
-# 签名密钥：环境变量 → 工作区备份 → 历史目录
+# 签名密钥：环境变量 → 仓库外约定路径（不含任何个人绝对路径）
 KS = os.environ.get('KS', '')
 if not KS:
-    for c in (APP / '.keystore_backup',
-              pathlib.Path('/Users/lork/WorkBuddy/2026-12-01-11-21-18/西语A1-签名密钥.keystore'),
+    for c in (pathlib.Path.home() / '.config' / 'es-a1-vocab' / 'keystore',
               pathlib.Path.home() / '.es_a1_keystore.keystore'):
         if c.exists():
             KS = str(c)
             break
 
+# 口令：环境变量 KS_PASS → 口令文件 KS_PASS_FILE
+KS_PASS = os.environ.get('KS_PASS', '')
+KS_PASS_FILE = os.environ.get('KS_PASS_FILE',
+                               str(pathlib.Path.home() / '.config' / 'es-a1-vocab' / 'ks_pass'))
+KS_ALIAS = os.environ.get('KS_ALIAS', 'esa1')
+
+
+def _keystore_pass_args():
+    """返回 (ks_pass_arg, key_pass_arg)；都拿不到时返回 (None, None)。
+
+    注意：较新版 apksigner 的 file: 方式解析有缺陷（报 end of file reached），
+    这里统一用 pass: 传递。
+    """
+    if KS_PASS:
+        return f'pass:{KS_PASS}', f'pass:{KS_PASS}'
+    pf = pathlib.Path(KS_PASS_FILE)
+    if pf.exists():
+        pw = pf.read_text(encoding='utf-8').splitlines()[0].strip() if pf.read_text(encoding='utf-8').splitlines() else ''
+        if pw:
+            return f'pass:{pw}', f'pass:{pw}'
+    return None, None
+
 z = zipfile.ZipFile(APK)
 names = z.namelist()
 html = z.read('assets/index.html').decode('utf-8')
 proj = io.open(PROJ_HTML, encoding='utf-8').read()
+# MainActivity.java 源码（用于断言桥接层的修复点）
+_java_path = f'{WORK}/project/src/com/buddy/esa1vocab/MainActivity.java'
+_java = io.open(_java_path, encoding='utf-8').read() if os.path.exists(_java_path) else ''
 audio = [n for n in names if n.startswith('assets/audio/') and n.endswith('.mp3')]
 stored = [n for n in audio if z.getinfo(n).compress_type == zipfile.ZIP_STORED]
 
@@ -90,6 +114,20 @@ checks = {
     '自反动词变位带代词': 'me llamo' in html and 'os llamáis' in html,
     '无「答对了」提示': '答对了！详解已解锁' not in html,
     'Manifest v3.2': True,  # 由 packageInfo 段校验
+    # v3.2.1 修复点
+    '唯一 id 分配': 'function assignIds' in html,
+    'sk 用唯一 id': 'DATA[i].id||DATA[i].w' in html,
+    'count 按词条统计': 'for(let i=0;i<DATA.length;i++)' in html,
+    'pe 空值保护': 'd.pe?' in html,
+    'WebChromeClient 注入': 'setWebChromeClient' in _java,
+    'MediaPlayer 释放': 'releasePlayer' in _java,
+    '文件名白名单': 'matches("^[A-Za-z0-9._-]+$")' in _java,
+    '音频完成自动释放': 'OnCompletionListener' in _java,
+    'onDestroy 释放播放器': 'releasePlayer();' in _java,
+    '返回键钩子': 'window.__onBack' in html,
+    '主题同步原生': 'EsNative.setTheme' in html,
+    '词库标题动态': 'vocabTitle' in html,
+    'markTimer 清理': 'clearTimeout(markTimer)' in html,
 }
 for k, v in checks.items():
     print(('  PASS ' if v else '  FAIL ') + k)
@@ -101,7 +139,7 @@ print('\n== Manifest 版本 ==')
 info = subprocess.run([BT + '/aapt2', 'dump', 'badging', APK], capture_output=True, text=True).stdout
 m = re.search(r"versionName='([^']+)'", info)
 print('versionName:', m.group(1) if m else '?')
-assert m and m.group(1) == '3.2.0', 'versionName 异常'
+assert m and m.group(1) == '3.2.1', 'versionName 异常'
 
 print('\n== 签名证书（确认与旧版同密钥，可覆盖安装）==')
 env = dict(os.environ, JAVA_HOME=JDK, PATH=JDK + '/bin:' + os.environ['PATH'])
@@ -110,15 +148,20 @@ r = subprocess.run([BT + '/apksigner', 'verify', '--print-certs', APK],
 cert = (r.stdout + r.stderr)
 sha = re.findall(r'SHA-256 digest:\s*([0-9a-f:]+)', cert)
 print('apksigner 证书 SHA-256:', sha[0] if sha else cert.strip()[:200])
-r2 = subprocess.run([JDK + '/bin/keytool', '-list', '-v', '-keystore', KS,
-                     '-alias', 'esa1', '-storepass', 'esa1vocab2026'],
-                    capture_output=True, text=True, env=env)
-kt = re.findall(r'SHA256:\s*([0-9A-F:]+)', r2.stdout + r2.stderr)
-print('keystore  证书 SHA-256:', kt[0] if kt else '未取到')
-if sha and kt:
-    norm = lambda s: s.replace(':', '').lower()
-    print('证书一致:', norm(sha[0]) == norm(kt[0]))
-    assert norm(sha[0]) == norm(kt[0]), '签名证书与旧密钥不一致，无法覆盖安装'
+_ks_pass, _key_pass = _keystore_pass_args()
+if _ks_pass is None:
+    print('（未提供密钥口令，跳过证书比对）')
+else:
+    _pass_arg = _ks_pass.split(':', 1)[1]
+    r2 = subprocess.run([JDK + '/bin/keytool', '-list', '-v', '-keystore', KS,
+                         '-alias', KS_ALIAS, '-storepass', _pass_arg],
+                        capture_output=True, text=True, env=env)
+    kt = re.findall(r'SHA256:\s*([0-9A-F:]+)', r2.stdout + r2.stderr)
+    print('keystore  证书 SHA-256:', kt[0] if kt else '未取到')
+    if sha and kt:
+        norm = lambda s: s.replace(':', '').lower()
+        print('证书一致:', norm(sha[0]) == norm(kt[0]))
+        assert norm(sha[0]) == norm(kt[0]), '签名证书与旧密钥不一致，无法覆盖安装'
 
 print('\n== App 内桥接冒烟（假 EsNative） ==')
 smoke = r'''<script>

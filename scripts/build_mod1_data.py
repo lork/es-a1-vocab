@@ -171,9 +171,10 @@ MANUAL_DISTRACTORS = {
     "amigo": ["同学", "兄弟", "邻居"],
     "amiga": ["同学", "姐妹", "邻居"],
     "ser": ["有", "在", "叫……名字"],
+    # tener / haber 的答案都是「有」，干扰项不能再出现「有」
+    "tener": ["是", "去", "在"],
+    "haber": ["是", "去", "在"],
     "estar": ["是", "有", "去"],
-    "tener": ["是", "有", "在"],
-    "haber": ["是", "有", "在"],
     "ir": ["来", "是", "在"],
     "venir": ["去", "是", "在"],
     "familia": ["父亲", "母亲", "兄弟"],
@@ -275,6 +276,49 @@ MANUAL_DISTRACTORS = {
     "mucho": ["很少", "一点", "全部"],
     "mucha": ["很少", "一点", "全部"],
 }
+
+# 词性 → 默认西语缩写（教材未给 pe 时使用）
+DEFAULT_PE = {
+    "名词": "s.",
+    "动词": "v.",
+    "形容词": "adj.",
+    "副词": "adv.",
+    "代词": "pron.",
+    "介词": "prep.",
+    "感叹词": "interj.",
+    "短语": "loc.",
+    "固定短语": "loc.",
+    "地名": "n. p.",
+    "过去分词/形容词": "adj.",
+    "及物动词": "tr.",
+    "不及物动词": "intr.",
+    "反身动词": "prnl.",
+    "动词变位形式": "v.",
+    "句型结构": "estructura",
+    "系动词": "v. cop.",
+    "数词": "num.",
+    "冠词": "art.",
+    "连词": "conj.",
+    "疑问词": "interr.",
+}
+
+# 逐条指定的缩写（比默认更贴切的优先）
+PE_DEFAULT = {
+    "buenos días": "loc.",
+    "mucho gusto": "loc.",
+    "¡Qué va!": "interj.",
+    "Cuba": "n. p.",
+    "China": "n. p.",
+    "Alemania": "n. p.",
+    "Lima": "n. p.",
+    "Perú": "n. p.",
+    "España": "n. p.",
+    "lo mismo": "loc.",
+    "por la tarde": "loc.",
+    "por la noche": "loc.",
+    "trabajo de casa": "loc.",
+}
+
 
 def _pos_class(pos):
     """把词性归到大类，用于挑选干扰项。"""
@@ -643,7 +687,7 @@ EXAMPLES = {
     "sin": ("Un café sin azúcar, por favor.", "一杯不加糖的咖啡。"),
     "saber": ("No sé la respuesta.", "我不知道答案。"),
     "lo": ("Lo veo desde aquí.", "我从这儿能看见它。"),
-    "la": ("La libro está en la mesa.", "这本书在桌上。"),
+    "la": ("La veo todos los días.", "我每天都见到她。"),
     "en realidad": ("En realidad, no tengo tiempo.", "实际上我没时间。"),
     "haber": ("Hay mucha gente aquí.", "这里人很多。"),
     "decir": ("¿Qué dices?", "你说什么？"),
@@ -674,7 +718,7 @@ EXAMPLES = {
     "jornada": ("La jornada de trabajo es larga.", "工作日很长。"),
     "real": ("El examen es real.", "考试是真的。"),
     "al mediodía": ("Al mediodía comemos.", "我们中午吃饭。"),
-    "almorzar": ("Almorzo a las dos.", "我两点吃午饭。"),
+    "almorzar": ("Almuerzo a las dos.", "我两点吃午饭。"),
     "campus": ("El campus es muy grande.", "校园很大。"),
     "quedarse": ("Me quedo en casa hoy.", "我今天待在家。"),
     "biblioteca": ("Estudio en la biblioteca.", "我在图书馆学习。"),
@@ -743,7 +787,10 @@ def build():
             item["pe"] = "estructura"
         else:
             item["pos"] = pos
-            item["pe"] = r["pe"] or ""
+            item["pe"] = r["pe"] or PE_DEFAULT.get(w, DEFAULT_PE.get(pos, ""))
+
+    # 缺 pe 的词条：按词性给默认西语缩写（避免卡片显示 undefined）
+    # 见 PE_DEFAULT / DEFAULT_PE
 
         # 释义
         item["m"] = zh

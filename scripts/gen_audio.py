@@ -37,6 +37,36 @@ SPEAK_FN = '''function speak(text){
 '''
 
 
+def _split_entries(src):
+    """把 DATA_MOD1 的源码切成单条词条（按顶层花括号配对）。"""
+    entries = []
+    depth = 0
+    start = None
+    in_str = False
+    esc = False
+    for i, ch in enumerate(src):
+        if in_str:
+            if esc:
+                esc = False
+            elif ch == '\\':
+                esc = True
+            elif ch == '"':
+                in_str = False
+            continue
+        if ch == '"':
+            in_str = True
+        elif ch == '{':
+            if depth == 0:
+                start = i
+            depth += 1
+        elif ch == '}':
+            depth -= 1
+            if depth == 0 and start is not None:
+                entries.append(src[start:i + 1])
+                start = None
+    return entries
+
+
 def build_jobs():
     """返回 (任务列表, 映射表)。任务项 = (文件名, 文本)；文本去重后共用同一文件。"""
     jobs, amap, seen = [], {}, {}
@@ -75,15 +105,26 @@ def build_jobs():
     mod1 = HERE / 'data_mod1.js'
     if mod1.exists():
         src = mod1.read_text(encoding='utf-8')
-        for m in re.finditer(r'\{g:"[^"]*",w:"((?:[^"\\]|\\.)*)"[^}]*?\}', src):
-            blob = m.group(0)
-            w = json.loads(f'"{m.group(1)}"')
+        # 按顶层花括号切分条目（条目内含 c:[[..],[..]] 这类嵌套数组，
+        # 不能用 [^}]*? 匹配，否则会在嵌套处截断）
+        for blob in _split_entries(src):
+            w_m = re.search(r'w:"((?:[^"\\]|\\.)*)"', blob)
+            if not w_m:
+                continue
+            w = json.loads(f'"{w_m.group(1)}"')
+
+            # 朗读文本：句型结构等条目用 say 字段的自然读法，
+            # 其余用单词本身（与前端 data-say 完全一致）
+            say_m = re.search(r'say:"((?:[^"\\]|\\.)*)"', blob)
+            say = json.loads(f'"{say_m.group(1)}"') if say_m else None
+            add('m', say or w, 0)     # 单词/句型结构的朗读文本
+
             ex_m = re.search(r'ex:"((?:[^"\\]|\\.)*)"', blob)
             if ex_m:
                 ex = json.loads(f'"{ex_m.group(1)}"')
                 if ex:
                     add('m', ex, 0)   # 新词库例句
-            add('m', w, 0)            # 新词库单词
+
             # 动词变位
             v_m = re.search(r'v:\[([^\]]*)\]', blob)
             if v_m:
@@ -114,6 +155,9 @@ async def synth_one(sem, text, out, skip_existing=True):
 async def main_async(jobs, out_dir, workers, skip_existing=True):
     out_dir.mkdir(parents=True, exist_ok=True)
     sem = asyncio.Semaphore(workers)
+    # 生成前统计已存在的数量（用于准确报告新增/复用）
+    preexisting = sum(1 for name, _ in jobs
+                       if (out_dir / name).exists() and (out_dir / name).stat().st_size > 500)
     tasks = [asyncio.create_task(synth_one(sem, text, out_dir / name, skip_existing))
              for name, text in jobs]
     ok = 0
@@ -121,9 +165,11 @@ async def main_async(jobs, out_dir, workers, skip_existing=True):
         if await t:
             ok += 1
     total = sum((out_dir / name).stat().st_size for name, _ in jobs if (out_dir / name).exists())
-    existing = sum(1 for name, _ in jobs if (out_dir / name).exists())
-    print(f'生成完成: {ok}/{len(jobs)} 成功（其中 {existing} 段已存在被跳过），'
-          f'合计 {total/1024/1024:.2f} MB', flush=True)
+    reused = preexisting if skip_existing else 0
+    print(f'生成完成: {ok}/{len(jobs)} 成功'
+          + (f'（复用 {reused} 段，新生成 {len(jobs)-reused} 段）' if skip_existing
+             else '（--force 全量重建）')
+          + f'，合计 {total/1024/1024:.2f} MB', flush=True)
     return ok == len(jobs)
 
 

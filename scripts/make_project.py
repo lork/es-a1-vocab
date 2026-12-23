@@ -1,4 +1,4 @@
-import pathlib, zlib, struct, shutil
+import pathlib, zlib, struct, shutil, sys, os
 
 HERE = pathlib.Path(__file__).resolve().parent   # 项目 scripts/ 目录
 APP = HERE.parent                                # 项目根目录
@@ -28,53 +28,44 @@ h = h.replace(old_copy, '  if(window.EsNative&&EsNative.copy){try{EsNative.copy(
 print('assets/index.html:', len(h.encode('utf-8')), '字节')
 
 # ---------- 2. 图标 ----------
-GLYPH_A = ['00100','01010','10001','10001','11111','10001','10001']
-GLYPH_1 = ['00100','01100','00100','00100','00100','00100','01110']
+# 从用户提供的源图生成各密度 PNG（逻辑见 scripts/make_icon.py）
+sys.path.insert(0, str(HERE))
+import make_icon
+ICON_SRC = pathlib.Path(os.environ.get('ICON_SRC', make_icon.DEFAULT_SRC))
+if ICON_SRC.exists():
+    make_icon.generate(str(ICON_SRC), out_root=ROOT)
+    print(f'图标: 5 个密度已生成（源图 {ICON_SRC.name}）')
+else:
+    print(f'图标: 未找到源图 {ICON_SRC}，跳过图标生成（可用 ICON_SRC 指定）')
 
-def png_chunk(tag, data):
-    return struct.pack('>I', len(data)) + tag + data + struct.pack('>I', zlib.crc32(tag + data) & 0xffffffff)
-
-def make_icon(path, size):
-    r = size * 0.23
-    unit = max(2, int(size * 0.062))
-    cols, rows = 11, 7
-    ox, oy = (size - cols * unit) // 2, (size - rows * unit) // 2
-    bitmap = [GLYPH_A[i] + '0' + GLYPH_1[i] for i in range(rows)]
-    raw = bytearray()
-    for y in range(size):
-        raw.append(0)
-        for x in range(size):
-            px, py = x + 0.5, y + 0.5
-            cx = min(max(px, r), size - r)
-            cy = min(max(py, r), size - r)
-            if (px - cx) ** 2 + (py - cy) ** 2 > r * r:
-                raw += bytes((0, 0, 0, 0))
-                continue
-            R, G, B = 0xFF, 0x2E, 0x63
-            gx, gy = int((x - ox) // unit), int((y - oy) // unit)
-            if 0 <= gy < rows and 0 <= gx < cols and bitmap[gy][gx] == '1':
-                R, G, B = 255, 255, 255
-            raw += bytes((R, G, B, 255))
-    ihdr = struct.pack('>IIBBBBB', size, size, 8, 6, 0, 0, 0)
-    data = (b'\x89PNG\r\n\x1a\n' + png_chunk(b'IHDR', ihdr)
-            + png_chunk(b'IDAT', zlib.compress(bytes(raw), 9)) + png_chunk(b'IEND', b''))
-    path.write_bytes(data)
-
-for folder, size in [('mipmap-mdpi', 48), ('mipmap-hdpi', 72), ('mipmap-xhdpi', 96),
-                     ('mipmap-xxhdpi', 144), ('mipmap-xxxhdpi', 192)]:
-    make_icon(ROOT / 'res' / folder / 'ic_launcher.png', size)
-print('图标: 5 个密度已生成')
+# ---------- 2b. 自适应图标资源（Android 8.0+）----------
+# 前景用 ic_launcher_fg（内容缩在 72dp 安全区内），背景取图标主色红
+_ADAPTIVE_XML = '''<?xml version="1.0" encoding="utf-8"?>
+<adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android">
+    <background android:drawable="@color/ic_launcher_bg"/>
+    <foreground android:drawable="@mipmap/ic_launcher_fg"/>
+</adaptive-icon>
+'''
+(ROOT / 'res/mipmap-anydpi-v26').mkdir(parents=True, exist_ok=True)
+(ROOT / 'res/mipmap-anydpi-v26/ic_launcher.xml').write_text(_ADAPTIVE_XML, encoding='utf-8')
+(ROOT / 'res/values').mkdir(parents=True, exist_ok=True)
+(ROOT / 'res/values/colors.xml').write_text(
+    '<?xml version="1.0" encoding="utf-8"?>\n'
+    '<resources>\n'
+    '    <color name="ic_launcher_bg">#DC2E2F</color>\n'
+    '</resources>\n', encoding='utf-8')
+print('自适应图标资源已生成')
 
 # ---------- 3. Manifest ----------
 (ROOT / 'AndroidManifest.xml').write_text('''<?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     package="com.buddy.esa1vocab"
-    android:versionCode="5"
-    android:versionName="3.2.0">
+    android:versionCode="6"
+    android:versionName="3.2.1">
     <uses-sdk android:minSdkVersion="24" android:targetSdkVersion="34" />
     <application
         android:label="西语A1"
-        android:icon="@mipmap/ic_launcher"
+        android:icon="@mipmap/ic_launcher"\n        android:roundIcon="@mipmap/ic_launcher"
         android:theme="@android:style/Theme.Material.Light.NoActionBar"
         android:allowBackup="true"
         android:hardwareAccelerated="true">
@@ -106,6 +97,7 @@ import android.os.Bundle;
 import android.speech.tts.TextToSpeech;
 import android.view.View;
 import android.webkit.JavascriptInterface;
+import android.webkit.WebChromeClient;
 import android.webkit.WebSettings;
 import android.webkit.WebView;
 import android.webkit.WebViewClient;
@@ -119,6 +111,12 @@ public class MainActivity extends Activity {
     private volatile boolean ttsReady = false;
     private MediaPlayer player;
     private long lastBack = 0L;
+
+    /* 主题配色（与网页 CSS 变量一致） */
+    private static final int DOPAMINE_BG    = 0xFFFFF4DC;
+    private static final int DOPAMINE_BAR   = 0xFF5B2BE0;
+    private static final int MONO_BG        = 0xFFF1F1F1;
+    private static final int MONO_BAR       = 0xFF121212;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -140,16 +138,11 @@ public class MainActivity extends Activity {
             web.setForceDarkAllowed(false);
         }
         web.setOverScrollMode(View.OVER_SCROLL_NEVER);
-        // 多巴胺配色：奶油黄窗口底 + 亮紫状态栏，避免启动白闪
-        getWindow().setBackgroundDrawable(new android.graphics.drawable.ColorDrawable(0xFFFFF4DC));
-        if (Build.VERSION.SDK_INT >= 21) {
-            getWindow().setStatusBarColor(0xFF5B2BE0);
-        }
-        if (Build.VERSION.SDK_INT >= 23) {
-            getWindow().getDecorView().setSystemUiVisibility(0); // 亮紫底用白色状态栏图标
-        }
-        web.setBackgroundColor(0xFFFFF4DC);
+        applyTheme("dopamine");
         web.setWebViewClient(new WebViewClient());
+        /* 关键：没有 WebChromeClient 时 WebView 内的 confirm() 不弹窗、直接返回 false，
+           会导致「重置记录」按钮在 APK 内彻底失效。 */
+        web.setWebChromeClient(new WebChromeClient());
         web.addJavascriptInterface(new Bridge(), "EsNative");
         web.loadUrl("file:///android_asset/index.html");
 
@@ -164,25 +157,67 @@ public class MainActivity extends Activity {
         });
     }
 
+    /* 主题切换：同步状态栏与窗口底色，避免黑白灰主题下顶栏仍是亮紫 */
+    private void applyTheme(String theme) {
+        boolean mono = "mono".equals(theme);
+        int bg  = mono ? MONO_BG  : DOPAMINE_BG;
+        int bar = mono ? MONO_BAR : DOPAMINE_BAR;
+        getWindow().setBackgroundDrawable(new android.graphics.drawable.ColorDrawable(bg));
+        if (Build.VERSION.SDK_INT >= 21) {
+            getWindow().setStatusBarColor(bar);
+        }
+        if (Build.VERSION.SDK_INT >= 23) {
+            /* 亮紫底用浅色状态栏图标，黑底也用浅色 */
+            getWindow().getDecorView().setSystemUiVisibility(0);
+        }
+        if (web != null) {
+            web.setBackgroundColor(bg);
+        }
+    }
+
+    /* 统一释放播放器：playAudio / 播放完成 / onDestroy 共用，避免句柄驻留与竞态 */
+    private synchronized void releasePlayer() {
+        if (player != null) {
+            try { player.stop(); } catch (Exception ignored) {}
+            try { player.release(); } catch (Exception ignored) {}
+            player = null;
+        }
+    }
+
     private class Bridge {
         @JavascriptInterface
         public boolean playAudio(String name) {
+            /* 文件名白名单：只允许字母数字与 . _ -，杜绝路径穿越 */
+            if (name == null || !name.matches("^[A-Za-z0-9._-]+$")) {
+                return false;
+            }
+            MediaPlayer mp = null;
+            AssetFileDescriptor afd = null;
             try {
                 synchronized (Bridge.this) {
-                    if (player != null) {
-                        try { player.stop(); player.release(); } catch (Exception ignored) {}
-                        player = null;
-                    }
-                    AssetFileDescriptor afd = getAssets().openFd("audio/" + name);
-                    MediaPlayer mp = new MediaPlayer();
+                    releasePlayer();
+                    afd = getAssets().openFd("audio/" + name);
+                    mp = new MediaPlayer();
                     mp.setDataSource(afd.getFileDescriptor(), afd.getStartOffset(), afd.getLength());
                     afd.close();
+                    afd = null;
                     mp.prepare();
+                    mp.setOnCompletionListener(new MediaPlayer.OnCompletionListener() {
+                        @Override public void onCompletion(MediaPlayer m) {
+                            synchronized (Bridge.this) {
+                                try { m.release(); } catch (Exception ignored) {}
+                                if (player == m) player = null;
+                            }
+                        }
+                    });
                     mp.start();
                     player = mp;
                 }
                 return true;
             } catch (Exception e) {
+                /* 失败时也要释放已创建的资源，避免句柄泄漏 */
+                if (afd != null) { try { afd.close(); } catch (Exception ignored) {} }
+                if (mp != null) { try { mp.release(); } catch (Exception ignored) {} }
                 return false;
             }
         }
@@ -205,10 +240,46 @@ public class MainActivity extends Activity {
                 }
             });
         }
+
+        /* 网页主题切换时同步原生状态栏配色 */
+        @JavascriptInterface
+        public void setTheme(String theme) {
+            runOnUiThread(() -> applyTheme(theme));
+        }
+
+        /* 供 Android 返回键调用：网页侧优先处理（关弹窗 → 返回首页），
+           返回 true 表示网页已处理，Activity 不再退出。 */
+        @JavascriptInterface
+        public boolean onBack() {
+            try {
+                web.evaluateJavascript(
+                    "(window.__onBack && window.__onBack()) ? '1' : '0'",
+                    value -> {});
+                return true;
+            } catch (Exception e) {
+                return false;
+            }
+        }
     }
 
     @Override
     public void onBackPressed() {
+        /* 先问网页要不要自己处理（关弹窗 / 返回首页） */
+        try {
+            web.evaluateJavascript(
+                "window.__onBack ? (window.__onBack() ? '1' : '0') : '0'",
+                value -> {
+                    if (value != null && value.contains("1")) return;
+                    confirmExit();
+                });
+            return;
+        } catch (Exception e) {
+            confirmExit();
+            return;
+        }
+    }
+
+    private void confirmExit() {
         long now = System.currentTimeMillis();
         if (now - lastBack < 2000) {
             super.onBackPressed();
@@ -220,13 +291,16 @@ public class MainActivity extends Activity {
 
     @Override
     protected void onDestroy() {
-        if (player != null) {
-            try { player.stop(); player.release(); } catch (Exception ignored) {}
-            player = null;
-        }
+        releasePlayer();
         if (tts != null) {
             tts.stop();
             tts.shutdown();
+            tts = null;
+        }
+        if (web != null) {
+            web.removeJavascriptInterface("EsNative");
+            web.destroy();
+            web = null;
         }
         super.onDestroy();
     }

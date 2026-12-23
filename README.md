@@ -26,15 +26,47 @@
 
 ## 从源码重新打包 APK（macOS）
 
-脚本按当时的构建环境写死了 `/tmp/es_apk/` 与工作区路径，复现时需按需调整路径：
+构建脚本会自动探测工具链路径，可用环境变量覆盖：`TOOLCHAIN` / `WORK` / `KS` / `KS_PASS` / `KS_ALIAS` / `ICON_SRC`。
 
 1. 准备工具链：JDK 17（Corretto）、Android build-tools 35（aapt2 / d8 / zipalign / apksigner）、platform android-35
-2. `pip install edge-tts` 后 `python3 scripts/gen_audio.py --out /tmp/es_apk/audio` — 用 Microsoft Edge TTS（`es-ES-ElviraNeural`，常速）生成 1408 段 mp3 离线发音与 `audio_map.js` / `speak_fn.js`
-3. `python3 scripts/make_project.py` — 从 HTML 生成 Android WebView 工程（注入 EsNative 桥接）
+2. `pip install edge-tts` 后 `python3 scripts/gen_audio.py` — 用 Microsoft Edge TTS（`es-ES-ElviraNeural`，常速）生成 1911 段 mp3 离线发音与 `audio_map.js` / `speak_fn.js`（已存在的文件自动跳过）
+3. `python3 scripts/make_project.py` — 从 HTML 生成 Android WebView 工程（注入 EsNative 桥接 + 生成图标）
 4. `bash scripts/build_v3.sh` — 编译、组装、对齐、签名
 5. `python3 scripts/verify_v3.py` — 内容断言 + 签名验证 + 桥接冒烟测试
 
-⚠️ `scripts/` 中不含签名密钥。打包需要自备 keystore，修改 `build_v3.sh` 中的密钥参数。
+**签名密钥不在仓库里**，需自备并放在仓库外：
+
+```bash
+mkdir -p ~/.config/es-a1-vocab
+cp <你的.keystore> ~/.config/es-a1-vocab/keystore
+printf '你的口令\n' > ~/.config/es-a1-vocab/ks_pass
+chmod 600 ~/.config/es-a1-vocab/ks_pass ~/.config/es-a1-vocab/keystore
+```
+
+也可用环境变量 `KS=<路径>` 与 `KS_PASS='<口令>'` 直接指定。
+
+## 校验脚本
+
+改动词库或变位数据后，按顺序跑完这一串：
+
+| 脚本 | 检查内容 |
+|---|---|
+| `test_v32.py` | 核心逻辑自测：变位引擎、词库字段完整性、干扰项、唯一键、音标、HTML 结构、音频资产 |
+| `verify_conjugations.py` | 动词变位与**外部权威源**逐条核对（双源交叉 + 三处数据一致性） |
+| `prove_reflexive_conjugations.py` | 参考源未收录的自反动词规则实证 |
+| `verify_audio.py` | 音频资产：数量、无损坏、映射完整、朗读文本覆盖 |
+| `verify_mod1_quality.py` | 新词库数据质量：英文混入、阴阳性一致、例句与变位表矛盾 |
+| `verify_v3.py` | APK 综合校验：包结构、版本、证书、App 内桥接冒烟 |
+
+变位数据的权威参考源已随仓库分发（`scripts/_ref_*.json`），校验可离线执行。
+
+## 图标
+
+App 图标由 `assets_src/app_icon.jpg` 生成：红色圆角方块 + 深蓝书本 + 黄色高亮 + 白色 Ñ。
+
+```bash
+python3 scripts/make_icon.py            # 用仓库内源图重新生成各密度 PNG
+```
 
 ## License
 

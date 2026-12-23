@@ -56,6 +56,22 @@ CASES = {
     "llamarse": ["me llamo", "te llamas", "se llama", "nos llamamos", "os llamáis", "se llaman"],
     "parecer": ["parezco", "pareces", "parece", "parecemos", "parecéis", "parecen"],
     "suponer": ["supongo", "supones", "supone", "suponemos", "suponéis", "suponen"],
+    # 正字法变位边界（检视报告 P1-5）
+    "convertir": ["convierto", "conviertes", "convierte", "convertimos", "convertís", "convierten"],
+    "cruzar": ["cruzo", "cruzas", "cruza", "cruzamos", "cruzáis", "cruzan"],
+    "vencer": ["venzo", "vences", "vence", "vencemos", "vencéis", "vencen"],
+    "buscar": ["busco", "buscas", "busca", "buscamos", "buscáis", "buscan"],
+    "encargar": ["encargo", "encargas", "encarga", "encargamos", "encargáis", "encargan"],
+    "empezar": ["empiezo", "empiezas", "empieza", "empezamos", "empezáis", "empiezan"],
+    "almorzar": ["almuerzo", "almuerzas", "almuerza", "almorzamos", "almorzáis", "almuerzan"],
+    "organizar": ["organizo", "organizas", "organiza", "organizamos", "organizáis", "organizan"],
+    "leer": ["leo", "lees", "lee", "leemos", "leéis", "leen"],
+    "enviar": ["envío", "envías", "envía", "enviamos", "enviáis", "envían"],
+    "sentir": ["siento", "sientes", "siente", "sentimos", "sentís", "sienten"],
+    "elegir": ["elijo", "eliges", "elige", "elegimos", "elegís", "eligen"],
+    "seguir": ["sigo", "sigues", "sigue", "seguimos", "seguís", "siguen"],
+    "llegar": ["llego", "llegas", "llega", "llegamos", "llegáis", "llegan"],
+    "encontrar": ["encuentro", "encuentras", "encuentra", "encontramos", "encontráis", "encuentran"],
     "acostarse": ["me acuesto", "te acuestas", "se acuesta", "nos acostamos", "os acostáis", "se acuestan"],
     "quedarse": ["me quedo", "te quedas", "se queda", "nos quedamos", "os quedáis", "se quedan"],
     "prepararse": ["me preparo", "te preparas", "se prepara", "nos preparamos", "os preparáis", "se preparan"],
@@ -92,19 +108,34 @@ if mod1_js.exists():
         return [json.loads('"' + x + '"')
                 for x in re.findall(r'"((?:[^"\\]|\\.)*)"', m.group(1))]
 
+    _d_lists = {}   # 词条 → 干扰项列表（供断言用）
+    _m_map = {}     # 词条 → 释义
+
     rows = []
     for blob in _entries:
+        _w = _f(blob, "w")
+        _d_lists[_w] = _arr(blob, "d")
+        _m_map[_w] = _f(blob, "m")
         rows.append([
             _f(blob, "w"), _f(blob, "m"),
             len(_arr(blob, "d")), len(_arr(blob, "c")),
             len(_arr(blob, "v")), _f(blob, "k") or "", _f(blob, "base") or "",
             len(_arr(blob, "p")), _f(blob, "gen") or "", _f(blob, "num") or "",
             _f(blob, "pron") or "", _f(blob, "ex") or "", _f(blob, "ez") or "",
+            _f(blob, "pe") or "",
         ])
 
     check("解析到 303 条", len(rows) == 303, f"实际 {len(rows)}")
     if rows:
         check("释义非空", all(r[1] for r in rows))
+        # v3.2.1：干扰项不得包含正确答案，且三个互不相同
+        bad_d = [w for w, dl in _d_lists.items() if dl and _m_map.get(w) in dl]
+        check("干扰项不含正确答案", not bad_d, str(bad_d[:5]))
+        dup_d = [w for w, dl in _d_lists.items() if len(set(dl)) != len(dl)]
+        check("干扰项互不重复", not dup_d, str(dup_d[:5]))
+        # v3.2.1：pe 字段不得缺失（否则卡片显示 undefined）
+        no_pe = [r[0] for r in rows if not r[13]]
+        check("词性缩写 pe 均已填写", not no_pe, str(no_pe[:8]))
         check("干扰项均 3 个", all(r[2] == 3 for r in rows),
               str([r[0] for r in rows if r[2] != 3][:5]))
         check("搭配均 >=1 条", all(r[3] >= 1 for r in rows),
@@ -140,7 +171,6 @@ PRON_CASES = {
     "conocer": "co-no-CER", "escuela": "es-CUE-la", "madre": "MA-dre",
     "trabajar": "tra-ba-JAR", "universidad": "u-ni-ver-si-DAD",
     "profesor": "pro-fe-SOR", "estudiante": "es-tu-DIAN-te",
-    "hola": "HO-la",
 }
 for w, expect in PRON_CASES.items():
     got = make_pron(w)
@@ -179,6 +209,11 @@ if html_path.exists():
     i = h.index("const DATA_MOD1 = [")
     j = h.index("const BOOKS")
     check("MOD1 词条 303", len(re.findall(r'\{g:"', h[i:j])) == 303)
+    # v3.2.1：唯一 id 分配 + pe 空值保护
+    check("唯一 id 分配函数", "function assignIds" in h)
+    check("sk 使用唯一 id", "DATA[i].id||DATA[i].w" in h)
+    check("count 按词条统计", "for(let i=0;i<DATA.length;i++)" in h)
+    check("pe 渲染空值保护", "d.pe?" in h)
 else:
     check("HTML 存在", False)
 

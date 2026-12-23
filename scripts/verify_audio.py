@@ -6,9 +6,12 @@ HERE = pathlib.Path(__file__).resolve().parent
 AUDIO = HERE / 'audio'
 ok = True
 
-def check(label, cond):
+def check(label, cond, detail=''):
     global ok
-    print(('  PASS ' if cond else '  FAIL ') + label)
+    line = ('  PASS ' if cond else '  FAIL ') + label
+    if not cond and detail:
+        line += '  ' + str(detail)
+    print(line)
     ok = ok and cond
 
 print('== 音频文件 ==')
@@ -37,6 +40,32 @@ forms = [f for fs in conj.values() for f in fs]
 check(f'{len(forms)} 个变位形式均有映射', all(f in amap for f in forms))
 check('67 个动词', len(conj) == 67)
 
+def _split_entries(src):
+    """把 DATA_MOD1 源码切成单条词条（按顶层花括号配对）。"""
+    entries, depth, start, in_str, esc = [], 0, None, False, False
+    for i, ch in enumerate(src):
+        if in_str:
+            if esc:
+                esc = False
+            elif ch == '\\':
+                esc = True
+            elif ch == '"':
+                in_str = False
+            continue
+        if ch == '"':
+            in_str = True
+        elif ch == '{':
+            if depth == 0:
+                start = i
+            depth += 1
+        elif ch == '}':
+            depth -= 1
+            if depth == 0 and start is not None:
+                entries.append(src[start:i + 1])
+                start = None
+    return entries
+
+
 # v3.2：现代西班牙语（第一册）词库覆盖
 mod1 = HERE / 'data_mod1.js'
 if mod1.exists():
@@ -50,9 +79,32 @@ if mod1.exists():
     mforms = []
     for blk in mv:
         mforms += [json.loads(f'"{x}"') for x in _re.findall(r'"((?:[^"\\]|\\.)*)"', blk)]
-    check(f'新词库 {len(mw)} 词均有发音映射', all(w in amap for w in mw))
+    # v3.2.1：句型结构用 say 字段的自然读法朗读，映射里存的是 say 而非原始 w
+    msays = _re.findall(r'say:"((?:[^"\\]|\\.)*)"', src)
+    msays = [json.loads(f'"{x}"') for x in msays]
+    # 每条词条的朗读文本 = say（若有）否则 w
+    msay_set = set(msays)
+    speak_targets = []
+    for blob in _split_entries(src):
+        w_m = _re.search(r'w:"((?:[^"\\]|\\.)*)"', blob)
+        if not w_m:
+            continue
+        w = json.loads(f'"{w_m.group(1)}"')
+        say_m = _re.search(r'say:"((?:[^"\\]|\\.)*)"', blob)
+        say = json.loads(f'"{say_m.group(1)}"') if say_m else None
+        speak_targets.append(say or w)
+
+    miss_t = [t for t in speak_targets if t not in amap]
+    check(f'新词库 {len(speak_targets)} 条朗读文本均有映射',
+          not miss_t, str(miss_t[:5]))
+    check(f'新词库 {len(msays)} 条 say 自然读法均有映射',
+          all(x in amap for x in msays if x),
+          str([x for x in msays if x not in amap][:5]))
     check(f'新词库 {len(me)} 例句均有映射', all(e in amap for e in me if e))
     check(f'新词库 {len(mforms)} 变位均有映射', all(f in amap for f in mforms if f))
+    # 映射表不应残留含中文的键（句型结构的原始 w 含中文，无法朗读）
+    cn = [k for k in amap if _re.search(r'[\u4e00-\u9fff]', k)]
+    check('映射表无中文键', not cn, str(cn[:3]))
 
 print('\n== speak() 桥接 ==')
 sf = (HERE / 'speak_fn.js').read_text(encoding='utf-8')

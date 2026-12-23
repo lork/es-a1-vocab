@@ -1,6 +1,9 @@
 #!/bin/bash
 # 构建签名 APK（macOS）
 #
+# 注意：使用 set -euo pipefail —— 否则 javac 的失败会被管道吞掉，
+# 构建脚本继续往下跑并打出误导性的错误。
+#
 # 工具链路径自动探测，可用环境变量覆盖：
 #   TOOLCHAIN  工具链根目录（默认 /tmp/es_apk/toolchain）
 #   KS         签名密钥路径（默认按顺序探测多个位置）
@@ -10,7 +13,7 @@
 #   $TOOLCHAIN/bt/android-*/        build-tools（含 aapt2/d8/zipalign/apksigner）
 #   $TOOLCHAIN/jdk/*/Contents/Home   JDK 17
 #   $TOOLCHAIN/platform/android-*/   android.jar
-set -e
+set -euo pipefail
 
 APP="$(cd "$(dirname "$0")/.." && pwd)"
 WORK="${WORK:-/tmp/es_apk}"
@@ -42,18 +45,22 @@ if [ -z "$BT" ] || [ -z "$JDK" ] || [ -z "$PLAT" ]; then
   exit 1
 fi
 
-# ── 签名密钥探测（顺序：环境变量 → 工作区备份 → 历史目录）──
+# ── 签名密钥探测（顺序：环境变量 → 仓库外约定路径）──
+# 不再内置任何个人绝对路径，也不把密钥放进仓库目录
+KS_PASS_FILE="${KS_PASS_FILE:-$HOME/.config/es-a1-vocab/ks_pass}"
+KS="${KS:-}"
+KS_PASS="${KS_PASS:-}"
+KS_ALIAS="${KS_ALIAS:-esa1}"
 if [ -z "$KS" ]; then
   for c in \
-    "$APP/.keystore_backup" \
-    "/Users/lork/WorkBuddy/2026-12-01-11-21-18/西语A1-签名密钥.keystore" \
+    "$HOME/.config/es-a1-vocab/keystore" \
     "$HOME/.es_a1_keystore.keystore"; do
     [ -f "$c" ] && { KS="$c"; break; }
   done
 fi
 if [ -z "$KS" ] || [ ! -f "$KS" ]; then
   echo "错误：找不到签名密钥，无法覆盖安装旧版" >&2
-  echo "  可用 KS=<路径> 指定，或把 .keystore 放到 $APP/.keystore_backup" >&2
+  echo "  可用 KS=<路径> 指定，或放到 ~/.config/es-a1-vocab/keystore" >&2
   exit 1
 fi
 
@@ -79,9 +86,16 @@ echo "[3/8] aapt2 link"
 
 echo "[4/8] javac"
 rm -rf "$BUILD/classes" && mkdir -p "$BUILD/classes"
-"$JDK/bin/javac" -source 8 -target 8 -encoding UTF-8 \
+# 编译错误必须让脚本中止：先落盘再过滤，避免管道掩盖 javac 的非零退出码
+JAVAC_LOG="$BUILD/javac.log"
+if ! "$JDK/bin/javac" -source 8 -target 8 -encoding UTF-8 \
   -classpath "$PLAT/android.jar" -d "$BUILD/classes" \
-  "$PROJ/src/com/buddy/esa1vocab/MainActivity.java" 2>&1 | grep -v "^warning:" || true
+  "$PROJ/src/com/buddy/esa1vocab/MainActivity.java" >"$JAVAC_LOG" 2>&1; then
+  echo "  javac 编译失败：" >&2
+  grep -v "^警告:" "$JAVAC_LOG" | grep -v "^注:" >&2 || cat "$JAVAC_LOG" >&2
+  exit 1
+fi
+grep -v "^警告:" "$JAVAC_LOG" | grep -v "^注:" || true
 
 echo "[5/8] d8"
 rm -rf "$BUILD/dex" && mkdir -p "$BUILD/dex"
@@ -102,9 +116,24 @@ echo "[7/8] zipalign"
 
 echo "[8/8] apksigner 同密钥重签 v3"
 rm -f "$OUT"
+# 密钥口令不写入仓库。优先环境变量 KS_PASS，其次读取仓库外的口令文件。
+# 注意：较新版 apksigner 的 file: 方式解析有缺陷（报 end of file reached），
+# 因此统一用 env: 传递 —— 口令文件内容读入变量后再导出。
+if [ -n "$KS_PASS" ]; then
+  :
+elif [ -f "$KS_PASS_FILE" ]; then
+  KS_PASS="$(head -n 1 "$KS_PASS_FILE" | tr -d '\r\n')"
+fi
+if [ -z "$KS_PASS" ]; then
+  echo "错误：未提供签名口令。请设置 KS_PASS 环境变量，或创建 $KS_PASS_FILE" >&2
+  echo "  export KS_PASS='...'                       # 环境变量" >&2
+  echo "  KS_PASS_FILE=~/.config/es-a1-vocab/ks_pass # 口令文件" >&2
+  exit 1
+fi
+export KS_PASS
 "$BT/apksigner" sign \
-  --ks "$KS" --ks-key-alias esa1 \
-  --ks-pass pass:esa1vocab2026 --key-pass pass:esa1vocab2026 \
+  --ks "$KS" --ks-key-alias "$KS_ALIAS" \
+  --ks-pass env:KS_PASS --key-pass env:KS_PASS \
   --v1-signing-enabled true --v2-signing-enabled true --v3-signing-enabled true \
   --out "$OUT" "$BUILD/aligned.apk"
 "$BT/apksigner" verify --verbose "$OUT"

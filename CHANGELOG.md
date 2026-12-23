@@ -7,6 +7,43 @@
 
 每次迭代须同步：更新本文件 → 提交 → 打 tag `vX.Y.Z` → 创建 GitHub Release 并附 APK。
 
+## [3.2.1] - 2026-12-23
+
+根据代码检视报告（针对 v3.2.0）修复的问题，逐项记录见 `docs/CODE_REVIEW_FIXES_v3.2.1.md`。
+
+### P0 严重
+- **修复 APK 内「重置记录」按钮失效**：`MainActivity` 补 `WebChromeClient`（缺少它时 WebView 的 `confirm()` 静默返回 false）
+- **移除明文签名口令与个人路径**：改用 `KS` / `KS_PASS` / `KS_ALIAS` 环境变量或仓库外口令文件 `~/.config/es-a1-vocab/ks_pass`；密钥迁出仓库
+- **修复同形词存储键冲突**：`ellos`/`el`/`los`/`las`/`chino`/`tarde`/`qué` 共 7 组同形词此前互相覆盖进度，且使 unseen 永久卡在 7（进度上限 98%）。改为按出现顺序分配唯一 id（`w#2`），A1 词库历史进度键不受影响；`count()` 改为遍历词条统计
+- **修复 `tener`/`haber` 干扰项含正确答案**（两处「有」选项）
+
+### P1 高
+- **修复 13 张卡片显示 `undefined`**：补齐缺失的 `pe` 词性缩写 + 渲染层空值保护
+- **修复 5 条句型结构离线发音未命中**：`gen_audio.py` 改取 `say` 字段，条目切分改为顶层花括号配对（避免嵌套数组截断）
+- **加固 `MainActivity` 音频**：播放完毕自动释放、异常路径释放资源、抽取 `releasePlayer()` 消除竞态、文件名白名单校验
+- **修复 `build_v3.sh` 吞掉 javac 错误**：改用 `set -euo pipefail`，编译失败直接中止
+- **修正 `conj_engine.py`**：`convertir` 拼写；重写正字法规则（元音+cer → `zc`，辅音+cer → `z`；删除错误的 `-ar` 词干 `z→c`）；清理重复与调试键
+
+### P2 中
+- 词库面板标题随当前词库动态显示
+- `markTimer` 在翻页/切筛选/回首页时统一清理
+- Android 返回键：优先关弹窗 → 返回首页 → 双击退出（新增 `window.__onBack()`）
+- 状态栏与窗口底色随网页主题同步（新增 `EsNative.setTheme`）
+- 修正新词库数据错误：`doctorado en sciences` → `ciencias`、`tener studied` → `estudiado`、`Almorzo` → `Almuerzo`、`La libro` → `La veo`、`llevar un hora` → `una hora`
+- 新增 `scripts/verify_mod1_quality.py` 自动检测英文混入、阴阳性一致、例句与变位表矛盾
+
+### P3 低
+- 密钥备份移出仓库根目录至 `~/.config/es-a1-vocab/`
+- 清理死代码：删除未引用的 `GORDER`、补 `.word.mono` 样式定义、归档一次性脚本到 `scripts/archive/`、修正重复 import 与重复字典键
+- README 打包步骤与数字同步更新，补充校验脚本与图标说明
+
+### 图标
+- App 图标更换为红色圆角方块 + 深蓝书本 + 黄色高亮 + 白色 Ñ，由 `assets_src/app_icon.jpg` 自动生成 5 个密度 PNG 与 Android 8+ 自适应图标前景/背景
+
+### 暂不处理（已确认）
+- APK 与音频继续入库（`.git` 体积维持现状）
+- 卡片渲染暂不改为按需渲染（当前规模实测无卡顿）
+
 ## [3.2.0] - 2026-12-23
 
 ### 新增功能

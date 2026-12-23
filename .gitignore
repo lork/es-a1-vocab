@@ -22,6 +22,12 @@ tmp/
 scripts/_ref_engine_run.js
 scripts/_ref_probe.js
 
+# 图标生成预览（构建中间物）
+scripts/_icon_preview.png
+
+# apksigner 的 v4 签名产物（构建中间物）
+*.idsig
+
 # 工作区与系统文件
 .workbuddy/
 .DS_Store

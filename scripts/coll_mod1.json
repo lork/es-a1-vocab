@@ -1755,8 +1755,8 @@
   ],
   "llevar": [
     [
-      "llevar un hora",
-      "带一小时"
+      "llevar una hora",
+      "待了一个小时"
     ],
     [
       "llevar una vida",
@@ -2493,8 +2493,12 @@
       "攻读博士"
     ],
     [
-      "doctorado en sciences",
+      "doctorado en ciencias",
       "科学博士"
+    ],
+    [
+      "un doctorado en historia",
+      "历史学博士"
     ]
   ],
   "sin": [
@@ -2667,12 +2671,16 @@
   ],
   "estudiado": [
     [
-      "tener studied",
+      "tener estudiado",
       "学过"
     ],
     [
-      "haber studied mucho",
+      "haber estudiado mucho",
       "学了很多"
+    ],
+    [
+      "una materia estudiada",
+      "一门学过的课"
     ]
   ],
   "estudiada": [

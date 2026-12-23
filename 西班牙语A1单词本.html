@@ -241,6 +241,7 @@ button:disabled{cursor:not-allowed}
 .wordblock{flex:0 0 auto;text-align:center;padding:2px 0 2px}
 .wordrow{display:flex;align-items:center;justify-content:center;gap:10px}
 .word{font-family:var(--word-font);font-size:clamp(34px,7.4vw,58px);font-weight:800;letter-spacing:-.5px;line-height:1.15;margin:0;word-break:break-word;min-width:0}
+.word.mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;letter-spacing:-.5px}
 .wordbtns{flex:0 0 auto;display:flex;align-items:center;gap:6px}
 .speak,.copy{flex:0 0 auto;width:38px;height:38px;border-radius:var(--radius-m);border:2px solid var(--card-line);background:var(--chip);color:var(--ink);font-size:17px;display:grid;place-items:center;cursor:pointer}
 .speak:hover,.copy:hover{background:var(--brand);color:var(--on-brand)}
@@ -468,7 +469,7 @@ button:disabled{cursor:not-allowed}
 
 <div class="vocab-mask" id="vocabMask">
   <div class="vocab-panel" role="dialog" aria-label="词库">
-    <div class="vocab-hd"><b>📚 A1 词库</b><button id="vocabClose" aria-label="关闭">✕</button></div>
+    <div class="vocab-hd"><b id="vocabTitle">📚 A1 词库</b><button id="vocabClose" aria-label="关闭">✕</button></div>
     <input class="vocab-search" id="vocabSearch" type="search" placeholder="搜索西语单词或中文释义…" autocomplete="off">
     <div class="vocab-body" id="vocabBody"></div>
   </div>
@@ -1004,7 +1005,7 @@ const DATA_MOD1 = [
 {g:"1-3 · 问候与人称",w:"bueno",pos:"形容词",pe:"adj.",gen:"阳性（阴性 buena）",num:"单数 bueno｜复数 buenos",pron:"BUE-no",m:"好",d:["坏的", "新的", "大的"],ex:"Este libro es muy bueno.",ez:"这本书很好。",c:[["estar bien", "身体好"], ["un buen trabajo", "一份好工作"], ["bueno de verdad", "真心的"]]},
 {g:"1-3 · 问候与人称",w:"buena",pos:"形容词",pe:"adj.",gen:"阴性（阳性 bueno）",num:"单数 buena｜复数 buenas",pron:"BUE-na",m:"好",d:["坏的", "新的", "大的"],ex:"Esta casa es muy buena.",ez:"这栋房子很好。",c:[["una buena idea", "一个好主意"], ["ser buena persona", "是个好人"]]},
 {g:"1-3 · 问候与人称",w:"día",pos:"名词",pe:"m.",gen:"阳性（阴性 día）",num:"单数 día｜复数 días",pron:"DI-a",m:"天",d:["小时", "年", "星期"],ex:"Hoy es un día bonito.",ez:"今天是个漂亮的日子。",c:[["hoy es un día", "今天是……的一天"], ["un día de trabajo", "工作日"], ["buenos días", "早上好"]]},
-{g:"1-3 · 问候与人称",w:"buenos días",pos:"短语",gen:"无变化",num:"无变化",pron:"BUE-nos DI-as",m:"早上好",d:["晚上好", "再见", "谢谢"],ex:"Buenos días, ¿un café, por favor?",ez:"早上好，来杯咖啡吧。",c:[["dar los buenos días", "道早安"], ["buenos días, ¿qué tal?", "早上好，最近怎样？"]]},
+{g:"1-3 · 问候与人称",w:"buenos días",pos:"短语",pe:"loc.",gen:"无变化",num:"无变化",pron:"BUE-nos DI-as",m:"早上好",d:["晚上好", "再见", "谢谢"],ex:"Buenos días, ¿un café, por favor?",ez:"早上好，来杯咖啡吧。",c:[["dar los buenos días", "道早安"], ["buenos días, ¿qué tal?", "早上好，最近怎样？"]]},
 {g:"1-3 · 问候与人称",w:"yo",pos:"代词",pe:"pron.",gen:"无变化",num:"无变化",pron:"YO",m:"我",d:["你", "他们", "她，它"],ex:"Yo soy de China.",ez:"我是中国人。",c:[["yo soy", "我是"], ["yo también", "我也"], ["y yo", "而我"]]},
 {g:"1-3 · 问候与人称",w:"ser",pos:"系动词",pe:"v.cop.",gen:"无（动词不变性数）",num:"无（按人称变位）",pron:"SER",m:"是",d:["有", "在", "叫……名字"],ex:"Yo soy estudiante de español.",ez:"我是西班牙语专业的学生。",c:[["ser estudiante", "当学生"], ["ser español", "是西班牙人"], ["¿qué es esto?", "这是什么？"]],v:["soy", "eres", "es", "somos", "sois", "son"]},
 {g:"1-3 · 问候与人称",w:"soy",pos:"动词变位形式",pe:"v.",gen:"无变化",num:"无变化",pron:"SOY",m:"我是",d:["你叫", "我叫", "他（她）他们是；你们（礼貌式）是"],ex:"Yo soy de China.",ez:"我是中国人。",c:[["yo soy de China", "我是中国人"], ["soy estudiante", "我是学生"]],t:"ser 的陈述式变位",base:"ser",k:"form"},
@@ -1032,7 +1033,7 @@ const DATA_MOD1 = [
 {g:"1-3 · 问候与人称",w:"conocer",pos:"及物动词",pe:"tr.",gen:"无（动词不变性数）",num:"无（按人称变位）",pron:"ko-no-SER",m:"认识，了解",d:["叫……名字", "是", "在，处于……状况"],ex:"¿Conoces a Pedro?",ez:"你认识佩德罗吗？",c:[["conocer a alguien", "认识某人"], ["¿conoces a Pedro?", "你认识佩德罗吗？"], ["no conozco", "我不认识"]],v:["conozco", "conoces", "conoce", "conocemos", "conocéis", "conocen"]},
 {g:"1-3 · 问候与人称",w:"los",pos:"代词",pe:"pron.",gen:"无变化",num:"无变化",pron:"LOS",m:"你们（礼貌式），诸位，他们，她们，它们（第三人称复数宾格代词）",d:["我", "她，它", "您"],ex:"Los años son largos.",ez:"这些年很长。",c:[["los estudiantes", "学生们"], ["los libros", "这些书"], ["a los dos", "给两个人"]]},
 {g:"1-3 · 问候与人称",w:"las",pos:"代词",pe:"pron.",gen:"无变化",num:"无变化",pron:"LAS",m:"你们（礼貌式），诸位，他们，她们，它们（第三人称复数宾格代词）",d:["我", "她，它", "您"],ex:"Las flores son bonitas.",ez:"这些花很漂亮。",c:[["las clases", "这些课"], ["las flores", "这些花"], ["a las diez", "十点"]]},
-{g:"1-3 · 问候与人称",w:"mucho gusto",pos:"短语",gen:"无变化",num:"无变化",pron:"MU-cho GUS-to",m:"很高兴（认识你，您，你们，诸位）",d:["早上好", "在……之后", "上午"],ex:"Mucho gusto, soy Ana.",ez:"很高兴认识你，我是安娜。",c:[["mucho gusto, soy Ana", "很高兴认识你，我是安娜"], ["un placer, mucho gusto", "幸会，很高兴"]]},
+{g:"1-3 · 问候与人称",w:"mucho gusto",pos:"短语",pe:"loc.",gen:"无变化",num:"无变化",pron:"MU-cho GUS-to",m:"很高兴（认识你，您，你们，诸位）",d:["早上好", "在……之后", "上午"],ex:"Mucho gusto, soy Ana.",ez:"很高兴认识你，我是安娜。",c:[["mucho gusto, soy Ana", "很高兴认识你，我是安娜"], ["un placer, mucho gusto", "幸会，很高兴"]]},
 {g:"1-3 · 问候与人称",w:"es",pos:"动词变位形式",pe:"v.",gen:"无变化",num:"无变化",pron:"ES",m:"您（他，她，它）是……",d:["你叫", "我是", "我叫"],ex:"Mi casa es en Hainan.",ez:"我家在海南。",c:[["mi casa es en Hainan", "我家在海南"], ["es mi amigo", "他是我的朋友"]],t:"ser 的陈述式变位；教材释义跨行",base:"ser",k:"form"},
 {g:"1-3 · 问候与人称",w:"usted",pos:"代词",pe:"pron.",gen:"无变化",num:"无变化",pron:"us-TED",m:"您",d:["我", "你", "他们"],ex:"Usted es muy amable.",ez:"您很和蔼。",c:[["usted es", "您是"], ["con usted", "和您一起"]]},
 {g:"1-3 · 问候与人称",w:"profesor",pos:"名词",pe:"m.f.",gen:"阳性（阴性 profesora）",num:"单数 profesor｜复数 profesores",pron:"pro-fe-SOR",m:"教师",d:["学生", "医生", "工人"],ex:"El profesor explica la lección.",ez:"老师在讲课。",c:[["el profesor explica", "老师讲解"], ["ser profesor", "当老师"]]},
@@ -1072,7 +1073,7 @@ const DATA_MOD1 = [
 {g:"1-3 · 问候与人称",w:"panameña",pos:"名词",pe:"m.f.",gen:"阴性（阳性 panameño）",num:"单数 panameña｜复数 panameñas",pron:"pa-na-ME-nya",m:"巴拿马人",d:["西班牙人", "古巴人", "智利人"],ex:"Ella es panameña.",ez:"她是巴拿马人。",c:[["ella es panameña", "她是巴拿马人"]]},
 {g:"1-3 · 问候与人称",w:"novio",pos:"名词",pe:"m.f.",gen:"阳性（阴性 novia）",num:"单数 novio｜复数 novios",pron:"NO-vio",m:"情侣，朋友",d:["天", "西班牙人", "古巴人"],ex:"Mi novio es muy simpático.",ez:"我男朋友很和蔼。",c:[["mi novio es simpático", "我男朋友很和蔼"], ["ser su novio", "做她男朋友"]]},
 {g:"1-3 · 问候与人称",w:"novia",pos:"名词",pe:"m.f.",gen:"阴性（阳性 novio）",num:"单数 novia｜复数 novias",pron:"NO-via",m:"情侣，朋友",d:["天", "西班牙人", "古巴人"],ex:"Mi novia estudia medicina.",ez:"我女朋友学医学。",c:[["mi novia estudia medicina", "我女朋友学医学"], ["mi novia y yo", "我和女朋友"]]},
-{g:"1-3 · 问候与人称",w:"¡Qué va!",pos:"感叹词",gen:"无变化",num:"无变化",pron:"¡QUÉ VA!",m:"不是！哪里！",d:["怎么", "叫……名字", "你叫"],ex:"¡Qué va! No es así.",ez:"才不是！不是这样的。",c:[["¡qué va! no es así", "才不是！不是这样"], ["¡qué va!, tonto", "才不呢，笨蛋"]]},
+{g:"1-3 · 问候与人称",w:"¡Qué va!",pos:"感叹词",pe:"interj.",gen:"无变化",num:"无变化",pron:"¡QUÉ VA!",m:"不是！哪里！",d:["怎么", "叫……名字", "你叫"],ex:"¡Qué va! No es así.",ez:"才不是！不是这样的。",c:[["¡qué va! no es así", "才不是！不是这样"], ["¡qué va!, tonto", "才不呢，笨蛋"]]},
 {g:"1-3 · 问候与人称",w:"solo",pos:"形容词",pe:"adj.",gen:"通性（阴阳性同形）",num:"单数 solo｜复数 solos",pron:"SO-lo",m:"只是",d:["怎么", "好", "我的"],ex:"Solo hay un problema.",ez:"只有一个问题。",c:[["solo uno", "只有一个"], ["solo en casa", "独自在家"], ["un solo día", "一整天"]]},
 {g:"2-3 · 国籍与校园",w:"estar",pos:"系动词",pe:"v.cop.",gen:"无（动词不变性数）",num:"无（按人称变位）",pron:"es-TAR",m:"在，处于……状况",d:["是", "有", "去"],ex:"Estoy en casa.",ez:"我在家。",c:[["estar en casa", "在家"], ["estar cansado", "很累"], ["¿cómo estás?", "你好吗？"]],v:["estoy", "estás", "está", "estamos", "estáis", "están"]},
 {g:"2-3 · 国籍与校园",w:"tres",pos:"数词",pe:"num.",gen:"无变化",num:"无变化",pron:"TRES",m:"三",d:["一个", "两个", "很多"],ex:"Hay tres sillas en la sala.",ez:"客厅里有三把椅子。",c:[["tres hermanos", "三个兄弟"], ["son las tres", "三点了"]]},
@@ -1080,7 +1081,7 @@ const DATA_MOD1 = [
 {g:"2-3 · 国籍与校园",w:"latinoamericana",pos:"形容词/名词",pe:"adj.-s.",gen:"通性（阴阳性同形）",num:"单数 latinoamericana｜复数 latinoamericanas",pron:"la-ti-noa-me-ri-KA-na",m:"拉丁美洲的；拉丁美洲人",d:["西班牙人", "古巴人", "智利人"],ex:"Ella es latinoamericana.",ez:"她是拉丁美洲人。",c:[["región latinoamericana", "拉丁美洲地区"]]},
 {g:"2-3 · 国籍与校园",w:"argentino",pos:"名词",pe:"m.f.",gen:"阳性（阴性 argentina）",num:"单数 argentino｜复数 argentinos",pron:"a-rge-NTI-no",m:"阿根廷人",d:["西班牙人", "古巴人", "墨西哥人"],ex:"Mi amigo es argentino.",ez:"我朋友是阿根廷人。",c:[["mi amigo es argentino", "我朋友是阿根廷人"], ["el tango argentino", "阿根廷探戈"]]},
 {g:"2-3 · 国籍与校园",w:"argentina",pos:"名词",pe:"m.f.",gen:"阴性（阳性 argentino）",num:"单数 argentina｜复数 argentinas",pron:"a-rge-NTI-na",m:"阿根廷人",d:["西班牙人", "古巴人", "智利人"],ex:"Ella es argentina.",ez:"她是阿根廷人。",c:[["ella es argentina", "她是阿根廷人"]]},
-{g:"2-3 · 国籍与校园",w:"Cuba",pos:"地名",gen:"无变化",num:"无变化",pron:"KU-ba",m:"古巴",d:["中国", "德国", "利马"],ex:"Mi familia es de Cuba.",ez:"我家是古巴的。",c:[["ir a Cuba", "去古巴"], ["la música de Cuba", "古巴音乐"]],t:"国家名"},
+{g:"2-3 · 国籍与校园",w:"Cuba",pos:"地名",pe:"n. p.",gen:"无变化",num:"无变化",pron:"KU-ba",m:"古巴",d:["中国", "德国", "利马"],ex:"Mi familia es de Cuba.",ez:"我家是古巴的。",c:[["ir a Cuba", "去古巴"], ["la música de Cuba", "古巴音乐"]],t:"国家名"},
 {g:"2-3 · 国籍与校园",w:"los",pos:"冠词",pe:"art.",gen:"无变化",num:"无变化",pron:"LOS",m:"（复数阳性定冠词）",d:["（单数阳性定冠词）", "（复数阴性定冠词）", "一个"],ex:"Los años son largos.",ez:"这些年很长。",c:[["los estudiantes", "学生们"], ["los libros", "这些书"], ["a los dos", "给两个人"]]},
 {g:"2-3 · 国籍与校园",w:"tarde",pos:"名词",pe:"f.",gen:"阴性（f.）",num:"单数 tarde｜复数 tardes",pron:"TAR-de",m:"下午",d:["天", "夏天", "年"],ex:"Es de tarde.",ez:"已经是下午了。",c:[["por la tarde", "下午"], ["es de tarde", "已经是下午了"], ["buenas tardes", "下午好"]],t:"名词义"},
 {g:"2-3 · 国籍与校园",w:"bien",pos:"副词",pe:"adv.",gen:"无变化",num:"无变化",pron:"BIEN",m:"好",d:["是的，对", "那么", "不，不是"],ex:"Hablo bien el español.",ez:"我西班牙语说得很好。",c:[["hablar bien", "说得好"], ["estar bien", "身体好"], ["muy bien", "很好"]]},
@@ -1091,7 +1092,7 @@ const DATA_MOD1 = [
 {g:"2-3 · 国籍与校园",w:"también",pos:"副词",pe:"adv.",gen:"无变化",num:"无变化",pron:"tam-BIEN",m:"同样，也",d:["是的，对", "那么", "不，不是"],ex:"Yo también quiero ir.",ez:"我也想去。",c:[["yo también", "我也"], ["también aquí", "这里也"]]},
 {g:"2-3 · 国籍与校园",w:"pero",pos:"连词",pe:"conj.",gen:"无变化",num:"无变化",pron:"PE-ro",m:"但是",d:["和，与", "古巴", "中国"],ex:"Es pequeño, pero muy cómodo.",ez:"它很小，但很舒服。",c:[["pequeño pero caro", "小但贵"], ["pero sí", "不过是的"]]},
 {g:"2-3 · 国籍与校园",w:"ahora",pos:"副词",pe:"adv.",gen:"无变化",num:"无变化",pron:"a-O-ra",m:"现在",d:["总是", "晚", "仍然，还"],ex:"Ahora estoy trabajando.",ez:"我现在正在工作。",c:[["ahora mismo", "此时此刻"], ["ahora trabajo", "我现在工作"]]},
-{g:"2-3 · 国籍与校园",w:"China",pos:"地名",gen:"无变化",num:"无变化",pron:"CHI-na",m:"中国",d:["古巴", "德国", "利马"],ex:"Mi familia es de China.",ez:"我家是中国的。",c:[["ir a China", "来中国"], ["en China", "在中国"]],t:"国家名"},
+{g:"2-3 · 国籍与校园",w:"China",pos:"地名",pe:"n. p.",gen:"无变化",num:"无变化",pron:"CHI-na",m:"中国",d:["古巴", "德国", "利马"],ex:"Mi familia es de China.",ez:"我家是中国的。",c:[["ir a China", "来中国"], ["en China", "在中国"]],t:"国家名"},
 {g:"2-3 · 国籍与校园",w:"enseñar",pos:"及物动词",pe:"tr.",gen:"无（动词不变性数）",num:"无（按人称变位）",pron:"en-se-NYAR",m:"教，授课",d:["叫……名字", "是", "认识，了解"],ex:"Me enseña a cocinar.",ez:"他教我做饭。",c:[["enseñar a alguien", "教某人"], ["enseñar español", "教西班牙语"], ["me enseña a cocinar", "他教我做饭"]],v:["enseño", "enseñas", "enseña", "enseñamos", "enseñáis", "enseñan"]},
 {g:"2-3 · 国籍与校园",w:"lengua",pos:"名词",pe:"f.",gen:"阴性（f.）",num:"单数 lengua｜复数 lenguas",pron:"LEN-gua",m:"语言",d:["国家", "城市", "学校"],ex:"El español es una lengua bonita.",ez:"西班牙语是一门优美的语言。",c:[["lengua materna", "母语"], ["hablar dos lenguas", "会说两门语言"], ["la lengua española", "西班牙语"]]},
 {g:"2-3 · 国籍与校园",w:"en",pos:"介词",pe:"prep.",gen:"无变化",num:"无变化",pron:"EN",m:"在……里（上）",d:["（表示所属、来源等关系）", "为了", "和，用"],ex:"El libro está en la mesa.",ez:"书在桌子上。",c:[["en casa", "在家"], ["en la mesa", "在桌子上"], ["en español", "用西班牙语"]]},
@@ -1107,10 +1108,10 @@ const DATA_MOD1 = [
 {g:"2-3 · 国籍与校园",w:"contento",pos:"形容词",pe:"adj.",gen:"阳性（阴性 contenta）",num:"单数 contento｜复数 contentos",pron:"kon-TEN-to",m:"高兴的",d:["难过的", "累的", "生病的"],ex:"Estoy contento con mi trabajo.",ez:"我对我的工作很满意。",c:[["estar contento con", "对……满意"], ["contento de verte", "见到你很开心"]]},
 {g:"2-3 · 国籍与校园",w:"contenta",pos:"形容词",pe:"adj.",gen:"阴性（阳性 contento）",num:"单数 contenta｜复数 contentas",pron:"ko-NTE-nta",m:"高兴的",d:["难过的", "累的", "生病的"],ex:"Está contenta con el regalo.",ez:"她对礼物很满意。",c:[["estar contenta con el regalo", "对礼物很满意"]]},
 {g:"2-3 · 国籍与校园",w:"cuatro",pos:"数词",pe:"num.",gen:"无变化",num:"无变化",pron:"CUA-tro",m:"四",d:["一个", "两个", "很多"],ex:"Somos cuatro en la familia.",ez:"我们家四口人。",c:[["cuatro hermanos", "四个兄弟"], ["son las cuatro", "四点了"]]},
-{g:"2-3 · 国籍与校园",w:"Alemania",pos:"地名",gen:"无变化",num:"无变化",pron:"a-le-MA-nia",m:"德国",d:["古巴", "中国", "利马"],ex:"Mi hermana vive en Alemania.",ez:"我姐姐住在德国。",c:[["vivir en Alemania", "住在德国"], ["ir a Alemania", "去德国"]],t:"国家名"},
+{g:"2-3 · 国籍与校园",w:"Alemania",pos:"地名",pe:"n. p.",gen:"无变化",num:"无变化",pron:"a-le-MA-nia",m:"德国",d:["古巴", "中国", "利马"],ex:"Mi hermana vive en Alemania.",ez:"我姐姐住在德国。",c:[["vivir en Alemania", "住在德国"], ["ir a Alemania", "去德国"]],t:"国家名"},
 {g:"2-3 · 国籍与校园",w:"estudiar",pos:"及物/不及物动词",pe:"tr.intr.",gen:"无（动词不变性数）",num:"无（按人称变位）",pron:"es-tu-DIAR",m:"学习",d:["工作", "吃饭", "睡觉"],ex:"Estudio español por la noche.",ez:"我晚上学西班牙语。",c:[["estudiar español", "学西班牙语"], ["estudiar en la universidad", "在大学学习"], ["estudiar medicina", "学医"]],v:["estudio", "estudias", "estudia", "estudiamos", "estudiáis", "estudian"]},
 {g:"2-3 · 国籍与校园",w:"alemán",pos:"名词",pe:"m.",gen:"阳性（阴性 alemana）",num:"单数 alemán｜复数 alemanes",pron:"a-le-MAN",m:"德语",d:["西班牙语", "汉语", "英语"],ex:"El alemán es difícil.",ez:"德语很难。",c:[["el idioma alemán", "德语这门语言"], ["hablar alemán", "说德语"]]},
-{g:"2-3 · 国籍与校园",w:"tener",pos:"及物动词",pe:"tr.",gen:"无（动词不变性数）",num:"无（按人称变位）",pron:"te-NER",m:"有",d:["是", "有", "在"],ex:"Tengo dos hermanos.",ez:"我有两个兄弟。",c:[["tener hambre", "饿"], ["tener sueño", "困"], ["tener razón", "有道理"]],v:["tengo", "tienes", "tiene", "tenemos", "tenéis", "tienen"]},
+{g:"2-3 · 国籍与校园",w:"tener",pos:"及物动词",pe:"tr.",gen:"无（动词不变性数）",num:"无（按人称变位）",pron:"te-NER",m:"有",d:["是", "去", "在"],ex:"Tengo dos hermanos.",ez:"我有两个兄弟。",c:[["tener hambre", "饿"], ["tener sueño", "困"], ["tener razón", "有道理"]],v:["tengo", "tienes", "tiene", "tenemos", "tenéis", "tienen"]},
 {g:"2-3 · 国籍与校园",w:"mucho",pos:"形容词",pe:"adj.",gen:"通性（阴阳性同形）",num:"单数 mucho｜复数 muchos",pron:"MU-cho",m:"很多的",d:["很少", "一点", "全部"],ex:"Hay mucha gente en la calle.",ez:"街上人很多。",c:[["mucho trabajo", "很多工作"], ["mucha gente", "很多人"], ["muy mucho", "非常非常多"]]},
 {g:"2-3 · 国籍与校园",w:"mucha",pos:"形容词",pe:"adj.",gen:"通性（阴阳性同形）",num:"单数 mucha｜复数 muchas",pron:"MU-cha",m:"很多的",d:["很少", "一点", "全部"],ex:"Hay mucha comida.",ez:"吃的很多。",c:[["mucha comida", "很多食物"], ["mucha suerte", "好运"]]},
 {g:"2-3 · 国籍与校园",w:"clase",pos:"名词",pe:"f.",gen:"阴性（f.）",num:"单数 clase｜复数 clases",pron:"KLA-se",m:"（一节）课",d:["天", "朋友", "西班牙人"],ex:"La clase empieza a las nueve.",ez:"课九点开始。",c:[["ir a clase", "去上课"], ["dar clase", "讲课"], ["la clase empieza", "课开始"]]},
@@ -1137,8 +1138,8 @@ const DATA_MOD1 = [
 {g:"2-3 · 国籍与校园",w:"trabajar",pos:"及物/不及物动词",pe:"tr.intr.",gen:"无（动词不变性数）",num:"无（按人称变位）",pron:"tra-ba-JAR",m:"工作，劳动",d:["学习", "休息", "睡觉"],ex:"Trabajo en un banco.",ez:"我在银行工作。",c:[["trabajar en una empresa", "在一家公司上班"], ["trabajar de día", "上白班"], ["trabajar mucho", "工作很辛苦"]],v:["trabajo", "trabajas", "trabaja", "trabajamos", "trabajáis", "trabajan"]},
 {g:"3-3 · 家庭与住所",w:"casa",pos:"名词",pe:"f.",gen:"阴性（f.）",num:"单数 casa｜复数 casas",pron:"KA-sa",m:"家，房子",d:["学校", "医院", "商店"],ex:"Voy a casa a las seis.",ez:"我六点回家。",c:[["ir a casa", "回家"], ["casa de campo", "乡下的房子"], ["en mi casa", "在我家"]]},
 {g:"3-3 · 家庭与住所",w:"habitación",pos:"名词",pe:"f.",gen:"阴性（f.）",num:"单数 habitación｜复数 habitaciones",pron:"a-bi-ta-SIÓN",m:"房间",d:["家，房子", "医院", "学校"],ex:"Mi habitación es pequeña.",ez:"我的房间很小。",c:[["una habitación pequeña", "一个小房间"], ["mi habitación", "我的房间"]]},
-{g:"3-3 · 家庭与住所",w:"Lima",pos:"地名",gen:"无变化",num:"无变化",pron:"LI-ma",m:"利马",d:["古巴", "中国", "德国"],ex:"Lima es una ciudad grande.",ez:"利马是座大城市。",c:[["en Lima", "在利马"], ["ir a Lima", "去利马"]],t:"城市名"},
-{g:"3-3 · 家庭与住所",w:"Perú",pos:"地名",gen:"无变化",num:"无变化",pron:"pe-RU",m:"秘鲁",d:["古巴", "中国", "德国"],ex:"El Perú es un país arqueológico.",ez:"秘鲁是个考古资源丰富的国家。",c:[["en el Perú", "在秘鲁"], ["cocina peruana", "秘鲁菜"]],t:"国家名"},
+{g:"3-3 · 家庭与住所",w:"Lima",pos:"地名",pe:"n. p.",gen:"无变化",num:"无变化",pron:"LI-ma",m:"利马",d:["古巴", "中国", "德国"],ex:"Lima es una ciudad grande.",ez:"利马是座大城市。",c:[["en Lima", "在利马"], ["ir a Lima", "去利马"]],t:"城市名"},
+{g:"3-3 · 家庭与住所",w:"Perú",pos:"地名",pe:"n. p.",gen:"无变化",num:"无变化",pron:"pe-RU",m:"秘鲁",d:["古巴", "中国", "德国"],ex:"El Perú es un país arqueológico.",ez:"秘鲁是个考古资源丰富的国家。",c:[["en el Perú", "在秘鲁"], ["cocina peruana", "秘鲁菜"]],t:"国家名"},
 {g:"3-3 · 家庭与住所",w:"familia",pos:"名词",pe:"f.",gen:"阴性（f.）",num:"单数 familia｜复数 familias",pron:"fa-MI-lia",m:"家庭",d:["父亲", "母亲", "兄弟"],ex:"Mi familia es muy grande.",ez:"我家人很多。",c:[["familia numerosa", "大家庭"], ["mi familia es", "我家人是"], ["la vida en familia", "家庭生活"]]},
 {g:"3-3 · 家庭与住所",w:"vivir",pos:"不及物动词",pe:"intr.",gen:"无（动词不变性数）",num:"无（按人称变位）",pron:"bi-VIR",m:"住，生活",d:["叫……名字", "是", "认识，了解"],ex:"Vivo en Hainan.",ez:"我住在海南。",c:[["vivir en", "住在"], ["vivir bien", "生活得好"], ["vivir con", "和……一起生活"]],v:["vivo", "vives", "vive", "vivimos", "vivís", "viven"]},
 {g:"3-3 · 家庭与住所",w:"padre",pos:"名词",pe:"m.",gen:"阳性（m.）",num:"单数 padre｜复数 padres",pron:"PA-dre",m:"父亲",d:["母亲", "祖父", "儿子"],ex:"Mi padre trabaja en un hospital.",ez:"我父亲在医院工作。",c:[["mi padre trabaja", "我父亲工作"], ["padre de familia", "一家之主"]]},
@@ -1167,7 +1168,7 @@ const DATA_MOD1 = [
 {g:"3-3 · 家庭与住所",w:"después de",pos:"固定短语",pe:"loc.adv.",gen:"无变化",num:"无变化",pron:"des-PUÉS de",m:"在……之后",d:["早上好", "很高兴（认识你，您，你们，诸位）", "上午"],ex:"Después de clase, voy a casa.",ez:"下课后我回家。",c:[["después de comer", "饭后"], ["después de clase", "下课后"], ["después de un rato", "过一会儿"]]},
 {g:"3-3 · 家庭与住所",w:"desayunar",pos:"不及物动词",pe:"intr.",gen:"无（动词不变性数）",num:"无（按人称变位）",pron:"de-sa-llu-NAR",m:"吃早饭",d:["吃午饭", "吃晚饭", "睡觉"],ex:"Desayuno café con leche.",ez:"我早餐喝牛奶咖啡。",c:[["desayunar café", "早餐喝咖啡"], ["desayunar con pan", "早餐吃面包"]],v:["desayuno", "desayunas", "desayuna", "desayunamos", "desayunáis", "desayunan"]},
 {g:"3-3 · 家庭与住所",w:"primero",pos:"副词",pe:"adv.",gen:"通性（阴阳性同形）",num:"单数 primero｜复数 primeros",pron:"pri-ME-ro",m:"首先",d:["是的，对", "那么", "不，不是"],ex:"Primero hago ejercicio.",ez:"我先锻炼。",c:[["primero de todo", "首先"], ["llegar primero", "第一个到"]]},
-{g:"3-3 · 家庭与住所",w:"llevar",pos:"及物动词",pe:"tr.",gen:"无（动词不变性数）",num:"无（按人称变位）",pron:"ye-VAR",m:"送去，带去",d:["叫……名字", "是", "认识，了解"],ex:"Llevo una hora esperando.",ez:"我等了一小时了。",c:[["llevar un hora", "带一小时"], ["llevar una vida", "过生活"], ["llevarse bien", "相处融洽"]],v:["llevo", "llevas", "lleva", "llevamos", "lleváis", "llevan"]},
+{g:"3-3 · 家庭与住所",w:"llevar",pos:"及物动词",pe:"tr.",gen:"无（动词不变性数）",num:"无（按人称变位）",pron:"ye-VAR",m:"送去，带去",d:["叫……名字", "是", "认识，了解"],ex:"Llevo una hora esperando.",ez:"我等了一小时了。",c:[["llevar una hora", "待了一个小时"], ["llevar una vida", "过生活"], ["llevarse bien", "相处融洽"]],v:["llevo", "llevas", "lleva", "llevamos", "lleváis", "llevan"]},
 {g:"3-3 · 家庭与住所",w:"escuela",pos:"名词",pe:"f.",gen:"阴性（f.）",num:"单数 escuela｜复数 escuelas",pron:"es-KUE-la",m:"学校",d:["家", "医院", "图书馆"],ex:"Los niños van a la escuela.",ez:"孩子们去上学。",c:[["ir a la escuela", "上学"], ["escuela primaria", "小学"], ["escuela de música", "音乐学校"]]},
 {g:"3-3 · 家庭与住所",w:"luego",pos:"副词",pe:"adv.",gen:"无变化",num:"无变化",pron:"LUE-go",m:"之后",d:["是的，对", "那么", "不，不是"],ex:"Luego vamos al cine.",ez:"然后我们去看电影。",c:[["luego después", "之后"], ["hasta luego", "回头见"], ["después luego", "过后"]]},
 {g:"3-3 · 家庭与住所",w:"tomar",pos:"及物动词",pe:"tr.",gen:"无（动词不变性数）",num:"无（按人称变位）",pron:"to-MAR",m:"拿；乘坐",d:["叫……名字", "是", "认识，了解"],ex:"Tomo el autobús cada mañana.",ez:"我每天早上坐公交。",c:[["tomar el autobús", "坐公交"], ["tomar café", "喝咖啡"], ["tomar una decisión", "做决定"]],v:["tomo", "tomas", "toma", "tomamos", "tomáis", "toman"]},
@@ -1217,7 +1218,7 @@ const DATA_MOD1 = [
 {g:"4-3 · 日常与学习",w:"hablar",pos:"不及物动词",pe:"intr.",gen:"无（动词不变性数）",num:"无（按人称变位）",pron:"a-BLAR",m:"谈论",d:["叫……名字", "是", "认识，了解"],ex:"Hablamos de la familia.",ez:"我们谈论家庭。",c:[["hablar de la familia", "谈论家庭"], ["hablar con alguien", "和某人说话"], ["hablar por teléfono", "打电话"]],t:"此处为「谈论」义，与 A1 词库的「说」为同词不同义",v:["hablo", "hablas", "habla", "hablamos", "habláis", "hablan"]},
 {g:"4-3 · 日常与学习",w:"más",pos:"副词",pe:"adv.",gen:"无变化",num:"无变化",pron:"MÁS",m:"更多地",d:["是的，对", "那么", "不，不是"],ex:"Quiero más café.",ez:"我还要咖啡。",c:[["un poco más", "再多一点"], ["más tiempo", "更多时间"], ["más o menos", "差不多"]]},
 {g:"4-3 · 日常与学习",w:"vida",pos:"名词",pe:"f.",gen:"阴性（f.）",num:"单数 vida｜复数 vidas",pron:"VI-da",m:"生活",d:["天", "朋友", "西班牙人"],ex:"La vida es bonita.",ez:"生活很美好。",c:[["la vida es corta", "人生苦短"], ["cambiar de vida", "改变生活"], ["vida diaria", "日常生活"]]},
-{g:"4-3 · 日常与学习",w:"España",pos:"地名",gen:"无变化",num:"无变化",pron:"e-SPA-nya",m:"西班牙",d:["古巴", "中国", "德国"],ex:"España está en Europa.",ez:"西班牙在欧洲。",c:[["en España", "在西班牙"], ["viajar por España", "游遍西班牙"]],t:"国家名"},
+{g:"4-3 · 日常与学习",w:"España",pos:"地名",pe:"n. p.",gen:"无变化",num:"无变化",pron:"e-SPA-nya",m:"西班牙",d:["古巴", "中国", "德国"],ex:"España está en Europa.",ez:"西班牙在欧洲。",c:[["en España", "在西班牙"], ["viajar por España", "游遍西班牙"]],t:"国家名"},
 {g:"4-3 · 日常与学习",w:"casualidad",pos:"名词",pe:"f.",gen:"阴性（f.）",num:"单数 casualidad｜复数 casualidades",pron:"ka-sua-li-DAD",m:"偶然性",d:["天", "朋友", "西班牙人"],ex:"Fue una casualidad.",ez:"那是巧合。",c:[["por casualidad", "碰巧"], ["fue una casualidad", "那是巧合"]]},
 {g:"4-3 · 日常与学习",w:"alegría",pos:"名词",pe:"f.",gen:"阴性（f.）",num:"单数 alegría｜复数 alegrías",pron:"a-le-GRIA",m:"欢乐，欣喜",d:["天", "朋友", "西班牙人"],ex:"La alegría ilumina su cara.",ez:"喜悦照亮了她的脸。",c:[["llenar de alegría", "充满喜悦"], ["alegría de vivir", "生活的喜悦"]]},
 {g:"4-3 · 日常与学习",w:"volver a + inf.",pos:"句型结构",pe:"estructura",gen:"无变化",num:"无变化",pron:"VOLVER A + INF.",m:"再一次，重新",d:["呆在……地方……时间", "直到……才", "当……时候；……就"],ex:"Vuelvo a leer el libro.",ez:"我重新读这本书。",c:[["volver a empezar", "重新开始"], ["volver a leer", "重新读"]],t:"动词短语结构",p:[["volver a", "= 再次、重新（动词短语）"], ["+ inf.", "= 后面接动词原形"], ["例", "Vuelvo a leer el libro."]],say:"volver a más infinitivo",k:"struct"},
@@ -1236,15 +1237,15 @@ const DATA_MOD1 = [
 {g:"4-3 · 日常与学习",w:"año",pos:"名词",pe:"m.",gen:"阳性（m.）",num:"单数 año｜复数 años",pron:"A-nyo",m:"年",d:["月", "日", "小时"],ex:"Tengo veinte años.",ez:"我二十岁。",c:[["el año pasado", "去年"], ["todo el año", "一整年"], ["un año entero", "整整一年"]]},
 {g:"4-3 · 日常与学习",w:"llevar + 表示时间的名词 + 地点",pos:"句型结构",pe:"estructura",gen:"无变化",num:"无变化",pron:"LLEVAR + 表示时间的名词 + 地点",m:"呆在……地方……时间",d:["再一次，重新", "直到……才", "当……时候；……就"],ex:"Llevo dos años en Hainan.",ez:"我在海南两年了。",c:[["llevar un mes aquí", "在这儿一个月了"], ["llevar dos años en casa", "在家两年了"]],t:"语法结构条目",p:[["llevar", "= 待在（某地）、持续（某时段）"], ["+ 表示时间的名词 + 地点", "= 表示在某地待了多久"], ["例", "Llevo dos años en Hainan."]],say:"llevar más",k:"struct"},
 {g:"4-3 · 日常与学习",w:"medio",pos:"形容词",pe:"adj.",gen:"阳性（m.）",num:"单数 medio｜复数 medios",pron:"ME-dio",m:"半",d:["怎么", "好", "我的"],ex:"Es media hora de camino.",ez:"路程半小时。",c:[["media hora", "半小时"], ["medio día", "半天"]]},
-{g:"4-3 · 日常与学习",w:"doctorado",pos:"名词",pe:"m.",gen:"阳性（m.）",num:"单数 doctorado｜复数 doctorados",pron:"do-cto-RA-do",m:"博士学位",d:["天", "朋友", "西班牙人"],ex:"Tiene un doctorado en historia.",ez:"他有历史学博士学位。",c:[["hacer un doctorado", "攻读博士"], ["doctorado en sciences", "科学博士"]]},
+{g:"4-3 · 日常与学习",w:"doctorado",pos:"名词",pe:"m.",gen:"阳性（m.）",num:"单数 doctorado｜复数 doctorados",pron:"do-cto-RA-do",m:"博士学位",d:["天", "朋友", "西班牙人"],ex:"Tiene un doctorado en historia.",ez:"他有历史学博士学位。",c:[["hacer un doctorado", "攻读博士"], ["doctorado en ciencias", "科学博士"], ["un doctorado en historia", "历史学博士"]]},
 {g:"4-3 · 日常与学习",w:"sin",pos:"介词",pe:"prep.",gen:"无变化",num:"无变化",pron:"SIN",m:"没有",d:["（表示所属、来源等关系）", "在……里（上）", "为了"],ex:"Un café sin azúcar, por favor.",ez:"一杯不加糖的咖啡。",c:[["sin azúcar", "不加糖"], ["sin duda", "毫无疑问"], ["sin embargo", "然而"]]},
 {g:"4-3 · 日常与学习",w:"saber",pos:"及物动词",pe:"tr.",gen:"无（动词不变性数）",num:"无（按人称变位）",pron:"sa-BER",m:"知道",d:["叫……名字", "是", "认识，了解"],ex:"No sé la respuesta.",ez:"我不知道答案。",c:[["saber la respuesta", "知道答案"], ["no saber", "不知道"]],v:["sé", "sabes", "sabe", "sabemos", "sabéis", "saben"]},
 {g:"4-3 · 日常与学习",w:"lo",pos:"代词",pe:"pron.",gen:"无变化",num:"无变化",pron:"LO",m:"您（他，她，它）（第三人称单数宾格代词）",d:["我", "你", "他们"],ex:"Lo veo desde aquí.",ez:"我从这儿能看见它。",c:[["lo veo", "我看见它"], ["lo tengo", "我有它"]],t:"教材原文作「单数宾数宾格」，疑为排印重复"},
-{g:"4-3 · 日常与学习",w:"la",pos:"代词",pe:"pron.",gen:"无变化",num:"无变化",pron:"LA",m:"您（他，她，它）（第三人称单数宾格代词）",d:["我", "你", "他们"],ex:"La libro está en la mesa.",ez:"这本书在桌上。",c:[["la tengo", "我有它"], ["la casa", "房子（定冠词）"]],t:"同上"},
+{g:"4-3 · 日常与学习",w:"la",pos:"代词",pe:"pron.",gen:"无变化",num:"无变化",pron:"LA",m:"您（他，她，它）（第三人称单数宾格代词）",d:["我", "你", "他们"],ex:"La veo todos los días.",ez:"我每天都见到她。",c:[["la tengo", "我有它"], ["la casa", "房子（定冠词）"]],t:"同上"},
 {g:"4-3 · 日常与学习",w:"en realidad",pos:"固定短语",pe:"loc.adv.",gen:"无变化",num:"无变化",pron:"en re-a-li-DAD",m:"实际上",d:["早上好", "很高兴（认识你，您，你们，诸位）", "在……之后"],ex:"En realidad, no tengo tiempo.",ez:"实际上我没时间。",c:[["en realidad no", "实际上不"], ["en realidad es", "其实是的"]]},
-{g:"4-3 · 日常与学习",w:"haber",pos:"无人称动词",pe:"v.imp.",gen:"无（动词不变性数）",num:"无（按人称变位）",pron:"a-BER",m:"有",d:["是", "有", "在"],ex:"Hay mucha gente aquí.",ez:"这里人很多。",c:[["hay mucha gente", "人很多"], ["no hay", "没有"]],v:["he", "has", "ha", "hemos", "habéis", "han"]},
+{g:"4-3 · 日常与学习",w:"haber",pos:"无人称动词",pe:"v.imp.",gen:"无（动词不变性数）",num:"无（按人称变位）",pron:"a-BER",m:"有",d:["是", "去", "在"],ex:"Hay mucha gente aquí.",ez:"这里人很多。",c:[["hay mucha gente", "人很多"], ["no hay", "没有"]],v:["he", "has", "ha", "hemos", "habéis", "han"]},
 {g:"4-3 · 日常与学习",w:"decir",pos:"及物动词",pe:"tr.",gen:"无（动词不变性数）",num:"无（按人称变位）",pron:"de-SIR",m:"说",d:["叫……名字", "是", "认识，了解"],ex:"¿Qué dices?",ez:"你说什么？",c:[["decir la verdad", "说实话"], ["decir que sí", "答应"], ["¿qué dices?", "你说什么？"]],v:["digo", "dices", "dice", "decimos", "decís", "dicen"]},
-{g:"4-3 · 日常与学习",w:"lo mismo",pos:"固定短语",gen:"无变化",num:"无变化",pron:"lo MIS-mo",m:"同样的事情",d:["早上好", "很高兴（认识你，您，你们，诸位）", "在……之后"],ex:"Lo mismo de siempre.",ez:"老样子。",c:[["lo mismo de siempre", "老样子"], ["hace lo mismo", "做同样的事"]]},
+{g:"4-3 · 日常与学习",w:"lo mismo",pos:"固定短语",pe:"loc.",gen:"无变化",num:"无变化",pron:"lo MIS-mo",m:"同样的事情",d:["早上好", "很高兴（认识你，您，你们，诸位）", "在……之后"],ex:"Lo mismo de siempre.",ez:"老样子。",c:[["lo mismo de siempre", "老样子"], ["hace lo mismo", "做同样的事"]]},
 {g:"4-3 · 日常与学习",w:"en punto",pos:"固定短语",pe:"loc.adv.",gen:"无变化",num:"无变化",pron:"en PUN-to",m:"整点",d:["早上好", "很高兴（认识你，您，你们，诸位）", "在……之后"],ex:"Llega a las nueve en punto.",ez:"九点整到。",c:[["a las nueve en punto", "九点整"], ["llegar en punto", "准时到"]]},
 {g:"4-3 · 日常与学习",w:"comedor",pos:"名词",pe:"m.",gen:"阳性（m.）",num:"单数 comedor｜复数 comedores",pron:"ko-me-DOR",m:"饭厅，食堂",d:["家，房子", "房间", "医院"],ex:"El comedor está lleno.",ez:"饭厅满了。",c:[["el comedor está lleno", "饭厅满了"], ["comedor de la empresa", "公司餐厅"]]},
 {g:"4-3 · 日常与学习",w:"no... hasta",pos:"句型结构",pe:"estructura",gen:"无变化",num:"无变化",pron:"NO... HASTA",m:"直到……才",d:["再一次，重新", "呆在……地方……时间", "当……时候；……就"],ex:"No llegaré hasta las ocho.",ez:"我八点前到不了。",c:[["no leeré hasta mañana", "明天之前我读不了"], ["no comas hasta las dos", "两点前别吃"]],p:[["no", "= 否定词，加强语气"], ["... hasta", "= 直到……才"], ["例", "No llegaré hasta las ocho."]],say:"no hasta",k:"struct"},
@@ -1253,7 +1254,7 @@ const DATA_MOD1 = [
 {g:"4-3 · 日常与学习",w:"leer",pos:"及物/不及物动词",pe:"tr.intr.",gen:"无（动词不变性数）",num:"无（按人称变位）",pron:"le-ER",m:"读，看",d:["叫……名字", "是", "认识，了解"],ex:"Leo el periódico cada mañana.",ez:"我每天早上看报纸。",c:[["leer el periódico", "看报纸"], ["leer un libro", "读书"]],v:["leo", "lees", "lee", "leemos", "leéis", "leen"]},
 {g:"4-3 · 日常与学习",w:"repasar",pos:"及物动词",pe:"tr.",gen:"无（动词不变性数）",num:"无（按人称变位）",pron:"re-pa-SAR",m:"复习",d:["叫……名字", "是", "认识，了解"],ex:"Repaso las notas antes del examen.",ez:"考试前我复习笔记。",c:[["repasar las notas", "复习笔记"], ["repasar un examen", "复习考试"]],v:["repaso", "repasas", "repasa", "repasamos", "repasáis", "repasan"]},
 {g:"4-3 · 日常与学习",w:"lección",pos:"名词",pe:"f.",gen:"阴性（f.）",num:"单数 lección｜复数 lecciones",pron:"le-SIÓN",m:"功课",d:["教师", "学生", "大学"],ex:"La lección de hoy es difícil.",ez:"今天的课很难。",c:[["lección de hoy", "今天的课"], ["lección muy difícil", "很难的课"]]},
-{g:"4-3 · 日常与学习",w:"estudiado",pos:"过去分词/形容词",pe:"p.p.",gen:"阳性（阴性 estudiada）",num:"单数 estudiado｜复数 estudiados",pron:"e-stu-DIA-do",m:"学过的",d:["怎么", "好", "我的"],ex:"He estudiado la lección.",ez:"我学过这节课了。",c:[["tener studied", "学过"], ["haber studied mucho", "学了很多"]]},
+{g:"4-3 · 日常与学习",w:"estudiado",pos:"过去分词/形容词",pe:"p.p.",gen:"阳性（阴性 estudiada）",num:"单数 estudiado｜复数 estudiados",pron:"e-stu-DIA-do",m:"学过的",d:["怎么", "好", "我的"],ex:"He estudiado la lección.",ez:"我学过这节课了。",c:[["tener estudiado", "学过"], ["haber estudiado mucho", "学了很多"], ["una materia estudiada", "一门学过的课"]]},
 {g:"4-3 · 日常与学习",w:"estudiada",pos:"过去分词/形容词",pe:"p.p.",gen:"阴性（阳性 estudiado）",num:"单数 estudiada｜复数 estudiadas",pron:"e-stu-DIA-da",m:"学过的",d:["怎么", "好", "我的"],ex:"La materia bien estudiada.",ez:"那门课学得很好。",c:[["materia bien estudiada", "学得很好的科目"]]},
 {g:"4-3 · 日常与学习",w:"prepararse",pos:"反身动词",pe:"prnl.",gen:"无（动词不变性数）",num:"无（按人称变位）",pron:"pre-pa-RAR-se",m:"准备",d:["叫……名字", "是", "认识，了解"],ex:"Me preparo para el examen.",ez:"我准备考试。",c:[["prepararse para el examen", "准备考试"], ["prepararse la comida", "准备饭菜"]],v:["me preparo", "te preparas", "se prepara", "nos preparamos", "os preparáis", "se preparan"]},
 {g:"4-3 · 日常与学习",w:"nuevo",pos:"形容词",pe:"adj.",gen:"阳性（阴性 nueva）",num:"单数 nuevo｜复数 nuevos",pron:"NUE-vo",m:"新",d:["旧的", "大的", "好的"],ex:"Mi coche es nuevo.",ez:"我的车是新的。",c:[["coche nuevo", "新车"], ["nuevo trabajo", "新工作"]]},
@@ -1271,7 +1272,7 @@ const DATA_MOD1 = [
 {g:"4-3 · 日常与学习",w:"jornada",pos:"名词",pe:"f.",gen:"阴性（f.）",num:"单数 jornada｜复数 jornadas",pron:"jo-RNA-da",m:"工作日",d:["天", "下午", "夏天"],ex:"La jornada de trabajo es larga.",ez:"工作日很长。",c:[["jornada de trabajo", "工作日"], ["jornada larga", "漫长的一天"]]},
 {g:"4-3 · 日常与学习",w:"real",pos:"形容词",pe:"adj.",gen:"通性（阴阳性同形）",num:"单数 real｜复数 reales",pron:"REAL",m:"真正的",d:["好", "忙碌的", "高兴的"],ex:"El examen es real.",ez:"考试是真的。",c:[["una ciudad real", "真正的城市"], ["un problema real", "真正的问题"]]},
 {g:"4-3 · 日常与学习",w:"al mediodía",pos:"固定短语",pe:"loc.adv.",gen:"无变化",num:"无变化",pron:"al me-di-O-DÍ-a",m:"中午",d:["早上好", "很高兴（认识你，您，你们，诸位）", "在……之后"],ex:"Al mediodía comemos.",ez:"我们中午吃饭。",c:[["comer al mediodía", "中午吃饭"], ["al mediodía hace calor", "中午很热"]]},
-{g:"4-3 · 日常与学习",w:"almorzar",pos:"不及物动词",pe:"intr.",gen:"无（动词不变性数）",num:"无（按人称变位）",pron:"al-mor-SAR",m:"吃午饭",d:["吃早饭", "吃晚饭", "睡觉"],ex:"Almorzo a las dos.",ez:"我两点吃午饭。",c:[["almorzar a las dos", "两点吃午饭"], ["ir a almorzar", "去吃午饭"]],v:["almuerzo", "almuerzas", "almuerza", "almorzamos", "almorzáis", "almuerzan"]},
+{g:"4-3 · 日常与学习",w:"almorzar",pos:"不及物动词",pe:"intr.",gen:"无（动词不变性数）",num:"无（按人称变位）",pron:"al-mor-SAR",m:"吃午饭",d:["吃早饭", "吃晚饭", "睡觉"],ex:"Almuerzo a las dos.",ez:"我两点吃午饭。",c:[["almorzar a las dos", "两点吃午饭"], ["ir a almorzar", "去吃午饭"]],v:["almuerzo", "almuerzas", "almuerza", "almorzamos", "almorzáis", "almuerzan"]},
 {g:"4-3 · 日常与学习",w:"campus",pos:"名词",pe:"m.",gen:"阳性（m.）",num:"单数 campus｜复数 campus",pron:"KA-mpus",m:"大学校园",d:["家，房子", "房间", "医院"],ex:"El campus es muy grande.",ez:"校园很大。",c:[["campus universitario", "大学校园"], ["vivir en el campus", "住在校园里"]]},
 {g:"4-3 · 日常与学习",w:"quedarse",pos:"反身动词",pe:"prnl.",gen:"无（动词不变性数）",num:"无（按人称变位）",pron:"ke-DAR-se",m:"呆，留在",d:["叫……名字", "是", "认识，了解"],ex:"Me quedo en casa hoy.",ez:"我今天待在家。",c:[["quedarse en casa", "待在家"], ["quedarse con alguien", "和某人待在一起"]],v:["me quedo", "te quedas", "se queda", "nos quedamos", "os quedáis", "se quedan"]},
 {g:"4-3 · 日常与学习",w:"biblioteca",pos:"名词",pe:"f.",gen:"阴性（f.）",num:"单数 biblioteca｜复数 bibliotecas",pron:"bi-blio-TE-ka",m:"图书馆",d:["家，房子", "房间", "医院"],ex:"Estudio en la biblioteca.",ez:"我在图书馆学习。",c:[["estudiar en la biblioteca", "在图书馆学习"], ["biblioteca pública", "公共图书馆"]]},
@@ -1289,10 +1290,10 @@ const DATA_MOD1 = [
 {g:"4-3 · 日常与学习",w:"tener que + inf.",pos:"句型结构",pe:"estructura",gen:"无变化",num:"无变化",pron:"TENER QUE + INF.",m:"必须",d:["再一次，重新", "呆在……地方……时间", "直到……才"],ex:"Tengo que estudiar español.",ez:"我必须学西班牙语。",c:[["tengo que irme", "我得走了"], ["tenemos que estudiar", "我们必须学习"]],p:[["tener que", "= 必须（义务表达）"], ["+ inf.", "= 后面接动词原形"], ["例", "Tengo que estudiar español."]],say:"tener que más infinitivo",k:"struct"},
 {g:"4-3 · 日常与学习",w:"descansar",pos:"不及物动词",pe:"intr.",gen:"无（动词不变性数）",num:"无（按人称变位）",pron:"des-can-SAR",m:"休息",d:["叫……名字", "是", "认识，了解"],ex:"Necesito descansar.",ez:"我需要休息。",c:[["necesito descansar", "我需要休息"], ["descansar un rato", "休息一会儿"]],v:["descanso", "descansas", "descansa", "descansamos", "descansáis", "descansan"]},
 {g:"4-3 · 日常与学习",w:"hora",pos:"名词",pe:"f.",gen:"阴性（f.）",num:"单数 hora｜复数 horas",pron:"O-ra",m:"小时",d:["分钟", "天", "星期"],ex:"Es hora de irnos.",ez:"该走了。",c:[["es hora de", "到了……的时间"], ["una hora después", "一小时后"], ["¿qué hora es?", "几点了？"]]},
-{g:"4-3 · 日常与学习",w:"por la tarde",pos:"固定短语",gen:"无变化",num:"无变化",pron:"por la TA-rde",m:"下午",d:["早上好", "很高兴（认识你，您，你们，诸位）", "在……之后"],ex:"Trabajo por la tarde.",ez:"我下午工作。",c:[["estudiar por la tarde", "下午学习"], ["trabajar por la tarde", "下午上班"]]},
+{g:"4-3 · 日常与学习",w:"por la tarde",pos:"固定短语",pe:"loc.",gen:"无变化",num:"无变化",pron:"por la TA-rde",m:"下午",d:["早上好", "很高兴（认识你，您，你们，诸位）", "在……之后"],ex:"Trabajo por la tarde.",ez:"我下午工作。",c:[["estudiar por la tarde", "下午学习"], ["trabajar por la tarde", "下午上班"]]},
 {g:"4-3 · 日常与学习",w:"deporte",pos:"名词",pe:"m.",gen:"阳性（m.）",num:"单数 deporte｜复数 deportes",pron:"de-POR-te",m:"运动",d:["天", "朋友", "西班牙人"],ex:"Hago deporte tres veces por semana.",ez:"我一周运动三次。",c:[["hacer deporte", "做运动"], ["deporte favorito", "最爱的运动"]]},
-{g:"4-3 · 日常与学习",w:"por la noche",pos:"固定短语",gen:"无变化",num:"无变化",pron:"por la NO-che",m:"晚上",d:["早上好", "很高兴（认识你，您，你们，诸位）", "在……之后"],ex:"Leo el libro por la noche.",ez:"我晚上看书。",c:[["leer por la noche", "晚上看书"], ["salir por la noche", "晚上出门"]]},
-{g:"4-3 · 日常与学习",w:"trabajo de casa",pos:"固定短语",gen:"阳性（m.）",num:"单数 trabajo de casa｜复数 trabajos de casa",pron:"tra-BA-jo de CA-sa",m:"作业",d:["早上好", "很高兴（认识你，您，你们，诸位）", "在……之后"],ex:"Tengo mucho trabajo de casa.",ez:"我家庭作业很多。",c:[["tener trabajo de casa", "有家庭作业"], ["hacer el trabajo de casa", "做家庭作业"]]},
+{g:"4-3 · 日常与学习",w:"por la noche",pos:"固定短语",pe:"loc.",gen:"无变化",num:"无变化",pron:"por la NO-che",m:"晚上",d:["早上好", "很高兴（认识你，您，你们，诸位）", "在……之后"],ex:"Leo el libro por la noche.",ez:"我晚上看书。",c:[["leer por la noche", "晚上看书"], ["salir por la noche", "晚上出门"]]},
+{g:"4-3 · 日常与学习",w:"trabajo de casa",pos:"固定短语",pe:"loc.",gen:"阳性（m.）",num:"单数 trabajo de casa｜复数 trabajos de casa",pron:"tra-BA-jo de CA-sa",m:"作业",d:["早上好", "很高兴（认识你，您，你们，诸位）", "在……之后"],ex:"Tengo mucho trabajo de casa.",ez:"我家庭作业很多。",c:[["tener trabajo de casa", "有家庭作业"], ["hacer el trabajo de casa", "做家庭作业"]]},
 {g:"4-3 · 日常与学习",w:"acostarse",pos:"反身动词",pe:"prnl.",gen:"无（动词不变性数）",num:"无（按人称变位）",pron:"a-cos-TAR-se",m:"上床睡觉",d:["叫……名字", "是", "认识，了解"],ex:"Me acuesto a las once.",ez:"我十一点睡觉。",c:[["acostarse tarde", "很晚才睡"], ["acostarse a las once", "十一点睡觉"]],v:["me acuesto", "te acuestas", "se acuesta", "nos acostamos", "os acostáis", "se acuestan"]},
 {g:"4-3 · 日常与学习",w:"once",pos:"数词",pe:"num.",gen:"无变化",num:"无变化",pron:"ON-se",m:"十一",d:["二，两个", "三", "四"],ex:"Son las once de la noche.",ez:"晚上十一点了。",c:[["las once de la noche", "晚上十一点"], ["once personas", "十一个人"]]},
 {g:"4-3 · 日常与学习",w:"estudiantil",pos:"形容词",pe:"adj.",gen:"通性（阴阳性同形）",num:"单数 estudiantil｜复数 estudiantiles",pron:"e-stu-dia-NTIL",m:"学生的",d:["好", "忙碌的", "高兴的"],ex:"El ambiente es estudiantil.",ez:"氛围很学生气。",c:[["ambiente estudiantil", "学生氛围"], ["vida estudiantil", "学生生活"]]},
@@ -1306,22 +1307,48 @@ const BOOKS=[
   {id:"mod1",name:"现代西班牙语（一）",short:"现代西语（一）",data:DATA_MOD1,key:"es_a1_vocab_mod1"}
 ];
 
-/* 18 个主题的标准顺序；分组显示由每条的 g 字段驱动，此表用于一致性核对 */
-const GORDER=["问候与礼貌","人称与身份","家庭","数字","时间与日期","食物与饮料","场所与城市","日常物品","动物与自然","身体与健康","衣服与颜色","学习与工作","交通与出行","高频动词","形容词","副词与介词","疑问与限定词","日常表达"];
 const CJ_LABEL=["yo","tú","él / ella / ud.","nosotros","vosotros","ellos / uds."];
 /* 每本词库一套独立存储：A1 沿用旧 key，历史进度直接继承；新书用独立 key，互不影响。 */
 let cur=0, DATA=DATA_A1, KEY=BOOKS[0].key, store={}, view="home";
-const sk=i=>DATA[i].w;
+/* 为每条词条分配稳定唯一 id。
+   同形词（教材里同一个词以不同词性/词义出现）按出现顺序加 #2 #3 后缀区分；
+   非同形词的 id 就是单词本身，因此 A1 词库的历史进度键完全兼容，不受影响。 */
+function assignIds(data){
+  const seen={};
+  data.forEach(d=>{
+    const w=d.w, n=(seen[w]||0)+1;
+    seen[w]=n;
+    d.id=n>1?(w+"#"+n):w;
+  });
+  return data;
+}
+BOOKS.forEach(b=>assignIds(b.data));
+const sk=i=>DATA[i].id||DATA[i].w;
 function loadStore(){
   store={};
   try{store=JSON.parse(localStorage.getItem(KEY)||"{}")||{}}catch(e){store={}}
-  /* 记录以「单词」为键：增删词、重排分组都不会错位。旧版按序号存，这里自动迁移一次。 */
+  /* 键格式演进：
+     v1 按序号存（"12"）→ v2 按单词存（"hola"）→ v3 按唯一 id 存（"tarde#2"）。
+     这里逐级迁移，旧记录按单词匹配到本词库中第一个同名单词。 */
   let changed=false;const out={};
-  Object.keys(store).forEach(k=>{if(/^\d+$/.test(k)){const d=DATA[+k];if(d)out[d.w]=store[k];changed=true}else out[k]=store[k]});
+  const byWord={};
+  DATA.forEach(d=>{if(!(d.w in byWord))byWord[d.w]=d.id});
+  Object.keys(store).forEach(k=>{
+    const val=store[k];
+    if(/^\d+$/.test(k)){
+      const d=DATA[+k];
+      if(d){out[d.id||d.w]=val;changed=true}
+    }else if(k in byWord && byWord[k]!==k){
+      /* 旧版按单词存：迁到唯一 id（保留原键以免同形词被误并） */
+      out[byWord[k]]=val;changed=true;
+    }else{
+      out[k]=val;
+    }
+  });
   if(changed){store=out;try{localStorage.setItem(KEY,JSON.stringify(store))}catch(e){}}
 }
 loadStore();
-let filter="unseen", order=[], idx=0;
+let filter="unseen", order=[], idx=0, markTimer=null;
 
 const $=s=>document.querySelector(s);
 const track=$("#track");
@@ -1329,9 +1356,12 @@ const esc=s=>String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"
 function groupOf(i){return DATA[i].g||"A1 · Vocabulario"}
 function shuffled(arr,seed){const a=arr.slice();let s=(seed*9301+49297)%233280;for(let i=a.length-1;i>0;i--){s=(s*9301+49297)%233280;const j=Math.floor(s/233280*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(store))}catch(e){}}
-function count(k){return Object.values(store).filter(v=>v===k).length}
+/* 按当前词库的词条统计，而非按 store 的键数。
+   store 里可能残留已删除词条的旧键，直接数 Object.values 会让 unseen 算出负数。 */
+function count(k){let n=0;for(let i=0;i<DATA.length;i++){if(store[sk(i)]===k)n++}return n}
 
 function buildOrder(){
+  if(markTimer){clearTimeout(markTimer);markTimer=null}
   order=DATA.map((_,i)=>i).filter(i=>{const s=store[sk(i)];return filter==="all"||s===filter||(filter==="unseen"&&!s)});
   idx=0; render();
 }
@@ -1381,7 +1411,7 @@ function render(){
         <div class="wordrow"><h1 class="word${d.k==="struct"?" mono":""}">${esc(d.w)}</h1><div class="wordbtns"><button class="speak" data-say="${esc(d.say||d.w)}" title="朗读单词" aria-label="朗读单词">${SPK_SVG}</button><button class="copy" data-copy="${esc(d.w)}" title="复制单词" aria-label="复制单词">${COPY_SVG}</button></div></div>
         <div class="pron">${esc(d.pron)}</div>
         <div class="tags">
-          <span class="tag pos"><b>${esc(d.pos)}</b><em>${esc(d.pe)}</em></span>
+          <span class="tag pos"><b>${esc(d.pos)}</b>${d.pe?`<em>${esc(d.pe)}</em>`:""}</span>
           <span class="tag gen"><b>性</b> ${esc(d.gen)}</span>
           <span class="tag num"><b>数</b> ${esc(d.num)}</span>
         </div>
@@ -1452,11 +1482,13 @@ function updateTop(){
   if(bs)bs.textContent=home?"VOCABULARIO":"";
 }
 function showHome(){
+  if(markTimer){clearTimeout(markTimer);markTimer=null}
   view="home";
   $("#home").classList.add("on");$("#track").classList.add("off");
   renderHome();updateTop();
 }
 function enterBook(k){
+  if(markTimer){clearTimeout(markTimer);markTimer=null}
   cur=k;DATA=BOOKS[k].data;KEY=BOOKS[k].key;loadStore();
   view="study";
   $("#home").classList.remove("on");$("#track").classList.remove("off");
@@ -1482,13 +1514,14 @@ function updateChrome(){
 }
 
 function go(delta){
+  /* 手动翻页时取消待触发的自动翻页，避免 280ms 内误翻 */
+  if(markTimer){clearTimeout(markTimer);markTimer=null}
   const total=order.length+(order.length?1:0);
   const n=Math.max(0,Math.min(total-1,idx+delta));
   if(n===idx)return;
   idx=n;updateChrome();
 }
 function cardAt(k){return track.children[k]}
-let markTimer=null;
 function mark(i,val){
   store[sk(i)]=val;save();
   const card=cardAt(idx);
@@ -1594,7 +1627,13 @@ function vocabRender(q){
     return `<div class="vg"><h5>${esc(g)}<span>${byGroup[g].length} 词</span></h5><div class="vgrid">${items}</div></div>`;
   }).join("");
 }
-function openVocab(){VMASK.classList.add("open");VSEARCH.value="";vocabRender("");setTimeout(()=>{try{VSEARCH.focus()}catch(e){}},60)}
+function openVocab(){
+  /* 标题跟随当前词库 */
+  const vt=$("#vocabTitle");
+  if(vt)vt.textContent="📚 "+(BOOKS[cur].short||BOOKS[cur].name)+" 词库";
+  VMASK.classList.add("open");VSEARCH.value="";vocabRender("");
+  setTimeout(()=>{try{VSEARCH.focus()}catch(e){}},60);
+}
 function closeVocab(){VMASK.classList.remove("open")}
 $("#vocabBtn").addEventListener("click",openVocab);
 $("#vocabClose").addEventListener("click",closeVocab);
@@ -1614,6 +1653,8 @@ function setTheme(k){
   document.documentElement.dataset.theme=k;
   try{localStorage.setItem("es_a1_theme",k)}catch(e){}
   document.querySelectorAll("#themeList .tp-item").forEach(b=>b.classList.toggle("on",b.dataset.k===k));
+  /* 同步原生状态栏与窗口底色（APK 内生效，网页端无此桥接则静默跳过） */
+  try{if(window.EsNative&&EsNative.setTheme)EsNative.setTheme(k)}catch(e){}
 }
 setTheme(document.documentElement.dataset.theme||"dopamine");
 $("#themeBtn").addEventListener("click",()=>TMASK.classList.add("open"));
@@ -1621,6 +1662,20 @@ const closeTheme=()=>TMASK.classList.remove("open");
 $("#themeClose").addEventListener("click",closeTheme);
 TMASK.addEventListener("click",e=>{if(e.target===TMASK)closeTheme()});
 $("#themeList").addEventListener("click",e=>{const b=e.target.closest(".tp-item");if(!b)return;setTheme(b.dataset.k);setTimeout(closeTheme,180)});
+
+/* ---------- Android 返回键钩子 ---------- */
+/* 返回 true 表示网页已处理（关弹窗 / 返回首页），原生不再退出 App。
+   优先级：主题弹窗 → 词库弹窗 → 刷词页回首页 → 首页不处理（交回原生双击退出） */
+window.__onBack=function(){
+  try{
+    const tm=document.getElementById("themeMask");
+    if(tm&&tm.classList.contains("open")){closeTheme();return true}
+    const vm=document.getElementById("vocabMask");
+    if(vm&&vm.classList.contains("open")){closeVocab();return true}
+    if(view!=="home"){showHome();return true}
+  }catch(e){}
+  return false;
+};
 
 showHome();
 </script>

@@ -66,10 +66,9 @@ STEM_CHANGERS = {
     "producir":  ["produzco", "produces", "produce", "producimos", "producís", "producen"],
     "conducir":  ["conduzco", "conduces", "conduce", "conducimos", "conducís", "conducen"],
     "reducir":   ["reduzco", "reduces", "reduce", "reducimos", "reducís", "reducen"],
-    "elegir":    ["elijo", "eliges", "elige", "elegimos", "elegís", "eligen"],
     "corregir":  ["corrijo", "corriges", "corrige", "corregimos", "corregís", "corrigen"],
     "sentir":    ["siento", "sientes", "siente", "sentimos", "sentís", "sienten"],
-    "convertir": ["conviertes", "conviertes", "convierte", "convertimos", "convertís", "convierten"],
+    "convertir": ["convierto", "conviertes", "convierte", "convertimos", "convertís", "convierten"],
     "preferir":  ["prefiero", "prefieres", "prefiere", "preferimos", "preferís", "prefieren"],
     "soler":     ["suelo", "sueles", "suele", "solemos", "soléis", "suelen"],
     "volver":    ["vuelvo", "vuelves", "vuelve", "volvemos", "volvéis", "vuelven"],
@@ -77,7 +76,6 @@ STEM_CHANGERS = {
     "enviar":    ["envío", "envías", "envía", "enviamos", "enviáis", "envían"],
     "estudiar":  ["estudio", "estudias", "estudia", "estudiamos", "estudiáis", "estudian"],
     "cambiar":   ["cambio", "cambias", "cambia", "cambiamos", "cambiáis", "cambian"],
-    "empezar2":  [],
 }
 
 # ── 正字法变化：词干替换表 ──────────────────────────────────
@@ -98,30 +96,38 @@ def _orth(stem, ending, person):
     对词干做正字法变化。
     person: 0..5 对应 yo/tú/él/nosotros/vosotros/ellos
 
-    西班牙语正字法变位规则（只影响特定人称）：
-      · -er/-ir 词干以 c 结尾 → 仅 yo 变 c→z（conocer → conozco）
-      · -ar  词干以 z 结尾 → 仅 yo 变 z→c（empezar → empiezo）
-      · -ir  词干以 g 结尾 → 仅 yo 变 g→j（elegir → elijo）
-      · -ar  词干以 y 结尾 → 仅 yo 变 y→í（enviar → envío）
+    西班牙语正字法变位规则（只影响 yo 变位，除 y→e 外）：
+      · -er/-ir 词干以 c 结尾，前一字母是元音 → c→zc（conocer → conozco）
+      · -er/-ir 词干以 c 结尾，前一字母是辅音 → c→z （vencer  → venzo）
+      · -ir  词干以 g 结尾 → g→j（elegir → elijo）
+      · -ar  词干以 y 结尾 → y→í（enviar → envío）
       · -er/-ir 词干以 y 结尾 → 全部人称 y→e（leer → leo, lees, lee…）
+      注意：-ar 动词的 z→c 只在 e/o 前发生（almorzar → almuerzo），
+           现在时 yo 词尾是 -o，故 cruzar → cruzo、empezar → empiezo。
     """
     yo = person == 0
-    # -er / -ir：词干以 c 结尾时，yo 变位 c→z（conocer → conozco, parecer → parezco）
-    # 注意：buscar/encargar 这类 -ar 动词，c 后接 a/o 时不变 z
-    if ending in ("er", "ir") and stem.endswith("c") and yo:
-        stem = stem[:-1] + "z"
-    # -ir：g 在 yo 变位变 j（elegir → elijo）
-    if ending == "ir" and stem.endswith("g") and yo:
-        stem = stem[:-1] + "j"
-    # -ar：z 在 yo 变位变 c（empezar → empiezo）
-    if ending == "ar" and stem.endswith("z") and yo:
-        stem = stem[:-1] + "c"
+    # ── 西语正字法变位（orthographic changes）──
+    # 全部只影响 yo 变位，并严格区分「元音+cer/cir」与「辅音+cer/cir」：
+    #   conocer → conozco（音 o + c → zc）  parecer → parezco（音 e + c → zc）
+    #   vencer  → venzo  （辅 n + c → z）    buscar  → busco  （-ar 的 car 不变）
+    #   cruzar  → cruzo  （-ar 的 zar 现在时不变，z→c 只在 e/o 前，如 almorzar→almuerzo）
+    if yo:
+        # -er/-ir 词干以 c 结尾
+        if ending in ("er", "ir") and stem.endswith("c"):
+            prev = stem[-2] if len(stem) >= 2 else ""
+            if prev in "aeiouáéíóú":
+                stem = stem[:-1] + "zc"     # conocer → conozc-
+            else:
+                stem = stem[:-1] + "z"      # vencer → venz-
+        # -ir 词干以 g 结尾 → j（elegir → elijo）
+        if ending == "ir" and stem.endswith("g"):
+            stem = stem[:-1] + "j"
+        # -yar：yo 变位 y→í（enviar → envío）
+        if ending == "ar" and stem.endswith("y"):
+            stem = stem[:-1] + "í"
     # -er / -ir：y 在全部人称变 e（leer → leo）
     if ending in ("er", "ir") and stem.endswith("y"):
         stem = stem[:-1] + "e"
-    # -yar：yo 变位 y→í（enviar → envío）
-    if ending == "ar" and stem.endswith("y") and yo:
-        stem = stem[:-1] + "í"
     return stem
 
 
