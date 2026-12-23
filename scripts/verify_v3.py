@@ -218,7 +218,10 @@ assert 'theme=dopamine' in out
 assert 'homeOn=true' in out and 'books=2' in out
 assert 'A1单词' in out and '现代西班牙语（一）' in out
 assert 'afterEnter=study' in out and 'cards=511' in out
-assert 'play:w0000.mp3' in out and 'play:e0000.mp3' in out and 'copy:hola' in out
+# 音频文件名改为内容寻址（w<hash>.mp3），此处按模式匹配
+assert re.search(r'play:w[0-9a-f]{8}\.mp3', out), out
+assert re.search(r'play:e[0-9a-f]{8}\.mp3', out), out
+assert 'copy:hola' in out
 assert 'vocabBtn=true' in out
 assert 'noWebSpeech=true' in out and 'opt picked wrong' in out and 'opt picked right' in out
 assert 'dim=3' in out and 'btnOK=true' in out and 'detail=true' in out and 'storage=true' in out

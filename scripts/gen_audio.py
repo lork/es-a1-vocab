@@ -16,7 +16,7 @@
   python3 scripts/gen_audio.py --out /tmp/es_apk/audio  # 指定输出目录（供 APK 打包链路）
   python3 scripts/gen_audio.py --workers 4              # 并发数（默认 6）
 """
-import argparse, asyncio, json, pathlib, re, sys
+import argparse, asyncio, hashlib, json, pathlib, re, sys
 
 try:
     import edge_tts
@@ -68,9 +68,23 @@ def _split_entries(src):
 
 
 def build_jobs():
-    """返回 (任务列表, 映射表)。任务项 = (文件名, 文本)；文本去重后共用同一文件。"""
+    """返回 (任务列表, 映射表)。任务项 = (文件名, 文本)；文本去重后共用同一文件。
+
+    文件名由「文本内容的哈希」决定，与出现顺序完全无关：
+      文件名 = <前缀><sha1前8位>.mp3
+    这样增删词条、调整顺序都不会让任何已有音频改名，
+    git 只需传输真正变化的音频文件（否则每轮都要重传 1900+ 个）。
+    """
     jobs, amap, seen = [], {}, {}
-    counters = {}
+    pending = {}          # 文本 → 前缀（收集阶段）
+    counters = {}         # 前缀 → 已分配数量
+
+    def collect(prefix, text, idx=None):
+        if not text:
+            return
+        if text in pending:
+            return
+        pending[text] = prefix
 
     def add(prefix, text, idx=None):
         if not text:
@@ -78,9 +92,9 @@ def build_jobs():
         if text in seen:            # 文本重复：共用已生成的文件
             amap[text] = seen[text]
             return
-        n = counters.get(prefix, 0)
-        counters[prefix] = n + 1
-        name = f'{prefix}{n:04d}.mp3'
+        # 内容寻址：文件名由文本哈希决定，与顺序无关
+        digest = hashlib.sha1(text.encode('utf-8')).hexdigest()[:8]
+        name = f'{prefix}{digest}.mp3'
         seen[text] = name
         amap[text] = name
         jobs.append((name, text))
@@ -91,13 +105,13 @@ def build_jobs():
     conj = json.loads((HERE / 'conjugations.json').read_text(encoding='utf-8'))
 
     for i, it in enumerate(items):
-        add('w', it['w'], i)   # 单词
-        add('e', it['ex'], i)  # 例句
+        collect('w', it['w'], i)   # 单词
+        collect('e', it['ex'], i)  # 例句
 
     ci = 0
     for verb, forms in conj.items():
         for form in forms:         # 动词 6 人称变位
-            add('c', form, ci)
+            collect('c', form, ci)
             ci += 1
 
     # ── 现代西班牙语（第一册）──
@@ -117,20 +131,24 @@ def build_jobs():
             # 其余用单词本身（与前端 data-say 完全一致）
             say_m = re.search(r'say:"((?:[^"\\]|\\.)*)"', blob)
             say = json.loads(f'"{say_m.group(1)}"') if say_m else None
-            add('m', say or w, 0)     # 单词/句型结构的朗读文本
+            collect('m', say or w, 0)     # 单词/句型结构的朗读文本
 
             ex_m = re.search(r'ex:"((?:[^"\\]|\\.)*)"', blob)
             if ex_m:
                 ex = json.loads(f'"{ex_m.group(1)}"')
                 if ex:
-                    add('m', ex, 0)   # 新词库例句
+                    collect('m', ex, 0)   # 新词库例句
 
             # 动词变位
             v_m = re.search(r'v:\[([^\]]*)\]', blob)
             if v_m:
                 for form in re.findall(r'"((?:[^"\\]|\\.)*)"', v_m.group(1)):
                     if form:
-                        add('m', json.loads(f'"{form}"'), 0)
+                        collect('m', json.loads(f'"{form}"'), 0)
+
+    # ── 分配阶段：内容寻址命名 ──
+    for text in pending:
+        add(pending[text], text)
 
     return jobs, amap
 
