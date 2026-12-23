@@ -94,8 +94,11 @@ def build_jobs():
     return jobs, amap
 
 
-async def synth_one(sem, text, out):
+async def synth_one(sem, text, out, skip_existing=True):
     async with sem:
+        # 增量：文件已存在且大小正常则跳过
+        if skip_existing and out.exists() and out.stat().st_size > 500:
+            return True
         for attempt in range(4):
             try:
                 await edge_tts.Communicate(text, VOICE).save(str(out))
@@ -108,16 +111,19 @@ async def synth_one(sem, text, out):
     return False
 
 
-async def main_async(jobs, out_dir, workers):
+async def main_async(jobs, out_dir, workers, skip_existing=True):
     out_dir.mkdir(parents=True, exist_ok=True)
     sem = asyncio.Semaphore(workers)
-    tasks = [asyncio.create_task(synth_one(sem, text, out_dir / name)) for name, text in jobs]
+    tasks = [asyncio.create_task(synth_one(sem, text, out_dir / name, skip_existing))
+             for name, text in jobs]
     ok = 0
     for name, t in zip(jobs, tasks):
         if await t:
             ok += 1
     total = sum((out_dir / name).stat().st_size for name, _ in jobs if (out_dir / name).exists())
-    print(f'生成完成: {ok}/{len(jobs)} 成功, 合计 {total/1024/1024:.2f} MB', flush=True)
+    existing = sum(1 for name, _ in jobs if (out_dir / name).exists())
+    print(f'生成完成: {ok}/{len(jobs)} 成功（其中 {existing} 段已存在被跳过），'
+          f'合计 {total/1024/1024:.2f} MB', flush=True)
     return ok == len(jobs)
 
 
@@ -125,13 +131,14 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--out', default=str(HERE / 'audio'), help='音频输出目录')
     ap.add_argument('--workers', type=int, default=6, help='并发数')
+    ap.add_argument('--force', action='store_true', help='强制重新生成全部音频')
     args = ap.parse_args()
 
     out_dir = pathlib.Path(args.out)
     jobs, amap = build_jobs()
     print(f'待生成 {len(jobs)} 段音频 ({len(amap)} 个唯一文本)，音色 {VOICE}，常速', flush=True)
 
-    ok = asyncio.run(main_async(jobs, out_dir, args.workers))
+    ok = asyncio.run(main_async(jobs, out_dir, args.workers, not args.force))
     if not ok:
         sys.exit('有音频生成失败，请重试')
 

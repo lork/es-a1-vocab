@@ -1,0 +1,10035 @@
+{
+  "conj": {
+    "difundir": [
+      "difundo",
+      "difundes",
+      "difunde",
+      "difundimos",
+      "difundís",
+      "difunden"
+    ],
+    "rebotar": [
+      "reboto",
+      "rebotas",
+      "rebota",
+      "rebotamos",
+      "rebotáis",
+      "rebotan"
+    ],
+    "reventar": [
+      "reviento",
+      "revientas",
+      "revienta",
+      "reventamos",
+      "reventáis",
+      "revientan"
+    ],
+    "excavar": [
+      "excavo",
+      "excavas",
+      "excava",
+      "excavamos",
+      "excaváis",
+      "excavan"
+    ],
+    "mover": [
+      "muevo",
+      "mueves",
+      "mueve",
+      "movemos",
+      "movéis",
+      "mueven"
+    ],
+    "bucear": [
+      "buceo",
+      "buceas",
+      "bucea",
+      "buceamos",
+      "buceáis",
+      "bucean"
+    ],
+    "desviar": [
+      "desvio",
+      "desvias",
+      "desvia",
+      "desviamos",
+      "desviáis",
+      "desvian"
+    ],
+    "estirar": [
+      "estiro",
+      "estiras",
+      "estira",
+      "estiramos",
+      "estiráis",
+      "estiran"
+    ],
+    "contratar": [
+      "contrato",
+      "contratas",
+      "contrata",
+      "contratamos",
+      "contratáis",
+      "contratan"
+    ],
+    "temblar": [
+      "tiemblo",
+      "tiemblas",
+      "tiembla",
+      "temblamos",
+      "tembláis",
+      "tiemblan"
+    ],
+    "inflar": [
+      "inflo",
+      "inflas",
+      "infla",
+      "inflamos",
+      "infláis",
+      "inflan"
+    ],
+    "cubrir": [
+      "cubro",
+      "cubres",
+      "cubre",
+      "cubrimos",
+      "cubrís",
+      "cubren"
+    ],
+    "dibujar": [
+      "dibujo",
+      "dibujas",
+      "dibuja",
+      "dibujamos",
+      "dibujáis",
+      "dibujan"
+    ],
+    "mugir": [
+      "mujo",
+      "muges",
+      "muge",
+      "mugimos",
+      "mugís",
+      "mugen"
+    ],
+    "emplear": [
+      "empleo",
+      "empleas",
+      "emplea",
+      "empleamos",
+      "empleáis",
+      "emplean"
+    ],
+    "explotar": [
+      "exploto",
+      "explotas",
+      "explota",
+      "explotamos",
+      "explotáis",
+      "explotan"
+    ],
+    "despegar": [
+      "despego",
+      "despegas",
+      "despega",
+      "despegamos",
+      "despegáis",
+      "despegan"
+    ],
+    "descargar": [
+      "descargo",
+      "descargas",
+      "descarga",
+      "descargamos",
+      "descargáis",
+      "descargan"
+    ],
+    "alcanzar": [
+      "alcanzo",
+      "alcanzas",
+      "alcanza",
+      "alcanzamos",
+      "alcanzáis",
+      "alcanzan"
+    ],
+    "pactar": [
+      "pacto",
+      "pactas",
+      "pacta",
+      "pactamos",
+      "pactáis",
+      "pactan"
+    ],
+    "descender": [
+      "desciendo",
+      "desciendes",
+      "desciende",
+      "descendemos",
+      "descendéis",
+      "descienden"
+    ],
+    "valorar": [
+      "valoro",
+      "valoras",
+      "valora",
+      "valoramos",
+      "valoráis",
+      "valoran"
+    ],
+    "rebajar": [
+      "rebajo",
+      "rebajas",
+      "rebaja",
+      "rebajamos",
+      "rebajáis",
+      "rebajan"
+    ],
+    "envenenar": [
+      "enveneno",
+      "envenenas",
+      "envenena",
+      "envenenamos",
+      "envenenáis",
+      "envenenan"
+    ],
+    "devolver": [
+      "devuelvo",
+      "devuelves",
+      "devuelve",
+      "devolvemos",
+      "devolvéis",
+      "devuelven"
+    ],
+    "imponer": [
+      "impongo",
+      "impones",
+      "impone",
+      "imponemos",
+      "imponéis",
+      "imponen"
+    ],
+    "condenar": [
+      "condeno",
+      "condenas",
+      "condena",
+      "condenamos",
+      "condenáis",
+      "condenan"
+    ],
+    "reducir": [
+      "reduzco",
+      "reduces",
+      "reduce",
+      "reducimos",
+      "reducís",
+      "reducen"
+    ],
+    "definir": [
+      "defino",
+      "defines",
+      "define",
+      "definimos",
+      "definís",
+      "definen"
+    ],
+    "atribuir": [
+      "atribuyo",
+      "atribuyes",
+      "atribuye",
+      "atribuimos",
+      "atribuís",
+      "atribuyen"
+    ],
+    "esparcir": [
+      "esparzo",
+      "esparces",
+      "esparce",
+      "esparcimos",
+      "esparcís",
+      "esparcen"
+    ],
+    "expresar": [
+      "expreso",
+      "expresas",
+      "expresa",
+      "expresamos",
+      "expresáis",
+      "expresan"
+    ],
+    "repetir": [
+      "repito",
+      "repites",
+      "repite",
+      "repetimos",
+      "repetís",
+      "repiten"
+    ],
+    "armar": [
+      "armo",
+      "armas",
+      "arma",
+      "armamos",
+      "armáis",
+      "arman"
+    ],
+    "divertir": [
+      "divierto",
+      "diviertes",
+      "divierte",
+      "divertimos",
+      "divertís",
+      "divierten"
+    ],
+    "aprovechar": [
+      "aprovecho",
+      "aprovechas",
+      "aprovecha",
+      "aprovechamos",
+      "aprovecháis",
+      "aprovechan"
+    ],
+    "mejorar": [
+      "mejoro",
+      "mejoras",
+      "mejora",
+      "mejoramos",
+      "mejoráis",
+      "mejoran"
+    ],
+    "frustrar": [
+      "frustro",
+      "frustras",
+      "frustra",
+      "frustramos",
+      "frustráis",
+      "frustran"
+    ],
+    "comenzar": [
+      "comienzo",
+      "comienzas",
+      "comienza",
+      "comenzamos",
+      "comenzáis",
+      "comienzan"
+    ],
+    "provenir": [
+      "provengo",
+      "provienes",
+      "proviene",
+      "provenimos",
+      "provenís",
+      "provienen"
+    ],
+    "presentar": [
+      "presento",
+      "presentas",
+      "presenta",
+      "presentamos",
+      "presentáis",
+      "presentan"
+    ],
+    "negociar": [
+      "negocio",
+      "negocias",
+      "negocia",
+      "negociamos",
+      "negociáis",
+      "negocian"
+    ],
+    "vestir": [
+      "visto",
+      "vistes",
+      "viste",
+      "vestimos",
+      "vestís",
+      "visten"
+    ],
+    "reproducir": [
+      "reproduzco",
+      "reproduces",
+      "reproduce",
+      "reproducimos",
+      "reproducís",
+      "reproducen"
+    ],
+    "matar": [
+      "mato",
+      "matas",
+      "mata",
+      "matamos",
+      "matáis",
+      "matan"
+    ],
+    "mencionar": [
+      "menciono",
+      "mencionas",
+      "menciona",
+      "mencionamos",
+      "mencionáis",
+      "mencionan"
+    ],
+    "denunciar": [
+      "denuncio",
+      "denuncias",
+      "denuncia",
+      "denunciamos",
+      "denunciáis",
+      "denuncian"
+    ],
+    "señalar": [
+      "señalo",
+      "señalas",
+      "señala",
+      "señalamos",
+      "señaláis",
+      "señalan"
+    ],
+    "depender": [
+      "dependo",
+      "dependes",
+      "depende",
+      "dependemos",
+      "dependéis",
+      "dependen"
+    ],
+    "deshacer": [
+      "deshago",
+      "deshaces",
+      "deshace",
+      "deshacemos",
+      "deshacéis",
+      "deshacen"
+    ],
+    "dominar": [
+      "domino",
+      "dominas",
+      "domina",
+      "dominamos",
+      "domináis",
+      "dominan"
+    ],
+    "concluir": [
+      "concluyo",
+      "concluyes",
+      "concluye",
+      "concluimos",
+      "concluís",
+      "concluyen"
+    ],
+    "aburrir": [
+      "aburro",
+      "aburres",
+      "aburre",
+      "aburrimos",
+      "aburrís",
+      "aburren"
+    ],
+    "leer": [
+      "leo",
+      "lees",
+      "lee",
+      "leemos",
+      "leéis",
+      "leen"
+    ],
+    "despedirse": [
+      "me despido",
+      "te despides",
+      "se despide",
+      "nos despedimos",
+      "os despedís",
+      "se despiden"
+    ],
+    "organizar": [
+      "organizo",
+      "organizas",
+      "organiza",
+      "organizamos",
+      "organizáis",
+      "organizan"
+    ],
+    "acompañar": [
+      "acompaño",
+      "acompañas",
+      "acompaña",
+      "acompañamos",
+      "acompañáis",
+      "acompañan"
+    ],
+    "debatir": [
+      "debato",
+      "debates",
+      "debate",
+      "debatimos",
+      "debatís",
+      "debaten"
+    ],
+    "deslizar": [
+      "deslizo",
+      "deslizas",
+      "desliza",
+      "deslizamos",
+      "deslizáis",
+      "deslizan"
+    ],
+    "sobrevenir": [
+      "sobrevengo",
+      "sobrevienes",
+      "sobreviene",
+      "sobrevenimos",
+      "sobrevenís",
+      "sobrevienen"
+    ],
+    "conseguir": [
+      "consigo",
+      "consigues",
+      "consigue",
+      "conseguimos",
+      "conseguís",
+      "consiguen"
+    ],
+    "reparar": [
+      "reparo",
+      "reparas",
+      "repara",
+      "reparamos",
+      "reparáis",
+      "reparan"
+    ],
+    "mentir": [
+      "miento",
+      "mientes",
+      "miente",
+      "mentimos",
+      "mentís",
+      "mienten"
+    ],
+    "temer": [
+      "temo",
+      "temes",
+      "teme",
+      "tememos",
+      "teméis",
+      "temen"
+    ],
+    "vender": [
+      "vendo",
+      "vendes",
+      "vende",
+      "vendemos",
+      "vendéis",
+      "venden"
+    ],
+    "morir": [
+      "muero",
+      "mueres",
+      "muere",
+      "morimos",
+      "morís",
+      "mueren"
+    ],
+    "soltar": [
+      "suelto",
+      "sueltas",
+      "suelta",
+      "soltamos",
+      "soltáis",
+      "sueltan"
+    ],
+    "quemar": [
+      "quemo",
+      "quemas",
+      "quema",
+      "quemamos",
+      "quemáis",
+      "queman"
+    ],
+    "requerir": [
+      "requiero",
+      "requieres",
+      "requiere",
+      "requerimos",
+      "requerís",
+      "requieren"
+    ],
+    "regatear": [
+      "regateo",
+      "regateas",
+      "regatea",
+      "regateamos",
+      "regateáis",
+      "regatean"
+    ],
+    "tener": [
+      "tengo",
+      "tienes",
+      "tiene",
+      "tenemos",
+      "tenéis",
+      "tienen"
+    ],
+    "rayar": [
+      "rayo",
+      "rayas",
+      "raya",
+      "rayamos",
+      "rayáis",
+      "rayan"
+    ],
+    "reaccionar": [
+      "reacciono",
+      "reaccionas",
+      "reacciona",
+      "reaccionamos",
+      "reaccionáis",
+      "reaccionan"
+    ],
+    "afeitarse": [
+      "me afeito",
+      "te afeitas",
+      "se afeita",
+      "nos afeitamos",
+      "os afeitáis",
+      "se afeitan"
+    ],
+    "soplar": [
+      "soplo",
+      "soplas",
+      "sopla",
+      "soplamos",
+      "sopláis",
+      "soplan"
+    ],
+    "cortar": [
+      "corto",
+      "cortas",
+      "corta",
+      "cortamos",
+      "cortáis",
+      "cortan"
+    ],
+    "conducir": [
+      "conduzco",
+      "conduces",
+      "conduce",
+      "conducimos",
+      "conducís",
+      "conducen"
+    ],
+    "soldar": [
+      "sueldo",
+      "sueldas",
+      "suelda",
+      "soldamos",
+      "soldáis",
+      "sueldan"
+    ],
+    "alabar": [
+      "alabo",
+      "alabas",
+      "alaba",
+      "alabamos",
+      "alabáis",
+      "alaban"
+    ],
+    "transitar": [
+      "transito",
+      "transitas",
+      "transita",
+      "transitamos",
+      "transitáis",
+      "transitan"
+    ],
+    "trasladar": [
+      "traslado",
+      "trasladas",
+      "traslada",
+      "trasladamos",
+      "trasladáis",
+      "trasladan"
+    ],
+    "guarecer": [
+      "guarezco",
+      "guareces",
+      "guarece",
+      "guarecemos",
+      "guarecéis",
+      "guarecen"
+    ],
+    "frenar": [
+      "freno",
+      "frenas",
+      "frena",
+      "frenamos",
+      "frenáis",
+      "frenan"
+    ],
+    "hornear": [
+      "horneo",
+      "horneas",
+      "hornea",
+      "horneamos",
+      "horneáis",
+      "hornean"
+    ],
+    "planchar": [
+      "plancho",
+      "planchas",
+      "plancha",
+      "planchamos",
+      "plancháis",
+      "planchan"
+    ],
+    "incluir": [
+      "incluyo",
+      "incluyes",
+      "incluye",
+      "incluimos",
+      "incluís",
+      "incluyen"
+    ],
+    "vedar": [
+      "vedo",
+      "vedas",
+      "veda",
+      "vedamos",
+      "vedáis",
+      "vedan"
+    ],
+    "gritar": [
+      "grito",
+      "gritas",
+      "grita",
+      "gritamos",
+      "gritáis",
+      "gritan"
+    ],
+    "coger": [
+      "cojo",
+      "coges",
+      "coge",
+      "cogemos",
+      "cogéis",
+      "cogen"
+    ],
+    "quebrar": [
+      "quiebro",
+      "quiebras",
+      "quiebra",
+      "quebramos",
+      "quebráis",
+      "quiebran"
+    ],
+    "sacar": [
+      "saco",
+      "sacas",
+      "saca",
+      "sacamos",
+      "sacáis",
+      "sacan"
+    ],
+    "pasar": [
+      "paso",
+      "pasas",
+      "pasa",
+      "pasamos",
+      "pasáis",
+      "pasan"
+    ],
+    "alquilar": [
+      "alquilo",
+      "alquilas",
+      "alquila",
+      "alquilamos",
+      "alquiláis",
+      "alquilan"
+    ],
+    "empujar": [
+      "empujo",
+      "empujas",
+      "empuja",
+      "empujamos",
+      "empujáis",
+      "empujan"
+    ],
+    "volver": [
+      "vuelvo",
+      "vuelves",
+      "vuelve",
+      "volvemos",
+      "volvéis",
+      "vuelven"
+    ],
+    "venir": [
+      "vengo",
+      "vienes",
+      "viene",
+      "venimos",
+      "venís",
+      "vienen"
+    ],
+    "presentir": [
+      "presiento",
+      "presientes",
+      "presiente",
+      "presentimos",
+      "presentís",
+      "presienten"
+    ],
+    "diferir": [
+      "difiero",
+      "difieres",
+      "difiere",
+      "diferimos",
+      "diferís",
+      "difieren"
+    ],
+    "aprehender": [
+      "aprehendo",
+      "aprehendes",
+      "aprehende",
+      "aprehendemos",
+      "aprehendéis",
+      "aprehenden"
+    ],
+    "plantar": [
+      "planto",
+      "plantas",
+      "planta",
+      "plantamos",
+      "plantáis",
+      "plantan"
+    ],
+    "gozar": [
+      "gozo",
+      "gozas",
+      "goza",
+      "gozamos",
+      "gozáis",
+      "gozan"
+    ],
+    "helar": [
+      "hielo",
+      "hielas",
+      "hiela",
+      "helamos",
+      "heláis",
+      "hielan"
+    ],
+    "palidecer": [
+      "palidezco",
+      "palideces",
+      "palidece",
+      "palidecemos",
+      "palidecéis",
+      "palidecen"
+    ],
+    "manipular": [
+      "manipulo",
+      "manipulas",
+      "manipula",
+      "manipulamos",
+      "manipuláis",
+      "manipulan"
+    ],
+    "estar": [
+      "estoy",
+      "estás",
+      "está",
+      "estamos",
+      "estáis",
+      "están"
+    ],
+    "proponer": [
+      "propongo",
+      "propones",
+      "propone",
+      "proponemos",
+      "proponéis",
+      "proponen"
+    ],
+    "tatuar": [
+      "tatuo",
+      "tatuas",
+      "tatua",
+      "tatuamos",
+      "tatuáis",
+      "tatuan"
+    ],
+    "preguntar": [
+      "pregunto",
+      "preguntas",
+      "pregunta",
+      "preguntamos",
+      "preguntáis",
+      "preguntan"
+    ],
+    "poblar": [
+      "poblo",
+      "poblas",
+      "pobla",
+      "poblamos",
+      "pobláis",
+      "poblan"
+    ],
+    "examinar": [
+      "examino",
+      "examinas",
+      "examina",
+      "examinamos",
+      "examináis",
+      "examinan"
+    ],
+    "atar": [
+      "ato",
+      "atas",
+      "ata",
+      "atamos",
+      "atáis",
+      "atan"
+    ],
+    "embarazar": [
+      "embarazo",
+      "embarazas",
+      "embaraza",
+      "embarazamos",
+      "embarazáis",
+      "embarazan"
+    ],
+    "considerar": [
+      "considero",
+      "consideras",
+      "considera",
+      "consideramos",
+      "consideráis",
+      "consideran"
+    ],
+    "oscilar": [
+      "oscilo",
+      "oscilas",
+      "oscila",
+      "oscilamos",
+      "osciláis",
+      "oscilan"
+    ],
+    "redactar": [
+      "redacto",
+      "redactas",
+      "redacta",
+      "redactamos",
+      "redactáis",
+      "redactan"
+    ],
+    "construir": [
+      "construyo",
+      "construyes",
+      "construye",
+      "construimos",
+      "construís",
+      "construyen"
+    ],
+    "reaparecer": [
+      "reaparezco",
+      "reapareces",
+      "reaparece",
+      "reaparecemos",
+      "reaparecéis",
+      "reaparecen"
+    ],
+    "relucir": [
+      "reluzco",
+      "reluces",
+      "reluce",
+      "relucimos",
+      "relucís",
+      "relucen"
+    ],
+    "disentir": [
+      "disiento",
+      "disientes",
+      "disiente",
+      "disentimos",
+      "disentís",
+      "disienten"
+    ],
+    "abstraer": [
+      "abstraigo",
+      "abstraes",
+      "abstrae",
+      "abstraemos",
+      "abstraéis",
+      "abstraen"
+    ],
+    "picar": [
+      "pico",
+      "picas",
+      "pica",
+      "picamos",
+      "picáis",
+      "pican"
+    ],
+    "rendir": [
+      "rindo",
+      "rindes",
+      "rinde",
+      "rendimos",
+      "rendís",
+      "rinden"
+    ],
+    "resolver": [
+      "resuelvo",
+      "resuelves",
+      "resuelve",
+      "resolvemos",
+      "resolvéis",
+      "resuelven"
+    ],
+    "molestar": [
+      "molesto",
+      "molestas",
+      "molesta",
+      "molestamos",
+      "molestáis",
+      "molestan"
+    ],
+    "estrenar": [
+      "estreno",
+      "estrenas",
+      "estrena",
+      "estrenamos",
+      "estrenáis",
+      "estrenan"
+    ],
+    "contagiar": [
+      "contagio",
+      "contagias",
+      "contagia",
+      "contagiamos",
+      "contagiáis",
+      "contagian"
+    ],
+    "nadar": [
+      "nado",
+      "nadas",
+      "nada",
+      "nadamos",
+      "nadáis",
+      "nadan"
+    ],
+    "combatir": [
+      "combato",
+      "combates",
+      "combate",
+      "combatimos",
+      "combatís",
+      "combaten"
+    ],
+    "distribuir": [
+      "distribuyo",
+      "distribuyes",
+      "distribuye",
+      "distribuimos",
+      "distribuís",
+      "distribuyen"
+    ],
+    "titubear": [
+      "titubeo",
+      "titubeas",
+      "titubea",
+      "titubeamos",
+      "titubeáis",
+      "titubean"
+    ],
+    "deducir": [
+      "deduzco",
+      "deduces",
+      "deduce",
+      "deducimos",
+      "deducís",
+      "deducen"
+    ],
+    "localizar": [
+      "localizo",
+      "localizas",
+      "localiza",
+      "localizamos",
+      "localizáis",
+      "localizan"
+    ],
+    "comer": [
+      "como",
+      "comes",
+      "come",
+      "comemos",
+      "coméis",
+      "comen"
+    ],
+    "sentarse": [
+      "me siento",
+      "te sientas",
+      "se sienta",
+      "nos sentamos",
+      "os sentáis",
+      "se sientan"
+    ],
+    "garantizar": [
+      "garantizo",
+      "garantizas",
+      "garantiza",
+      "garantizamos",
+      "garantizáis",
+      "garantizan"
+    ],
+    "amar": [
+      "amo",
+      "amas",
+      "ama",
+      "amamos",
+      "amáis",
+      "aman"
+    ],
+    "cocinar": [
+      "cocino",
+      "cocinas",
+      "cocina",
+      "cocinamos",
+      "cocináis",
+      "cocinan"
+    ],
+    "relajarse": [
+      "me relajo",
+      "te relajas",
+      "se relaja",
+      "nos relajamos",
+      "os relajáis",
+      "se relajan"
+    ],
+    "transferir": [
+      "transfiero",
+      "transfieres",
+      "transfiere",
+      "transferimos",
+      "transferís",
+      "transfieren"
+    ],
+    "hender": [
+      "hiendo",
+      "hiendes",
+      "hiende",
+      "hendemos",
+      "hendéis",
+      "hienden"
+    ],
+    "fingir": [
+      "finjo",
+      "finges",
+      "finge",
+      "fingimos",
+      "fingís",
+      "fingen"
+    ],
+    "entrevistar": [
+      "entrevisto",
+      "entrevistas",
+      "entrevista",
+      "entrevistamos",
+      "entrevistáis",
+      "entrevistan"
+    ],
+    "discutir": [
+      "discuto",
+      "discutes",
+      "discute",
+      "discutimos",
+      "discutís",
+      "discuten"
+    ],
+    "registrar": [
+      "registro",
+      "registras",
+      "registra",
+      "registramos",
+      "registráis",
+      "registran"
+    ],
+    "amanecer": [
+      "amanezco",
+      "amaneces",
+      "amanece",
+      "amanecemos",
+      "amanecéis",
+      "amanecen"
+    ],
+    "agrupar": [
+      "agrupo",
+      "agrupas",
+      "agrupa",
+      "agrupamos",
+      "agrupáis",
+      "agrupan"
+    ],
+    "contradecir": [
+      "digo",
+      "dices",
+      "dice",
+      "decimos",
+      "decís",
+      "dicen"
+    ],
+    "escuchar": [
+      "escucho",
+      "escuchas",
+      "escucha",
+      "escuchamos",
+      "escucháis",
+      "escuchan"
+    ],
+    "florecer": [
+      "florezco",
+      "floreces",
+      "florece",
+      "florecemos",
+      "florecéis",
+      "florecen"
+    ],
+    "especializar": [
+      "especializo",
+      "especializas",
+      "especializa",
+      "especializamos",
+      "especializáis",
+      "especializan"
+    ],
+    "maулlar": [
+      "maúllo",
+      "maúllas",
+      "maúlla",
+      "maullamos",
+      "maulláis",
+      "maúllan"
+    ],
+    "encerrar": [
+      "encierro",
+      "encierras",
+      "encierra",
+      "encerramos",
+      "encerráis",
+      "encierran"
+    ],
+    "retraer": [
+      "retrtraigo",
+      "retrtraes",
+      "retrtrae",
+      "retrtraemos",
+      "retrtraéis",
+      "retrtraen"
+    ],
+    "suceder": [
+      "sucedo",
+      "sucedes",
+      "sucede",
+      "sucedemos",
+      "sucedéis",
+      "suceden"
+    ],
+    "navegar": [
+      "navego",
+      "navegas",
+      "navega",
+      "navegamos",
+      "navegáis",
+      "navegan"
+    ],
+    "destruir": [
+      "destruyo",
+      "destruyes",
+      "destruye",
+      "destruimos",
+      "destruís",
+      "destruyen"
+    ],
+    "entristecer": [
+      "entristezco",
+      "entristeces",
+      "entristece",
+      "entristecemos",
+      "entristecéis",
+      "entristecen"
+    ],
+    "celebrar": [
+      "celebro",
+      "celebras",
+      "celebra",
+      "celebramos",
+      "celebráis",
+      "celebran"
+    ],
+    "tentar": [
+      "tiento",
+      "tientas",
+      "tienta",
+      "tentamos",
+      "tentáis",
+      "tientan"
+    ],
+    "asentir": [
+      "asiento",
+      "asientes",
+      "asiente",
+      "asentimos",
+      "asentís",
+      "asienten"
+    ],
+    "agitar": [
+      "agito",
+      "agitas",
+      "agita",
+      "agitamos",
+      "agitáis",
+      "agitan"
+    ],
+    "desterrar": [
+      "destierro",
+      "destierras",
+      "destierra",
+      "desterramos",
+      "desterráis",
+      "destierran"
+    ],
+    "recomponer": [
+      "recompongo",
+      "recompones",
+      "recompone",
+      "recomponemos",
+      "recomponéis",
+      "recomponen"
+    ],
+    "cambiar": [
+      "cambio",
+      "cambias",
+      "cambia",
+      "cambiamos",
+      "cambiáis",
+      "cambian"
+    ],
+    "imaginar": [
+      "imagino",
+      "imaginas",
+      "imagina",
+      "imaginamos",
+      "imagináis",
+      "imaginan"
+    ],
+    "saborear": [
+      "saboreo",
+      "saboreas",
+      "saborea",
+      "saboreamos",
+      "saboreáis",
+      "saborean"
+    ],
+    "repartir": [
+      "reparto",
+      "repartes",
+      "reparte",
+      "repartimos",
+      "repartís",
+      "reparten"
+    ],
+    "almorzar": [
+      "almuerzo",
+      "almuerzas",
+      "almuerza",
+      "almorzamos",
+      "almorzáis",
+      "almuerzan"
+    ],
+    "costar": [
+      "cuesto",
+      "cuestas",
+      "cuesta",
+      "costamos",
+      "costáis",
+      "cuestan"
+    ],
+    "quejarse": [
+      "me quejo",
+      "te quejas",
+      "se queja",
+      "nos quejamos",
+      "os quejáis",
+      "se quejan"
+    ],
+    "abastecer": [
+      "abastezco",
+      "abasteces",
+      "abastece",
+      "abastecemos",
+      "abastecéis",
+      "abastecen"
+    ],
+    "exigir": [
+      "exijo",
+      "exiges",
+      "exige",
+      "exigimos",
+      "exigís",
+      "exigen"
+    ],
+    "confirmar": [
+      "confirmo",
+      "confirmas",
+      "confirma",
+      "confirmamos",
+      "confirmáis",
+      "confirman"
+    ],
+    "chocar": [
+      "choco",
+      "chocas",
+      "choca",
+      "chocamos",
+      "chocáis",
+      "chocan"
+    ],
+    "despedir": [
+      "despido",
+      "despides",
+      "despide",
+      "despedimos",
+      "despedís",
+      "despiden"
+    ],
+    "flotar": [
+      "floto",
+      "flotas",
+      "flota",
+      "flotamos",
+      "flotáis",
+      "flotan"
+    ],
+    "verter": [
+      "vierto",
+      "viertes",
+      "vierte",
+      "vertemos",
+      "vertéis",
+      "vierten"
+    ],
+    "ejercer": [
+      "ejerzo",
+      "ejerces",
+      "ejerce",
+      "ejercemos",
+      "ejercéis",
+      "ejercen"
+    ],
+    "reunir": [
+      "reúno",
+      "reúnes",
+      "reúne",
+      "reunimos",
+      "reunís",
+      "reúnen"
+    ],
+    "exportar": [
+      "exporto",
+      "exportas",
+      "exporta",
+      "exportamos",
+      "exportáis",
+      "exportan"
+    ],
+    "pecar": [
+      "peco",
+      "pecas",
+      "peca",
+      "pecamos",
+      "pecáis",
+      "pecan"
+    ],
+    "tragar": [
+      "trago",
+      "tragas",
+      "traga",
+      "tragamos",
+      "tragáis",
+      "tragan"
+    ],
+    "votar": [
+      "voto",
+      "votas",
+      "vota",
+      "votamos",
+      "votáis",
+      "votan"
+    ],
+    "rodar": [
+      "ruedo",
+      "ruedas",
+      "rueda",
+      "rodamos",
+      "rodáis",
+      "ruedan"
+    ],
+    "cobrar": [
+      "cobro",
+      "cobras",
+      "cobra",
+      "cobramos",
+      "cobráis",
+      "cobran"
+    ],
+    "diseñar": [
+      "diseño",
+      "diseñas",
+      "diseña",
+      "diseñamos",
+      "diseñáis",
+      "diseñan"
+    ],
+    "justificar": [
+      "justifico",
+      "justificas",
+      "justifica",
+      "justificamos",
+      "justificáis",
+      "justifican"
+    ],
+    "sonar": [
+      "sueno",
+      "suenas",
+      "suena",
+      "sonamos",
+      "sonáis",
+      "suenan"
+    ],
+    "correr": [
+      "corro",
+      "corres",
+      "corre",
+      "corremos",
+      "corréis",
+      "corren"
+    ],
+    "facilitar": [
+      "facilito",
+      "facilitas",
+      "facilita",
+      "facilitamos",
+      "facilitáis",
+      "facilitan"
+    ],
+    "pertenecer": [
+      "pertenezco",
+      "perteneces",
+      "pertenece",
+      "pertenecemos",
+      "pertenecéis",
+      "pertenecen"
+    ],
+    "descubrir": [
+      "descubro",
+      "descubres",
+      "descubre",
+      "descubrimos",
+      "descubrís",
+      "descubren"
+    ],
+    "tumbar": [
+      "tumbo",
+      "tumbas",
+      "tumba",
+      "tumbamos",
+      "tumbáis",
+      "tumban"
+    ],
+    "andar": [
+      "ando",
+      "andas",
+      "anda",
+      "andamos",
+      "andáis",
+      "andan"
+    ],
+    "vencer": [
+      "venzo",
+      "vences",
+      "vence",
+      "vencemos",
+      "vencéis",
+      "vencen"
+    ],
+    "jalar": [
+      "jalo",
+      "jalas",
+      "jala",
+      "jalamos",
+      "jaláis",
+      "jalan"
+    ],
+    "bautizar": [
+      "bautizo",
+      "bautizas",
+      "bautiza",
+      "bautizamos",
+      "bautizáis",
+      "bautizan"
+    ],
+    "aumentar": [
+      "aumento",
+      "aumentas",
+      "aumenta",
+      "aumentamos",
+      "aumentáis",
+      "aumentan"
+    ],
+    "agarrar": [
+      "agarro",
+      "agarras",
+      "agarra",
+      "agarramos",
+      "agarráis",
+      "agarran"
+    ],
+    "impulsar": [
+      "impulso",
+      "impulsas",
+      "impulsa",
+      "impulsamos",
+      "impulsáis",
+      "impulsan"
+    ],
+    "desear": [
+      "deseo",
+      "deseas",
+      "desea",
+      "deseamos",
+      "deseáis",
+      "desean"
+    ],
+    "expedir": [
+      "expido",
+      "expides",
+      "expide",
+      "expedimos",
+      "expedís",
+      "expiden"
+    ],
+    "inferir": [
+      "infiero",
+      "infieres",
+      "infiere",
+      "inferimos",
+      "inferís",
+      "infieren"
+    ],
+    "editar": [
+      "edito",
+      "editas",
+      "edita",
+      "editamos",
+      "editáis",
+      "editan"
+    ],
+    "fumar": [
+      "fumo",
+      "fumas",
+      "fuma",
+      "fumamos",
+      "fumáis",
+      "fuman"
+    ],
+    "sonreír": [
+      "sonrío",
+      "sonríes",
+      "sonríe",
+      "sonreímos",
+      "sonreís",
+      "sonríen"
+    ],
+    "besar": [
+      "beso",
+      "besas",
+      "besa",
+      "besamos",
+      "besáis",
+      "besan"
+    ],
+    "despertar": [
+      "despierto",
+      "despiertas",
+      "despierta",
+      "despertamos",
+      "despertáis",
+      "despiertan"
+    ],
+    "planificar": [
+      "planifico",
+      "planificas",
+      "planifica",
+      "planificamos",
+      "planificáis",
+      "planifican"
+    ],
+    "batir": [
+      "bato",
+      "bates",
+      "bate",
+      "batimos",
+      "batís",
+      "baten"
+    ],
+    "urbanizar": [
+      "urbanizo",
+      "urbanizas",
+      "urbaniza",
+      "urbanizamos",
+      "urbanizáis",
+      "urbanizan"
+    ],
+    "firmar": [
+      "firmo",
+      "firmas",
+      "firma",
+      "firmamos",
+      "firmáis",
+      "firman"
+    ],
+    "ocupar": [
+      "ocupo",
+      "ocupas",
+      "ocupa",
+      "ocupamos",
+      "ocupáis",
+      "ocupan"
+    ],
+    "jurar": [
+      "juro",
+      "juras",
+      "jura",
+      "juramos",
+      "juráis",
+      "juran"
+    ],
+    "revisar": [
+      "reviso",
+      "revisas",
+      "revisa",
+      "revisamos",
+      "revisáis",
+      "revisan"
+    ],
+    "lavarse": [
+      "me lavo",
+      "te lavas",
+      "se lava",
+      "nos lavamos",
+      "os laváis",
+      "se lavan"
+    ],
+    "conservar": [
+      "conservo",
+      "conservas",
+      "conserva",
+      "conservamos",
+      "conserváis",
+      "conservan"
+    ],
+    "escalar": [
+      "escalo",
+      "escalas",
+      "escala",
+      "escalamos",
+      "escaláis",
+      "escalan"
+    ],
+    "complacer": [
+      "complazco",
+      "complaces",
+      "complace",
+      "complacemos",
+      "complacéis",
+      "complacen"
+    ],
+    "saltar": [
+      "salto",
+      "saltas",
+      "salta",
+      "saltamos",
+      "saltáis",
+      "saltan"
+    ],
+    "lograr": [
+      "logro",
+      "logras",
+      "logra",
+      "logramos",
+      "lográis",
+      "logran"
+    ],
+    "dar": [
+      "doy",
+      "das",
+      "da",
+      "damos",
+      "dais",
+      "dan"
+    ],
+    "fraccionar": [
+      "fracciono",
+      "fraccionas",
+      "fracciona",
+      "fraccionamos",
+      "fraccionáis",
+      "fraccionan"
+    ],
+    "contribuir": [
+      "contribuyo",
+      "contribuyes",
+      "contribuye",
+      "contribuimos",
+      "contribuís",
+      "contribuyen"
+    ],
+    "asegurar": [
+      "aseguro",
+      "aseguras",
+      "asegura",
+      "aseguramos",
+      "aseguráis",
+      "aseguran"
+    ],
+    "imprimir": [
+      "imprimo",
+      "imprimes",
+      "imprime",
+      "imprimimos",
+      "imprimís",
+      "imprimen"
+    ],
+    "producir": [
+      "produzco",
+      "produces",
+      "produce",
+      "producimos",
+      "producís",
+      "producen"
+    ],
+    "ampliar": [
+      "amplío",
+      "amplías",
+      "amplía",
+      "ampliamos",
+      "ampliáis",
+      "amplían"
+    ],
+    "llevar": [
+      "llevo",
+      "llevas",
+      "lleva",
+      "llevamos",
+      "lleváis",
+      "llevan"
+    ],
+    "efectuar": [
+      "efectúo",
+      "efectúas",
+      "efectúa",
+      "efectuamos",
+      "efectuáis",
+      "efectúan"
+    ],
+    "engrandecer": [
+      "engrandezco",
+      "engrandeces",
+      "engrandece",
+      "engrandecemos",
+      "engrandecéis",
+      "engrandecen"
+    ],
+    "juntar": [
+      "junto",
+      "juntas",
+      "junta",
+      "juntamos",
+      "juntáis",
+      "juntan"
+    ],
+    "tratar": [
+      "trato",
+      "tratas",
+      "trata",
+      "tratamos",
+      "tratáis",
+      "tratan"
+    ],
+    "admitir": [
+      "admito",
+      "admites",
+      "admite",
+      "admitimos",
+      "admitís",
+      "admiten"
+    ],
+    "mandar": [
+      "mando",
+      "mandas",
+      "manda",
+      "mandamos",
+      "mandáis",
+      "mandan"
+    ],
+    "comprobar": [
+      "compruebo",
+      "compruebas",
+      "comprueba",
+      "comprobamos",
+      "comprobáis",
+      "comprueban"
+    ],
+    "determinar": [
+      "determino",
+      "determinas",
+      "determina",
+      "determinamos",
+      "determináis",
+      "determinan"
+    ],
+    "aventurar": [
+      "aventuro",
+      "aventuras",
+      "aventura",
+      "aventuramos",
+      "aventuráis",
+      "aventuran"
+    ],
+    "zanjar": [
+      "zanjo",
+      "zanjas",
+      "zanja",
+      "zanjamos",
+      "zanjáis",
+      "zanjan"
+    ],
+    "envejecer": [
+      "envejezco",
+      "envejeces",
+      "envejece",
+      "envejecemos",
+      "envejecéis",
+      "envejecen"
+    ],
+    "alumbrar": [
+      "alumbro",
+      "alumbras",
+      "alumbra",
+      "alumbramos",
+      "alumbráis",
+      "alumbran"
+    ],
+    "calmar": [
+      "calmo",
+      "calmas",
+      "calma",
+      "calmamos",
+      "calmáis",
+      "calman"
+    ],
+    "acontecer": [
+      "acontezco",
+      "aconteces",
+      "acontece",
+      "acontecemos",
+      "acontecéis",
+      "acontecen"
+    ],
+    "herir": [
+      "hiero",
+      "hieres",
+      "hiere",
+      "herimos",
+      "herís",
+      "hieren"
+    ],
+    "encoger": [
+      "encojo",
+      "encoges",
+      "encoge",
+      "encogemos",
+      "encogéis",
+      "encogen"
+    ],
+    "rejuvenecer": [
+      "rejuvenezco",
+      "rejuveneces",
+      "rejuvenece",
+      "rejuvenecemos",
+      "rejuvenecéis",
+      "rejuvenecen"
+    ],
+    "tardar": [
+      "tardo",
+      "tardas",
+      "tarda",
+      "tardamos",
+      "tardáis",
+      "tardan"
+    ],
+    "charlar": [
+      "charlo",
+      "charlas",
+      "charla",
+      "charlamos",
+      "charláis",
+      "charlan"
+    ],
+    "copiar": [
+      "copio",
+      "copias",
+      "copia",
+      "copiamos",
+      "copiáis",
+      "copian"
+    ],
+    "necesitar": [
+      "necesito",
+      "necesitas",
+      "necesita",
+      "necesitamos",
+      "necesitáis",
+      "necesitan"
+    ],
+    "rezar": [
+      "rezo",
+      "rezas",
+      "reza",
+      "rezamos",
+      "rezáis",
+      "rezan"
+    ],
+    "divorciarse": [
+      "me divorcio",
+      "te divorcias",
+      "se divorcia",
+      "nos divorciamos",
+      "os divorciáis",
+      "se divorcian"
+    ],
+    "configurar": [
+      "configuro",
+      "configuras",
+      "configura",
+      "configuramos",
+      "configuráis",
+      "configuran"
+    ],
+    "destacar": [
+      "destaco",
+      "destacas",
+      "destaca",
+      "destacamos",
+      "destacáis",
+      "destacan"
+    ],
+    "salar": [
+      "salo",
+      "salas",
+      "sala",
+      "salamos",
+      "saláis",
+      "salan"
+    ],
+    "truncar": [
+      "trunco",
+      "truncas",
+      "trunca",
+      "truncamos",
+      "truncáis",
+      "truncan"
+    ],
+    "restablecer": [
+      "restablezco",
+      "restableces",
+      "restablece",
+      "restablecemos",
+      "restablecéis",
+      "restablecen"
+    ],
+    "renovar": [
+      "renuevo",
+      "renuevas",
+      "renueva",
+      "renovamos",
+      "renováis",
+      "renuevan"
+    ],
+    "enriquecer": [
+      "enriquezco",
+      "enriqueces",
+      "enriquece",
+      "enriquecemos",
+      "enriquecéis",
+      "enriquecen"
+    ],
+    "advertir": [
+      "advierto",
+      "adviertes",
+      "advierte",
+      "advertimos",
+      "advertís",
+      "advierten"
+    ],
+    "licuar": [
+      "licúo",
+      "licúas",
+      "licúa",
+      "licuamos",
+      "licuáis",
+      "licúan"
+    ],
+    "meter": [
+      "meto",
+      "metes",
+      "mete",
+      "metemos",
+      "metéis",
+      "meten"
+    ],
+    "cenar": [
+      "ceno",
+      "cenas",
+      "cena",
+      "cenamos",
+      "cenáis",
+      "cenan"
+    ],
+    "brincar": [
+      "brinco",
+      "brincas",
+      "brinca",
+      "brincamos",
+      "brincáis",
+      "brincan"
+    ],
+    "progresar": [
+      "progreso",
+      "prograсas",
+      "progresa",
+      "progresamos",
+      "progresáis",
+      "progresan"
+    ],
+    "entretener": [
+      "entretengo",
+      "entretienes",
+      "entretiene",
+      "entretenemos",
+      "entretenéis",
+      "entretienen"
+    ],
+    "divulgar": [
+      "divulgo",
+      "divulgas",
+      "divulga",
+      "divulgamos",
+      "divulgáis",
+      "divulgan"
+    ],
+    "resonar": [
+      "resueno",
+      "resuenas",
+      "resuena",
+      "resonamos",
+      "resonáis",
+      "resuenan"
+    ],
+    "sanar": [
+      "sano",
+      "sanas",
+      "sana",
+      "sanamos",
+      "sanáis",
+      "sanan"
+    ],
+    "crear": [
+      "creo",
+      "creas",
+      "crea",
+      "creamos",
+      "creáis",
+      "crean"
+    ],
+    "saber": [
+      "sé",
+      "sabes",
+      "sabe",
+      "sabemos",
+      "sabéis",
+      "saben"
+    ],
+    "obedecer": [
+      "obedezco",
+      "obedeces",
+      "obedece",
+      "obedecemos",
+      "obedecéis",
+      "obedecen"
+    ],
+    "permanecer": [
+      "permanezco",
+      "permaneces",
+      "permanece",
+      "permanecemos",
+      "permanecéis",
+      "permanecen"
+    ],
+    "revolver": [
+      "revuelvo",
+      "revuelves",
+      "revuelve",
+      "revolvemos",
+      "revolvéis",
+      "revuelven"
+    ],
+    "llorar": [
+      "lloro",
+      "lloras",
+      "llora",
+      "lloramos",
+      "lloráis",
+      "lloran"
+    ],
+    "absorber": [
+      "absorbo",
+      "absorbes",
+      "absorbe",
+      "absorbemos",
+      "absorbéis",
+      "absorben"
+    ],
+    "quedar": [
+      "quedo",
+      "quedas",
+      "queda",
+      "quedamos",
+      "quedáis",
+      "quedan"
+    ],
+    "bajar": [
+      "bajo",
+      "bajas",
+      "baja",
+      "bajamos",
+      "bajáis",
+      "bajan"
+    ],
+    "perseguir": [
+      "persigo",
+      "persigues",
+      "persigue",
+      "perseguimos",
+      "perseguís",
+      "persiguen"
+    ],
+    "poner": [
+      "pongo",
+      "pones",
+      "pone",
+      "ponemos",
+      "ponéis",
+      "ponen"
+    ],
+    "reñir": [
+      "riño",
+      "riñes",
+      "riñe",
+      "reñimos",
+      "reñís",
+      "riñen"
+    ],
+    "fluir": [
+      "fluyo",
+      "fluyes",
+      "fluye",
+      "fluimos",
+      "fluís",
+      "fluyen"
+    ],
+    "poder": [
+      "puedo",
+      "puedes",
+      "puede",
+      "podemos",
+      "podéis",
+      "pueden"
+    ],
+    "fracasar": [
+      "fracaso",
+      "fracasas",
+      "fracasa",
+      "fracasamos",
+      "fracasáis",
+      "fracasan"
+    ],
+    "crecer": [
+      "crezco",
+      "creces",
+      "crece",
+      "crecemos",
+      "crecéis",
+      "crecen"
+    ],
+    "invitar": [
+      "invito",
+      "invitas",
+      "invita",
+      "invitamos",
+      "invitáis",
+      "invitan"
+    ],
+    "estrechar": [
+      "estrecho",
+      "estrechas",
+      "estrecha",
+      "estrechamos",
+      "estrecháis",
+      "estrechan"
+    ],
+    "deber": [
+      "debo",
+      "debes",
+      "debe",
+      "debemos",
+      "debéis",
+      "deben"
+    ],
+    "adolecer": [
+      "adolezco",
+      "adoleces",
+      "adolece",
+      "adolecemos",
+      "adolecéis",
+      "adolecen"
+    ],
+    "rehacer": [
+      "rehago",
+      "rehaces",
+      "rehace",
+      "rehacemos",
+      "rehacéis",
+      "rehacen"
+    ],
+    "plogar": [
+      "pliego",
+      "pliegas",
+      "pliega",
+      "plegamos",
+      "plegáis",
+      "pliegan"
+    ],
+    "pisar": [
+      "piso",
+      "pisas",
+      "pisa",
+      "pisamos",
+      "pisáis",
+      "pisan"
+    ],
+    "compartir": [
+      "comparto",
+      "compartes",
+      "comparte",
+      "compartimos",
+      "compartís",
+      "comparten"
+    ],
+    "encantar": [
+      "encanto",
+      "encantas",
+      "encanta",
+      "encantamos",
+      "encantáis",
+      "encantan"
+    ],
+    "generar": [
+      "genero",
+      "generas",
+      "genera",
+      "generamos",
+      "generáis",
+      "generan"
+    ],
+    "tejer": [
+      "tejo",
+      "tejes",
+      "teje",
+      "tejemos",
+      "tejéis",
+      "tejen"
+    ],
+    "sorprender": [
+      "sorprendo",
+      "sorprendes",
+      "sorprende",
+      "sorprendemos",
+      "sorprendéis",
+      "sorprenden"
+    ],
+    "adivinar": [
+      "adivino",
+      "adivinas",
+      "adivina",
+      "adivinamos",
+      "adivináis",
+      "adivinan"
+    ],
+    "salpicar": [
+      "salpico",
+      "salpicas",
+      "salpica",
+      "salpicamos",
+      "salpicáis",
+      "salpican"
+    ],
+    "identificar": [
+      "identifico",
+      "identificas",
+      "identifica",
+      "identificamos",
+      "identificáis",
+      "identifican"
+    ],
+    "zurcir": [
+      "zurzo",
+      "zurces",
+      "zurce",
+      "zurcimos",
+      "zurcís",
+      "zurcen"
+    ],
+    "conferir": [
+      "confiero",
+      "confieres",
+      "confiere",
+      "conferimos",
+      "conferís",
+      "confieren"
+    ],
+    "zozobrar": [
+      "zozobro",
+      "zozobras",
+      "zozobra",
+      "zozobramos",
+      "zozobráis",
+      "zozobran"
+    ],
+    "colgar": [
+      "cuelgo",
+      "cuelgas",
+      "cuelga",
+      "colgamos",
+      "colgáis",
+      "cuelgan"
+    ],
+    "extinguir": [
+      "extingo",
+      "extingues",
+      "extingue",
+      "extinguimos",
+      "extinguís",
+      "extinguen"
+    ],
+    "multiplicar": [
+      "multiplico",
+      "multiplicas",
+      "multiplica",
+      "multiplicamos",
+      "multiplicáis",
+      "multiplican"
+    ],
+    "cantar": [
+      "canto",
+      "cantas",
+      "canta",
+      "cantamos",
+      "cantáis",
+      "cantan"
+    ],
+    "totalizar": [
+      "totalizo",
+      "totalizas",
+      "totaliza",
+      "totalizamos",
+      "totalizáis",
+      "totalizan"
+    ],
+    "pedir": [
+      "pido",
+      "pides",
+      "pide",
+      "pedimos",
+      "pedís",
+      "piden"
+    ],
+    "beber": [
+      "bebo",
+      "bebes",
+      "bebe",
+      "bebemos",
+      "bebéis",
+      "beben"
+    ],
+    "corregir": [
+      "corrijo",
+      "corriges",
+      "corrige",
+      "corregimos",
+      "corregís",
+      "corrigen"
+    ],
+    "faltar": [
+      "falto",
+      "faltas",
+      "falta",
+      "faltamos",
+      "faltáis",
+      "faltan"
+    ],
+    "ejecutar": [
+      "ejecuto",
+      "ejecutas",
+      "ejecuta",
+      "ejecutamos",
+      "ejecutáis",
+      "ejecutan"
+    ],
+    "apreciar": [
+      "aprecio",
+      "aprecias",
+      "aprecia",
+      "apreciamos",
+      "apreciáis",
+      "aprecian"
+    ],
+    "anunciar": [
+      "anuncio",
+      "anuncias",
+      "anuncia",
+      "anunciamos",
+      "anunciáis",
+      "anuncian"
+    ],
+    "recibir": [
+      "recibo",
+      "recibes",
+      "recibe",
+      "recibimos",
+      "recibís",
+      "reciben"
+    ],
+    "levantar": [
+      "levanto",
+      "levantas",
+      "levanta",
+      "levantamos",
+      "levantáis",
+      "levantan"
+    ],
+    "iniciar": [
+      "inicio",
+      "inicias",
+      "inicia",
+      "iniciamos",
+      "iniciáis",
+      "inician"
+    ],
+    "postear": [
+      "posteo",
+      "posteas",
+      "postea",
+      "posteamos",
+      "posteáis",
+      "postean"
+    ],
+    "vagar": [
+      "vago",
+      "vagas",
+      "vaga",
+      "vagamos",
+      "vagáis",
+      "vagan"
+    ],
+    "notar": [
+      "noto",
+      "notas",
+      "nota",
+      "notamos",
+      "notáis",
+      "notan"
+    ],
+    "aceptar": [
+      "acepto",
+      "aceptas",
+      "acepta",
+      "aceptamos",
+      "aceptáis",
+      "aceptan"
+    ],
+    "freír": [
+      "frío",
+      "fríes",
+      "fríe",
+      "freímos",
+      "freís",
+      "fríen"
+    ],
+    "ceñir": [
+      "ciño",
+      "ciñes",
+      "ciñe",
+      "ceñimos",
+      "ceñís",
+      "ciñen"
+    ],
+    "disminuir": [
+      "disminuyo",
+      "disminuyes",
+      "disminuye",
+      "disminuimos",
+      "disminuís",
+      "disminuyen"
+    ],
+    "repasar": [
+      "repaso",
+      "repasas",
+      "repasa",
+      "repasamos",
+      "repasáis",
+      "repasan"
+    ],
+    "relacionar": [
+      "relaciono",
+      "relacionas",
+      "relaciona",
+      "relacionamos",
+      "relacionáis",
+      "relacionan"
+    ],
+    "extraer": [
+      "extrtraigo",
+      "extrtraes",
+      "extrtrae",
+      "extrtraemos",
+      "extrtraéis",
+      "extrtraen"
+    ],
+    "acostarse": [
+      "me acuesto",
+      "te acuestas",
+      "se acuesta",
+      "nos acostamos",
+      "os acostáis",
+      "se acuestan"
+    ],
+    "validar": [
+      "valido",
+      "validas",
+      "valida",
+      "validamos",
+      "validáis",
+      "validan"
+    ],
+    "secar": [
+      "seco",
+      "secas",
+      "seca",
+      "secamos",
+      "secáis",
+      "secan"
+    ],
+    "asistir": [
+      "asisto",
+      "asistes",
+      "asiste",
+      "asistimos",
+      "asistís",
+      "asisten"
+    ],
+    "reírse": [
+      "me río",
+      "te ríes",
+      "se ríe",
+      "nos reímos",
+      "os reís",
+      "se ríen"
+    ],
+    "regular": [
+      "regulo",
+      "regulas",
+      "regula",
+      "regulamos",
+      "reguláis",
+      "regulan"
+    ],
+    "atardecer": [
+      "atardezco",
+      "atardeces",
+      "atardece",
+      "atardecemos",
+      "atardecéis",
+      "atardecen"
+    ],
+    "gemir": [
+      "gimo",
+      "gimes",
+      "gime",
+      "gemimos",
+      "gemís",
+      "gimen"
+    ],
+    "presionar": [
+      "presiono",
+      "presionas",
+      "presiona",
+      "presionamos",
+      "presionáis",
+      "presionan"
+    ],
+    "conquistar": [
+      "conquisto",
+      "conquistas",
+      "conquista",
+      "conquistamos",
+      "conquistáis",
+      "conquistan"
+    ],
+    "tocar": [
+      "toco",
+      "tocas",
+      "toca",
+      "tocamos",
+      "tocáis",
+      "tocan"
+    ],
+    "labrar": [
+      "labro",
+      "labras",
+      "labra",
+      "labramos",
+      "labráis",
+      "labran"
+    ],
+    "resignar": [
+      "resigno",
+      "resignas",
+      "resigna",
+      "resignamos",
+      "resignáis",
+      "resignan"
+    ],
+    "respetar": [
+      "respeto",
+      "respetas",
+      "respeta",
+      "respetamos",
+      "respetáis",
+      "respetan"
+    ],
+    "confesar": [
+      "confieso",
+      "confiesas",
+      "confiesa",
+      "confesamos",
+      "confesáis",
+      "confiesan"
+    ],
+    "donar": [
+      "dono",
+      "donas",
+      "dona",
+      "donamos",
+      "donáis",
+      "donan"
+    ],
+    "enterrar": [
+      "entierro",
+      "entierras",
+      "entierra",
+      "enterramos",
+      "enterráis",
+      "entierran"
+    ],
+    "mudarse": [
+      "me mudo",
+      "te mudas",
+      "se muda",
+      "nos mudamos",
+      "os mudáis",
+      "se mudan"
+    ],
+    "engordar": [
+      "engordo",
+      "engordas",
+      "engorda",
+      "engordamos",
+      "engordáis",
+      "engordan"
+    ],
+    "luchar": [
+      "lucho",
+      "luchas",
+      "lucha",
+      "luchamos",
+      "lucháis",
+      "luchan"
+    ],
+    "conmover": [
+      "conmovo",
+      "conmoves",
+      "conmove",
+      "conmovemos",
+      "conmovéis",
+      "conmoven"
+    ],
+    "escapar": [
+      "escapo",
+      "escapas",
+      "escapa",
+      "escapamos",
+      "escapáis",
+      "escapan"
+    ],
+    "trabajar": [
+      "trabajo",
+      "trabajas",
+      "trabaja",
+      "trabajamos",
+      "trabajáis",
+      "trabajan"
+    ],
+    "digitar": [
+      "digito",
+      "digitas",
+      "digita",
+      "digitamos",
+      "digitáis",
+      "digitan"
+    ],
+    "suspirar": [
+      "suspiro",
+      "suspiras",
+      "suspira",
+      "suspiramos",
+      "suspiráis",
+      "suspiran"
+    ],
+    "acortar": [
+      "acorto",
+      "acortas",
+      "acorta",
+      "acortamos",
+      "acortáis",
+      "acortan"
+    ],
+    "barajar": [
+      "barajo",
+      "barajas",
+      "baraja",
+      "barajamos",
+      "barajáis",
+      "barajan"
+    ],
+    "contemplar": [
+      "contemplo",
+      "contemplas",
+      "contempla",
+      "contemplamos",
+      "contempláis",
+      "contemplan"
+    ],
+    "entrar": [
+      "entro",
+      "entras",
+      "entra",
+      "entramos",
+      "entráis",
+      "entran"
+    ],
+    "filtrar": [
+      "filtro",
+      "filtras",
+      "filtra",
+      "filtramos",
+      "filtráis",
+      "filtran"
+    ],
+    "citar": [
+      "cito",
+      "citas",
+      "cita",
+      "citamos",
+      "citáis",
+      "citan"
+    ],
+    "entrenar": [
+      "entreno",
+      "entrenas",
+      "entrena",
+      "entrenamos",
+      "entrenáis",
+      "entrenan"
+    ],
+    "desafiar": [
+      "desafío",
+      "desafías",
+      "desafía",
+      "desafiamos",
+      "desafiáis",
+      "desafían"
+    ],
+    "indicar": [
+      "indico",
+      "indicas",
+      "indica",
+      "indicamos",
+      "indicáis",
+      "indican"
+    ],
+    "bordar": [
+      "bordo",
+      "bordas",
+      "borda",
+      "bordamos",
+      "bordáis",
+      "bordan"
+    ],
+    "emigrar": [
+      "emigro",
+      "emigras",
+      "emigra",
+      "emigramos",
+      "emigráis",
+      "emigran"
+    ],
+    "acostar": [
+      "acuesto",
+      "acuestas",
+      "acuesta",
+      "acostamos",
+      "acostáis",
+      "acuestan"
+    ],
+    "silbar": [
+      "silbo",
+      "silbas",
+      "silba",
+      "silbamos",
+      "silbáis",
+      "silban"
+    ],
+    "resistir": [
+      "resisto",
+      "resistes",
+      "resiste",
+      "resistimos",
+      "resistís",
+      "resisten"
+    ],
+    "persistir": [
+      "persisto",
+      "persistes",
+      "persiste",
+      "persistimos",
+      "persistís",
+      "persisten"
+    ],
+    "fallar": [
+      "fallo",
+      "fallas",
+      "falla",
+      "fallamos",
+      "falláis",
+      "fallan"
+    ],
+    "referir": [
+      "refiero",
+      "refieres",
+      "refiere",
+      "referimos",
+      "referís",
+      "refieren"
+    ],
+    "divertirse": [
+      "me divierto",
+      "te diviertes",
+      "se divierte",
+      "nos divertimos",
+      "os divertís",
+      "se divierten"
+    ],
+    "distinguir": [
+      "distingo",
+      "distingues",
+      "distingue",
+      "distinguimos",
+      "distinguís",
+      "distinguen"
+    ],
+    "espantar": [
+      "espanto",
+      "espantas",
+      "espanta",
+      "espantamos",
+      "espantáis",
+      "espantan"
+    ],
+    "urgir": [
+      "urjo",
+      "urges",
+      "urge",
+      "urgimos",
+      "urgís",
+      "urgen"
+    ],
+    "acabar": [
+      "acabo",
+      "acabas",
+      "acaba",
+      "acabamos",
+      "acabáis",
+      "acaban"
+    ],
+    "extrañar": [
+      "extraño",
+      "extrañas",
+      "extraña",
+      "extrañamos",
+      "extrañáis",
+      "extrañan"
+    ],
+    "merecer": [
+      "merezco",
+      "mereces",
+      "merece",
+      "merecemos",
+      "merecéis",
+      "merecen"
+    ],
+    "embellecer": [
+      "embellezco",
+      "embelleces",
+      "embellece",
+      "embellecemos",
+      "embellecéis",
+      "embellecen"
+    ],
+    "durar": [
+      "duro",
+      "duras",
+      "dura",
+      "duramos",
+      "duráis",
+      "duran"
+    ],
+    "sentirse": [
+      "me siento",
+      "te sientes",
+      "se siente",
+      "nos sentimos",
+      "os sentís",
+      "se sienten"
+    ],
+    "gotear": [
+      "goteo",
+      "goteas",
+      "gotea",
+      "goteamos",
+      "goteáis",
+      "gotean"
+    ],
+    "topar": [
+      "topo",
+      "topas",
+      "topa",
+      "topamos",
+      "topáis",
+      "topan"
+    ],
+    "desaparecer": [
+      "desaparezco",
+      "desapareces",
+      "desaparece",
+      "desaparecemos",
+      "desaparecéis",
+      "desaparecen"
+    ],
+    "entregar": [
+      "entrego",
+      "entregas",
+      "entrega",
+      "entregamos",
+      "entregáis",
+      "entregan"
+    ],
+    "emocionar": [
+      "emociono",
+      "emocionas",
+      "emociona",
+      "emocionamos",
+      "emocionáis",
+      "emocionan"
+    ],
+    "entender": [
+      "entiendo",
+      "entiendes",
+      "entiende",
+      "entendemos",
+      "entendéis",
+      "entienden"
+    ],
+    "fabricar": [
+      "fabrico",
+      "fabricas",
+      "fabrica",
+      "fabricamos",
+      "fabricáis",
+      "fabrican"
+    ],
+    "vivir": [
+      "vivo",
+      "vives",
+      "vive",
+      "vivimos",
+      "vivís",
+      "viven"
+    ],
+    "maquillarse": [
+      "me maquillo",
+      "te maquillas",
+      "se maquilla",
+      "nos maquillamos",
+      "os maquilláis",
+      "se maquillan"
+    ],
+    "depositar": [
+      "deposito",
+      "depositas",
+      "deposita",
+      "depositamos",
+      "depositáis",
+      "depositan"
+    ],
+    "vacunar": [
+      "vacuno",
+      "vacunas",
+      "vacuna",
+      "vacunamos",
+      "vacunáis",
+      "vacunan"
+    ],
+    "delinquir": [
+      "delinco",
+      "delinques",
+      "delinque",
+      "delinquimos",
+      "delinquís",
+      "delinquen"
+    ],
+    "proteger": [
+      "protejo",
+      "proteges",
+      "protege",
+      "protegemos",
+      "protegéis",
+      "protegen"
+    ],
+    "enloquecer": [
+      "enloquezco",
+      "enloqueces",
+      "enloquece",
+      "enloquecemos",
+      "enloquecéis",
+      "enloquecen"
+    ],
+    "frotar": [
+      "froto",
+      "frotas",
+      "frota",
+      "frotamos",
+      "frotáis",
+      "frotan"
+    ],
+    "funcionar": [
+      "funciono",
+      "funcionas",
+      "funciona",
+      "funcionamos",
+      "funcionáis",
+      "funcionan"
+    ],
+    "probar": [
+      "pruebo",
+      "pruebas",
+      "prueba",
+      "probamos",
+      "probáis",
+      "prueban"
+    ],
+    "ocultar": [
+      "oculto",
+      "ocultas",
+      "oculta",
+      "ocultamos",
+      "ocultáis",
+      "ocultan"
+    ],
+    "cepillar": [
+      "cepillo",
+      "cepillas",
+      "cepilla",
+      "cepillamos",
+      "cepilláis",
+      "cepillan"
+    ],
+    "educar": [
+      "educo",
+      "educas",
+      "educa",
+      "educamos",
+      "educáis",
+      "educan"
+    ],
+    "traducir": [
+      "traduzco",
+      "traduces",
+      "traduce",
+      "traducimos",
+      "traducís",
+      "traducen"
+    ],
+    "vetar": [
+      "veto",
+      "vetas",
+      "veta",
+      "vetamos",
+      "vetáis",
+      "vetan"
+    ],
+    "bloquear": [
+      "bloqueo",
+      "bloqueas",
+      "bloquea",
+      "bloqueamos",
+      "bloqueáis",
+      "bloquean"
+    ],
+    "aplicar": [
+      "aplico",
+      "aplicas",
+      "aplica",
+      "aplicamos",
+      "aplicáis",
+      "aplican"
+    ],
+    "dedicar": [
+      "dedico",
+      "dedicas",
+      "dedica",
+      "dedicamos",
+      "dedicáis",
+      "dedican"
+    ],
+    "premiar": [
+      "premio",
+      "premias",
+      "premia",
+      "premiamos",
+      "premiáis",
+      "premian"
+    ],
+    "doblar": [
+      "doblo",
+      "doblas",
+      "dobla",
+      "doblamos",
+      "dobláis",
+      "doblan"
+    ],
+    "tirar": [
+      "tiro",
+      "tiras",
+      "tira",
+      "tiramos",
+      "tiráis",
+      "tiran"
+    ],
+    "servir": [
+      "sirvo",
+      "sirves",
+      "sirve",
+      "servimos",
+      "servís",
+      "sirven"
+    ],
+    "recoger": [
+      "recojo",
+      "recoges",
+      "recoge",
+      "recogemos",
+      "recogéis",
+      "recogen"
+    ],
+    "formular": [
+      "formulo",
+      "formulas",
+      "formula",
+      "formulamos",
+      "formuláis",
+      "formulan"
+    ],
+    "apretar": [
+      "aprieto",
+      "aprietas",
+      "aprieta",
+      "apretamos",
+      "apretáis",
+      "aprietan"
+    ],
+    "casar": [
+      "caso",
+      "casas",
+      "casa",
+      "casamos",
+      "casáis",
+      "casan"
+    ],
+    "detener": [
+      "detengo",
+      "detienes",
+      "detiene",
+      "detenemos",
+      "detenéis",
+      "detienen"
+    ],
+    "sentar": [
+      "siento",
+      "sientas",
+      "sienta",
+      "sentamos",
+      "sentáis",
+      "sientan"
+    ],
+    "acoger": [
+      "acojo",
+      "acoges",
+      "acoge",
+      "acogemos",
+      "acogéis",
+      "acogen"
+    ],
+    "doler": [
+      "duelo",
+      "dueles",
+      "duele",
+      "dolemos",
+      "doléis",
+      "duelen"
+    ],
+    "alargar": [
+      "alargo",
+      "alargas",
+      "alarga",
+      "alargamos",
+      "alargáis",
+      "alargan"
+    ],
+    "fascinar": [
+      "fascino",
+      "fascinas",
+      "fascina",
+      "fascinamos",
+      "fascináis",
+      "fascinan"
+    ],
+    "patinar": [
+      "patino",
+      "patinas",
+      "patina",
+      "patinamos",
+      "patináis",
+      "patinan"
+    ],
+    "analizar": [
+      "analizo",
+      "analizas",
+      "analiza",
+      "analizamos",
+      "analizáis",
+      "analizan"
+    ],
+    "esperar": [
+      "espero",
+      "esperas",
+      "espera",
+      "esperamos",
+      "esperáis",
+      "esperan"
+    ],
+    "vendar": [
+      "vendo",
+      "vendas",
+      "venda",
+      "vendamos",
+      "vendáis",
+      "vendan"
+    ],
+    "disolver": [
+      "disuelvo",
+      "disuelves",
+      "disuelve",
+      "disolvemos",
+      "disolvéis",
+      "disuelven"
+    ],
+    "anochecer": [
+      "anochezco",
+      "anocheces",
+      "anochece",
+      "anochecemos",
+      "anochecéis",
+      "anochecen"
+    ],
+    "congelar": [
+      "congelo",
+      "congelas",
+      "congela",
+      "congelamos",
+      "congeláis",
+      "congelan"
+    ],
+    "ondular": [
+      "ondulo",
+      "ondulas",
+      "ondula",
+      "ondulamos",
+      "onduláis",
+      "ondulan"
+    ],
+    "huir": [
+      "huyo",
+      "huyes",
+      "huye",
+      "huimos",
+      "huís",
+      "huyen"
+    ],
+    "recordar": [
+      "recuerdo",
+      "recuerdas",
+      "recuerda",
+      "recordamos",
+      "recordáis",
+      "recuerdan"
+    ],
+    "introducir": [
+      "introduzco",
+      "introduces",
+      "introduce",
+      "introducimos",
+      "introducís",
+      "introducen"
+    ],
+    "cometer": [
+      "cometo",
+      "cometes",
+      "comete",
+      "cometemos",
+      "cometéis",
+      "cometen"
+    ],
+    "brotar": [
+      "broto",
+      "brotas",
+      "brota",
+      "brotamos",
+      "brotáis",
+      "brotan"
+    ],
+    "disponer": [
+      "dispongo",
+      "dispones",
+      "dispone",
+      "disponemos",
+      "disponéis",
+      "disponen"
+    ],
+    "cocer": [
+      "cuezo",
+      "cueces",
+      "cuece",
+      "cocemos",
+      "cocéis",
+      "cuecen"
+    ],
+    "apoyar": [
+      "apoyo",
+      "apoyas",
+      "apoya",
+      "apoyamos",
+      "apoyáis",
+      "apoyan"
+    ],
+    "ser": [
+      "soy",
+      "eres",
+      "es",
+      "somos",
+      "sois",
+      "son"
+    ],
+    "cuidarse": [
+      "me cuido",
+      "te cuidas",
+      "se cuida",
+      "nos cuidamos",
+      "os cuidáis",
+      "se cuidan"
+    ],
+    "forzar": [
+      "fuerzo",
+      "fuerzas",
+      "fuerza",
+      "forzamos",
+      "forzáis",
+      "fuerzan"
+    ],
+    "salir": [
+      "salgo",
+      "sales",
+      "sale",
+      "salimos",
+      "salís",
+      "salen"
+    ],
+    "añadir": [
+      "añado",
+      "añades",
+      "añade",
+      "añadimos",
+      "añadís",
+      "añaden"
+    ],
+    "revelar": [
+      "revelo",
+      "revelas",
+      "revela",
+      "revelamos",
+      "reveláis",
+      "revelan"
+    ],
+    "comprender": [
+      "comprendo",
+      "comprendes",
+      "comprende",
+      "comprendemos",
+      "comprendéis",
+      "comprenden"
+    ],
+    "simbolizar": [
+      "simbolizo",
+      "simbolizas",
+      "simboliza",
+      "simbolizamos",
+      "simbolizáis",
+      "simbolizan"
+    ],
+    "existir": [
+      "existo",
+      "existes",
+      "existe",
+      "existimos",
+      "existís",
+      "existen"
+    ],
+    "establecer": [
+      "establezco",
+      "estableces",
+      "establece",
+      "establecemos",
+      "establecéis",
+      "establecen"
+    ],
+    "consentir": [
+      "consiento",
+      "consientes",
+      "consiente",
+      "consentimos",
+      "consentís",
+      "consienten"
+    ],
+    "quitar": [
+      "quito",
+      "quitas",
+      "quita",
+      "quitamos",
+      "quitáis",
+      "quitan"
+    ],
+    "cansar": [
+      "canso",
+      "cansas",
+      "cansa",
+      "cansamos",
+      "cansáis",
+      "cansan"
+    ],
+    "estacionar": [
+      "estaciono",
+      "estacionas",
+      "estaciona",
+      "estacionamos",
+      "estacionáis",
+      "estacionan"
+    ],
+    "bullir": [
+      "bullo",
+      "bulles",
+      "bulle",
+      "bullimos",
+      "bullís",
+      "bullen"
+    ],
+    "zarpar": [
+      "zarpo",
+      "zarpas",
+      "zarpa",
+      "zarpamos",
+      "zarpáis",
+      "zarpan"
+    ],
+    "exclamar": [
+      "exclamo",
+      "exclamas",
+      "exclama",
+      "exclamamos",
+      "exclamáis",
+      "exclaman"
+    ],
+    "guardar": [
+      "guardo",
+      "guardas",
+      "guarda",
+      "guardamos",
+      "guardáis",
+      "guardan"
+    ],
+    "templar": [
+      "templo",
+      "templas",
+      "templa",
+      "templamos",
+      "templáis",
+      "templan"
+    ],
+    "ensuciar": [
+      "ensucio",
+      "ensucias",
+      "ensucia",
+      "ensuciamos",
+      "ensuciáis",
+      "ensucian"
+    ],
+    "ensayar": [
+      "ensayo",
+      "ensayas",
+      "ensaya",
+      "ensayamos",
+      "ensayáis",
+      "ensayan"
+    ],
+    "observar": [
+      "observo",
+      "observas",
+      "observa",
+      "observamos",
+      "observáis",
+      "observan"
+    ],
+    "declarar": [
+      "declaro",
+      "declaras",
+      "declara",
+      "declaramos",
+      "declaráis",
+      "declaran"
+    ],
+    "exponer": [
+      "expongo",
+      "expones",
+      "expone",
+      "exponemos",
+      "exponéis",
+      "exponen"
+    ],
+    "seguir": [
+      "sigo",
+      "sigues",
+      "sigue",
+      "seguimos",
+      "seguís",
+      "siguen"
+    ],
+    "desayunar": [
+      "desayuno",
+      "desayunas",
+      "desayuna",
+      "desayunamos",
+      "desayunáis",
+      "desayunan"
+    ],
+    "predicar": [
+      "predico",
+      "predicas",
+      "predica",
+      "predicamos",
+      "predicáis",
+      "predican"
+    ],
+    "comparar": [
+      "comparo",
+      "comparas",
+      "compara",
+      "comparamos",
+      "comparáis",
+      "comparan"
+    ],
+    "explicar": [
+      "explico",
+      "explicas",
+      "explica",
+      "explicamos",
+      "explicáis",
+      "explican"
+    ],
+    "regir": [
+      "rijo",
+      "riges",
+      "rige",
+      "regimos",
+      "regís",
+      "rigen"
+    ],
+    "lavar": [
+      "lavo",
+      "lavas",
+      "lava",
+      "lavamos",
+      "laváis",
+      "lavan"
+    ],
+    "enfermar": [
+      "enfermo",
+      "enfermas",
+      "enferma",
+      "enfermamos",
+      "enfermáis",
+      "enferman"
+    ],
+    "caer": [
+      "caigo",
+      "caes",
+      "cae",
+      "caemos",
+      "caéis",
+      "caen"
+    ],
+    "acusar": [
+      "acuso",
+      "acusas",
+      "acusa",
+      "acusamos",
+      "acusáis",
+      "acusan"
+    ],
+    "pelar": [
+      "pelo",
+      "pelas",
+      "pela",
+      "pelamos",
+      "peláis",
+      "pelan"
+    ],
+    "rasurar": [
+      "rasuro",
+      "rasuras",
+      "rasura",
+      "rasuramos",
+      "rasuráis",
+      "rasuran"
+    ],
+    "elegir": [
+      "elijo",
+      "eliges",
+      "elige",
+      "elegimos",
+      "elegís",
+      "eligen"
+    ],
+    "agradecer": [
+      "agradezco",
+      "agradeces",
+      "agradece",
+      "agradecemos",
+      "agradecéis",
+      "agradecen"
+    ],
+    "sustraer": [
+      "sustrtraigo",
+      "sustrtraes",
+      "sustrtrae",
+      "sustrtraemos",
+      "sustrtraéis",
+      "sustrtraen"
+    ],
+    "convalecer": [
+      "convalezco",
+      "convaleces",
+      "convalece",
+      "convalecemos",
+      "convalecéis",
+      "convalecen"
+    ],
+    "madrugar": [
+      "madrugo",
+      "madrugas",
+      "madruga",
+      "madrugamos",
+      "madrugáis",
+      "madrugan"
+    ],
+    "dividir": [
+      "divido",
+      "divides",
+      "divide",
+      "dividimos",
+      "dividís",
+      "dividen"
+    ],
+    "verificar": [
+      "verifico",
+      "verificas",
+      "verifica",
+      "verificamos",
+      "verificáis",
+      "verifican"
+    ],
+    "permitir": [
+      "permito",
+      "permites",
+      "permite",
+      "permitimos",
+      "permitís",
+      "permiten"
+    ],
+    "compadecer": [
+      "compadezco",
+      "compadeces",
+      "compadece",
+      "compadecemos",
+      "compadecéis",
+      "compadecen"
+    ],
+    "humedecer": [
+      "humedezco",
+      "humedeces",
+      "humedece",
+      "humedecemos",
+      "humedecéis",
+      "humedecen"
+    ],
+    "equivocar": [
+      "equivoco",
+      "equivocas",
+      "equivoca",
+      "equivocamos",
+      "equivocáis",
+      "equivocan"
+    ],
+    "suponer": [
+      "supongo",
+      "supones",
+      "supone",
+      "suponemos",
+      "suponéis",
+      "suponen"
+    ],
+    "lanzar": [
+      "lanzo",
+      "lanzas",
+      "lanza",
+      "lanzamos",
+      "lanzáis",
+      "lanzan"
+    ],
+    "informar": [
+      "informo",
+      "informas",
+      "informa",
+      "informamos",
+      "informáis",
+      "informan"
+    ],
+    "encanecer": [
+      "encanezco",
+      "encaneces",
+      "encanece",
+      "encanecemos",
+      "encanecéis",
+      "encanecen"
+    ],
+    "hacer": [
+      "hago",
+      "haces",
+      "hace",
+      "hacemos",
+      "hacéis",
+      "hacen"
+    ],
+    "ocurrir": [
+      "ocurro",
+      "ocurres",
+      "ocurre",
+      "ocurrimos",
+      "ocurrís",
+      "ocurren"
+    ],
+    "tomar": [
+      "tomo",
+      "tomas",
+      "toma",
+      "tomamos",
+      "tomáis",
+      "toman"
+    ],
+    "publicar": [
+      "publico",
+      "publicas",
+      "publica",
+      "publicamos",
+      "publicáis",
+      "publican"
+    ],
+    "bostezar": [
+      "bostezo",
+      "bostezas",
+      "bosteza",
+      "bostezamos",
+      "bostezáis",
+      "bostezan"
+    ],
+    "apetecer": [
+      "apetezco",
+      "apeteces",
+      "apetece",
+      "apetecemos",
+      "apetecéis",
+      "apetecen"
+    ],
+    "surgir": [
+      "surjo",
+      "surges",
+      "surge",
+      "surgimos",
+      "surgís",
+      "surgen"
+    ],
+    "olvidar": [
+      "olvido",
+      "olvidas",
+      "olvida",
+      "olvidamos",
+      "olvidáis",
+      "olvidan"
+    ],
+    "pintar": [
+      "pinto",
+      "pintas",
+      "pinta",
+      "pintamos",
+      "pintáis",
+      "pintan"
+    ],
+    "puntuar": [
+      "puntuo",
+      "puntuas",
+      "puntua",
+      "puntuamos",
+      "puntuáis",
+      "puntuan"
+    ],
+    "formar": [
+      "formo",
+      "formas",
+      "forma",
+      "formamos",
+      "formáis",
+      "forman"
+    ],
+    "fomentar": [
+      "fomento",
+      "fomentas",
+      "fomenta",
+      "fomentamos",
+      "fomentáis",
+      "fomentan"
+    ],
+    "callar": [
+      "callo",
+      "callas",
+      "calla",
+      "callamos",
+      "calláis",
+      "callan"
+    ],
+    "encontrarse": [
+      "me encuentro",
+      "te encuentras",
+      "se encuentra",
+      "nos encontramos",
+      "os encontráis",
+      "se encuentran"
+    ],
+    "echar": [
+      "echo",
+      "echas",
+      "echa",
+      "echamos",
+      "echáis",
+      "echan"
+    ],
+    "ofrecer": [
+      "ofrezco",
+      "ofreces",
+      "ofrece",
+      "ofrecemos",
+      "ofrecéis",
+      "ofrecen"
+    ],
+    "criticar": [
+      "critico",
+      "criticas",
+      "critica",
+      "criticamos",
+      "criticáis",
+      "critican"
+    ],
+    "atravesar": [
+      "atravieso",
+      "atraviesas",
+      "atraviesa",
+      "atravesamos",
+      "atravesáis",
+      "atraviesan"
+    ],
+    "peinarse": [
+      "me peino",
+      "te peinas",
+      "se peina",
+      "nos peinamos",
+      "os peináis",
+      "se peinan"
+    ],
+    "colocar": [
+      "coloco",
+      "colocas",
+      "coloca",
+      "colocamos",
+      "colocáis",
+      "colocan"
+    ],
+    "enseñar": [
+      "enseño",
+      "enseñas",
+      "enseña",
+      "enseñamos",
+      "enseñáis",
+      "enseñan"
+    ],
+    "llenar": [
+      "lleno",
+      "llenas",
+      "llena",
+      "llenamos",
+      "llenáis",
+      "llenan"
+    ],
+    "alentar": [
+      "aliento",
+      "alientas",
+      "alienta",
+      "alentamos",
+      "alentáis",
+      "alientan"
+    ],
+    "amenazar": [
+      "amenazo",
+      "amenazas",
+      "amenaza",
+      "amenazamos",
+      "amenazáis",
+      "amenazan"
+    ],
+    "intentar": [
+      "intento",
+      "intentas",
+      "intenta",
+      "intentamos",
+      "intentáis",
+      "intentan"
+    ],
+    "cooperar": [
+      "coopero",
+      "cooperas",
+      "coopera",
+      "cooperamos",
+      "cooperáis",
+      "cooperan"
+    ],
+    "ladrar": [
+      "ladro",
+      "ladras",
+      "ladra",
+      "ladramos",
+      "ladráis",
+      "ladran"
+    ],
+    "caminar": [
+      "camino",
+      "caminas",
+      "camina",
+      "caminamos",
+      "camináis",
+      "caminan"
+    ],
+    "prestar": [
+      "presto",
+      "prestas",
+      "presta",
+      "prestamos",
+      "prestáis",
+      "prestan"
+    ],
+    "esconder": [
+      "escondo",
+      "escondes",
+      "esconde",
+      "escondemos",
+      "escondéis",
+      "esconden"
+    ],
+    "admirar": [
+      "admiro",
+      "admiras",
+      "admira",
+      "admiramos",
+      "admiráis",
+      "admiran"
+    ],
+    "murmurar": [
+      "murmuro",
+      "murmuras",
+      "murmura",
+      "murmuramos",
+      "murmuráis",
+      "murmuran"
+    ],
+    "expulsar": [
+      "expulso",
+      "expulsas",
+      "expulsa",
+      "expulsamos",
+      "expulsáis",
+      "expulsan"
+    ],
+    "emprender": [
+      "emprendo",
+      "emprendes",
+      "emprende",
+      "emprendemos",
+      "emprendéis",
+      "emprenden"
+    ],
+    "cosechar": [
+      "cosecho",
+      "cosechas",
+      "cosecha",
+      "cosechamos",
+      "cosecháis",
+      "cosechan"
+    ],
+    "ascender": [
+      "asciendo",
+      "asciendes",
+      "asciende",
+      "ascendemos",
+      "ascendéis",
+      "ascienden"
+    ],
+    "dirigir": [
+      "dirijo",
+      "diriges",
+      "dirige",
+      "dirigimos",
+      "dirigís",
+      "dirigen"
+    ],
+    "fregar": [
+      "friego",
+      "friegas",
+      "friega",
+      "fregamos",
+      "fregáis",
+      "friegan"
+    ],
+    "crujir": [
+      "crujo",
+      "crujes",
+      "cruje",
+      "crujimos",
+      "crujís",
+      "crujen"
+    ],
+    "oscurecer": [
+      "oscurezco",
+      "oscureces",
+      "oscurece",
+      "oscurecemos",
+      "oscurecéis",
+      "oscurecen"
+    ],
+    "tachar": [
+      "tacho",
+      "tachas",
+      "tacha",
+      "tachamos",
+      "tacháis",
+      "tachan"
+    ],
+    "perder": [
+      "pierdo",
+      "pierdes",
+      "pierde",
+      "perdemos",
+      "perdéis",
+      "pierden"
+    ],
+    "cegar": [
+      "ciego",
+      "ciegas",
+      "ciega",
+      "cegamos",
+      "cegáis",
+      "ciegan"
+    ],
+    "sentir": [
+      "siento",
+      "sientes",
+      "siente",
+      "sentimos",
+      "sentís",
+      "sienten"
+    ],
+    "expandir": [
+      "expando",
+      "expandes",
+      "expande",
+      "expandimos",
+      "expandís",
+      "expanden"
+    ],
+    "volcar": [
+      "vuelco",
+      "vuelcas",
+      "vuelca",
+      "volcamos",
+      "volcáis",
+      "vuelcan"
+    ],
+    "ofender": [
+      "ofendo",
+      "ofendes",
+      "ofende",
+      "ofendemos",
+      "ofendéis",
+      "ofenden"
+    ],
+    "padecer": [
+      "padezco",
+      "padeces",
+      "padece",
+      "padecemos",
+      "padecéis",
+      "padecen"
+    ],
+    "provocar": [
+      "provoco",
+      "provocas",
+      "provoca",
+      "provocamos",
+      "provocáis",
+      "provocan"
+    ],
+    "asustar": [
+      "asusto",
+      "asustas",
+      "asusta",
+      "asustamos",
+      "asustáis",
+      "asustan"
+    ],
+    "cargar": [
+      "cargo",
+      "cargas",
+      "carga",
+      "cargamos",
+      "cargáis",
+      "cargan"
+    ],
+    "hablar": [
+      "hablo",
+      "hablas",
+      "habla",
+      "hablamos",
+      "habláis",
+      "hablan"
+    ],
+    "penalizar": [
+      "penalizo",
+      "penalizas",
+      "penaliza",
+      "penalizamos",
+      "penalizáis",
+      "penalizan"
+    ],
+    "traer": [
+      "traigo",
+      "traes",
+      "trae",
+      "traemos",
+      "traéis",
+      "traen"
+    ],
+    "visitar": [
+      "visito",
+      "visitas",
+      "visita",
+      "visitamos",
+      "visitáis",
+      "visitan"
+    ],
+    "graduarse": [
+      "me gradúo",
+      "te gradúas",
+      "se gradúa",
+      "nos graduamos",
+      "os graduáis",
+      "se gradúan"
+    ],
+    "fundar": [
+      "fundo",
+      "fundas",
+      "funda",
+      "fundamos",
+      "fundáis",
+      "fundan"
+    ],
+    "ganar": [
+      "gano",
+      "ganas",
+      "gana",
+      "ganamos",
+      "ganáis",
+      "ganan"
+    ],
+    "animar": [
+      "animo",
+      "animas",
+      "anima",
+      "animamos",
+      "animáis",
+      "animan"
+    ],
+    "inducir": [
+      "induzco",
+      "induces",
+      "induce",
+      "inducimos",
+      "inducís",
+      "inducen"
+    ],
+    "subir": [
+      "subo",
+      "subes",
+      "sube",
+      "subimos",
+      "subís",
+      "suben"
+    ],
+    "aprender": [
+      "aprendo",
+      "aprendes",
+      "aprende",
+      "aprendemos",
+      "aprendéis",
+      "aprenden"
+    ],
+    "mezclar": [
+      "mezclo",
+      "mezclas",
+      "mezcla",
+      "mezclamos",
+      "mezcláis",
+      "mezclan"
+    ],
+    "vigilar": [
+      "vigilo",
+      "vigilas",
+      "vigila",
+      "vigilamos",
+      "vigiláis",
+      "vigilan"
+    ],
+    "nacer": [
+      "nazco",
+      "naces",
+      "nace",
+      "nacemos",
+      "nacéis",
+      "nacen"
+    ],
+    "comentar": [
+      "comento",
+      "comentas",
+      "comenta",
+      "comentamos",
+      "comentáis",
+      "comentan"
+    ],
+    "fotografiar": [
+      "fotografío",
+      "fotografías",
+      "fotografía",
+      "fotografiamos",
+      "fotografiáis",
+      "fotografían"
+    ],
+    "llamar": [
+      "llamo",
+      "llamas",
+      "llama",
+      "llamamos",
+      "llamáis",
+      "llaman"
+    ],
+    "pescar": [
+      "pesco",
+      "pescas",
+      "pesca",
+      "pescamos",
+      "pescáis",
+      "pescan"
+    ],
+    "rechazar": [
+      "rechazo",
+      "rechazas",
+      "rechaza",
+      "rechazamos",
+      "rechazáis",
+      "rechazan"
+    ],
+    "masticar": [
+      "mastico",
+      "masticas",
+      "mastica",
+      "masticamos",
+      "masticáis",
+      "mastican"
+    ],
+    "escribir": [
+      "escribo",
+      "escribes",
+      "escribe",
+      "escribimos",
+      "escribís",
+      "escriben"
+    ],
+    "explorar": [
+      "exploro",
+      "exploras",
+      "explora",
+      "exploramos",
+      "exploráis",
+      "exploran"
+    ],
+    "limitar": [
+      "limito",
+      "limitas",
+      "limita",
+      "limitamos",
+      "limitáis",
+      "limitan"
+    ],
+    "reír": [
+      "río",
+      "ríes",
+      "ríe",
+      "reímos",
+      "reís",
+      "ríen"
+    ],
+    "inventar": [
+      "invento",
+      "inventas",
+      "inventa",
+      "inventamos",
+      "inventáis",
+      "inventan"
+    ],
+    "parecer": [
+      "parezco",
+      "pareces",
+      "parece",
+      "parecemos",
+      "parecéis",
+      "parecen"
+    ],
+    "decir": [
+      "digo",
+      "dices",
+      "dice",
+      "decimos",
+      "decís",
+      "dicen"
+    ],
+    "fortalecer": [
+      "fortalezco",
+      "fortaleces",
+      "fortalece",
+      "fortalecemos",
+      "fortalecéis",
+      "fortalecen"
+    ],
+    "numerar": [
+      "numero",
+      "numeras",
+      "numera",
+      "numeramos",
+      "numeráis",
+      "numeran"
+    ],
+    "cancelar": [
+      "cancelo",
+      "cancelas",
+      "cancela",
+      "cancelamos",
+      "canceláis",
+      "cancelan"
+    ],
+    "guiar": [
+      "guío",
+      "guías",
+      "guía",
+      "guiamos",
+      "guiáis",
+      "guían"
+    ],
+    "retar": [
+      "reto",
+      "retas",
+      "reta",
+      "retamos",
+      "retáis",
+      "retan"
+    ],
+    "irritar": [
+      "irrito",
+      "irritas",
+      "irrita",
+      "irritamos",
+      "irritáis",
+      "irritan"
+    ],
+    "distraer": [
+      "distraigo",
+      "distraes",
+      "distrae",
+      "distraemos",
+      "distraéis",
+      "distraen"
+    ],
+    "poseer": [
+      "poseo",
+      "posees",
+      "posee",
+      "poseemos",
+      "poseéis",
+      "poseen"
+    ],
+    "intervenir": [
+      "intervengo",
+      "intervienes",
+      "interviene",
+      "intervenimos",
+      "intervenís",
+      "intervienen"
+    ],
+    "gastar": [
+      "gasto",
+      "gastas",
+      "gasta",
+      "gastamos",
+      "gastáis",
+      "gastan"
+    ],
+    "cumplir": [
+      "cumplo",
+      "cumples",
+      "cumple",
+      "cumplimos",
+      "cumplís",
+      "cumplen"
+    ],
+    "heredar": [
+      "heredo",
+      "heredas",
+      "hereda",
+      "heredamos",
+      "heredáis",
+      "heredan"
+    ],
+    "radiar": [
+      "radio",
+      "radias",
+      "radia",
+      "radiamos",
+      "radiáis",
+      "radian"
+    ],
+    "tender": [
+      "tiendo",
+      "tiendes",
+      "tiende",
+      "tendemos",
+      "tendéis",
+      "tienden"
+    ],
+    "insultar": [
+      "insulto",
+      "insultas",
+      "insulta",
+      "insultamos",
+      "insultáis",
+      "insultan"
+    ],
+    "recortar": [
+      "recorto",
+      "recortas",
+      "recorta",
+      "recortamos",
+      "recortáis",
+      "recortan"
+    ],
+    "tostar": [
+      "tuesto",
+      "tuestas",
+      "tuesta",
+      "tostamos",
+      "tostáis",
+      "tuestan"
+    ],
+    "omitir": [
+      "omito",
+      "omites",
+      "omite",
+      "omitimos",
+      "omitís",
+      "omiten"
+    ],
+    "purificar": [
+      "purifico",
+      "purificas",
+      "purifica",
+      "purificamos",
+      "purificáis",
+      "purifican"
+    ],
+    "derretir": [
+      "derrito",
+      "derrites",
+      "derrite",
+      "derretimos",
+      "derretís",
+      "derriten"
+    ],
+    "estimar": [
+      "estimo",
+      "estimas",
+      "estima",
+      "estimamos",
+      "estimáis",
+      "estiman"
+    ],
+    "calentar": [
+      "caliento",
+      "calientas",
+      "calienta",
+      "calentamos",
+      "calentáis",
+      "calientan"
+    ],
+    "aconsejar": [
+      "aconsejo",
+      "aconsejas",
+      "aconseja",
+      "aconsejamos",
+      "aconsejáis",
+      "aconsejan"
+    ],
+    "mirar": [
+      "miro",
+      "miras",
+      "mira",
+      "miramos",
+      "miráis",
+      "miran"
+    ],
+    "consistir": [
+      "consisto",
+      "consistes",
+      "consiste",
+      "consistimos",
+      "consistís",
+      "consisten"
+    ],
+    "arrastrar": [
+      "arrastro",
+      "arrastras",
+      "arrastra",
+      "arrastramos",
+      "arrastráis",
+      "arrastran"
+    ],
+    "preocuparse": [
+      "me preocupo",
+      "te preocupas",
+      "se preocupa",
+      "nos preocupamos",
+      "os preocupáis",
+      "se preocupan"
+    ],
+    "convencer": [
+      "convenzo",
+      "convences",
+      "convence",
+      "convencemos",
+      "convencéis",
+      "convencen"
+    ],
+    "cabalgar": [
+      "cabalgo",
+      "cabalgas",
+      "cabalga",
+      "cabalgamos",
+      "cabalgáis",
+      "cabalgan"
+    ],
+    "separar": [
+      "separo",
+      "separas",
+      "separa",
+      "separamos",
+      "separáis",
+      "separan"
+    ],
+    "reconocer": [
+      "reconozco",
+      "reconoces",
+      "reconoce",
+      "reconocemos",
+      "reconocéis",
+      "reconocen"
+    ],
+    "terminar": [
+      "termino",
+      "terminas",
+      "termina",
+      "terminamos",
+      "termináis",
+      "terminan"
+    ],
+    "despertarse": [
+      "me despierto",
+      "te despiertas",
+      "se despierta",
+      "nos despertamos",
+      "os despertáis",
+      "se despiertan"
+    ],
+    "decidir": [
+      "decido",
+      "decides",
+      "decide",
+      "decidimos",
+      "decidís",
+      "deciden"
+    ],
+    "rotar": [
+      "roto",
+      "rotas",
+      "rota",
+      "rotamos",
+      "rotáis",
+      "rotan"
+    ],
+    "resbalar": [
+      "resbalo",
+      "resbalas",
+      "resbala",
+      "resbalamos",
+      "resbaláis",
+      "resbalan"
+    ],
+    "capturar": [
+      "capturo",
+      "capturas",
+      "captura",
+      "capturamos",
+      "capturáis",
+      "capturan"
+    ],
+    "obtener": [
+      "obtengo",
+      "obtienes",
+      "obtiene",
+      "obtenemos",
+      "obtenéis",
+      "obtienen"
+    ],
+    "exhibir": [
+      "exhibo",
+      "exhibes",
+      "exhibe",
+      "exhibimos",
+      "exhibís",
+      "exhiben"
+    ],
+    "entumecer": [
+      "entumezco",
+      "entumeces",
+      "entumece",
+      "entumecemos",
+      "entumecéis",
+      "entumecen"
+    ],
+    "arreglar": [
+      "arreglo",
+      "arreglas",
+      "arregla",
+      "arreglamos",
+      "arregláis",
+      "arreglan"
+    ],
+    "medir": [
+      "mido",
+      "mides",
+      "mide",
+      "medimos",
+      "medís",
+      "miden"
+    ],
+    "preparar": [
+      "preparo",
+      "preparas",
+      "prepara",
+      "preparamos",
+      "preparáis",
+      "preparan"
+    ],
+    "dimitir": [
+      "dimito",
+      "dimites",
+      "dimite",
+      "dimitimos",
+      "dimitís",
+      "dimiten"
+    ],
+    "modificar": [
+      "modifico",
+      "modificas",
+      "modifica",
+      "modificamos",
+      "modificáis",
+      "modifican"
+    ],
+    "fundir": [
+      "fundo",
+      "fundes",
+      "funde",
+      "fundimos",
+      "fundís",
+      "funden"
+    ],
+    "devenir": [
+      "devengo",
+      "devienes",
+      "deviene",
+      "devenimos",
+      "devenís",
+      "devienen"
+    ],
+    "estremecer": [
+      "estremezco",
+      "estremeces",
+      "estremece",
+      "estremecemos",
+      "estremecéis",
+      "estremecen"
+    ],
+    "variar": [
+      "vario",
+      "varias",
+      "varia",
+      "variamos",
+      "variáis",
+      "varian"
+    ],
+    "atrapar": [
+      "atrapo",
+      "atrapas",
+      "atrapa",
+      "atrapamos",
+      "atrapáis",
+      "atrapan"
+    ],
+    "pensar": [
+      "pienso",
+      "piensas",
+      "piensa",
+      "pensamos",
+      "pensáis",
+      "piensan"
+    ],
+    "nevаr": [
+      "nievo",
+      "nievas",
+      "nieva",
+      "nevamos",
+      "neváis",
+      "nievan"
+    ],
+    "dormir": [
+      "duermo",
+      "duermes",
+      "duerme",
+      "dormimos",
+      "dormís",
+      "duermen"
+    ],
+    "abrazar": [
+      "abrazo",
+      "abrazas",
+      "abraza",
+      "abrazamos",
+      "abrazáis",
+      "abrazan"
+    ],
+    "oponer": [
+      "opongo",
+      "opones",
+      "opone",
+      "oponemos",
+      "oponéis",
+      "oponen"
+    ],
+    "extender": [
+      "extiendo",
+      "extiendes",
+      "extiende",
+      "extendemos",
+      "extendéis",
+      "extienden"
+    ],
+    "pausar": [
+      "pauso",
+      "pausas",
+      "pausa",
+      "pausamos",
+      "pausáis",
+      "pausan"
+    ],
+    "descifrar": [
+      "descifro",
+      "descifras",
+      "descifra",
+      "desciframos",
+      "descifráis",
+      "descifran"
+    ],
+    "rugir": [
+      "rujo",
+      "ruges",
+      "ruge",
+      "rugimos",
+      "rugís",
+      "rugen"
+    ],
+    "destrozar": [
+      "destrozo",
+      "destrozas",
+      "destroza",
+      "destrozamos",
+      "destrozáis",
+      "destrozan"
+    ],
+    "narrar": [
+      "narro",
+      "narras",
+      "narra",
+      "narramos",
+      "narráis",
+      "narran"
+    ],
+    "emitir": [
+      "emito",
+      "emites",
+      "emite",
+      "emitimos",
+      "emitís",
+      "emiten"
+    ],
+    "moler": [
+      "muelo",
+      "mueles",
+      "muele",
+      "molemos",
+      "moléis",
+      "muelen"
+    ],
+    "sustituir": [
+      "sustituyo",
+      "sustituyes",
+      "sustituye",
+      "sustituimos",
+      "sustituís",
+      "sustituyen"
+    ],
+    "disfrutar": [
+      "disfruto",
+      "disfrutas",
+      "disfruta",
+      "disfrutamos",
+      "disfrutáis",
+      "disfrutan"
+    ],
+    "descansar": [
+      "descanso",
+      "descansas",
+      "descansa",
+      "descansamos",
+      "descansáis",
+      "descansan"
+    ],
+    "reformar": [
+      "reformo",
+      "reformas",
+      "reforma",
+      "reformamos",
+      "reformáis",
+      "reforman"
+    ],
+    "transformar": [
+      "transformo",
+      "transformas",
+      "transforma",
+      "transformamos",
+      "transformáis",
+      "transforman"
+    ],
+    "bailar": [
+      "bailo",
+      "bailas",
+      "baila",
+      "bailamos",
+      "bailáis",
+      "bailan"
+    ],
+    "ahorrar": [
+      "ahorro",
+      "ahorras",
+      "ahorra",
+      "ahorramos",
+      "ahorráis",
+      "ahorran"
+    ],
+    "consumir": [
+      "consumo",
+      "consumes",
+      "consume",
+      "consumimos",
+      "consumís",
+      "consumen"
+    ],
+    "afectar": [
+      "afecto",
+      "afectas",
+      "afecta",
+      "afectamos",
+      "afectáis",
+      "afectan"
+    ],
+    "prevenir": [
+      "prevengo",
+      "previenes",
+      "previene",
+      "prevenimos",
+      "prevenís",
+      "previenen"
+    ],
+    "opinar": [
+      "opino",
+      "opinas",
+      "opina",
+      "opinamos",
+      "opináis",
+      "opinan"
+    ],
+    "golpear": [
+      "golpeo",
+      "golpeas",
+      "golpea",
+      "golpeamos",
+      "golpeáis",
+      "golpean"
+    ],
+    "manejar": [
+      "manejo",
+      "manejas",
+      "maneja",
+      "manejamos",
+      "manejáis",
+      "manejan"
+    ],
+    "contener": [
+      "contengo",
+      "contienes",
+      "contiene",
+      "contenemos",
+      "contenéis",
+      "contienen"
+    ],
+    "impedir": [
+      "impido",
+      "impides",
+      "impide",
+      "impedimos",
+      "impedís",
+      "impiden"
+    ],
+    "concertar": [
+      "concierto",
+      "conciertas",
+      "concierta",
+      "concertamos",
+      "concertáis",
+      "conciertan"
+    ],
+    "conectar": [
+      "conecto",
+      "conectas",
+      "conecta",
+      "conectamos",
+      "conectáis",
+      "conectan"
+    ],
+    "desperdiciar": [
+      "desperdicio",
+      "desperdicias",
+      "desperdicia",
+      "desperdiciamos",
+      "desperdiciáis",
+      "desperdician"
+    ],
+    "haber": [
+      "he",
+      "has",
+      "ha",
+      "hemos",
+      "habéis",
+      "han"
+    ],
+    "restar": [
+      "resto",
+      "restas",
+      "resta",
+      "restamos",
+      "restáis",
+      "restan"
+    ],
+    "decorar": [
+      "decoro",
+      "decoras",
+      "decora",
+      "decoramos",
+      "decoráis",
+      "decoran"
+    ],
+    "limpiar": [
+      "limpio",
+      "limpias",
+      "limpia",
+      "limpiamos",
+      "limpiáis",
+      "limpian"
+    ],
+    "partir": [
+      "parto",
+      "partes",
+      "parte",
+      "partimos",
+      "partís",
+      "parten"
+    ],
+    "enamorar": [
+      "enamoro",
+      "enamoras",
+      "enamora",
+      "enamoramos",
+      "enamoráis",
+      "enamoran"
+    ],
+    "sufrir": [
+      "sufro",
+      "sufres",
+      "sufre",
+      "sufrimos",
+      "sufrís",
+      "sufren"
+    ],
+    "recomendar": [
+      "recomiendo",
+      "recomiendas",
+      "recomienda",
+      "recomendamos",
+      "recomendáis",
+      "recomiendan"
+    ],
+    "ignorar": [
+      "ignoro",
+      "ignoras",
+      "ignora",
+      "ignoramos",
+      "ignoráis",
+      "ignoran"
+    ],
+    "soler": [
+      "suelo",
+      "sueles",
+      "suele",
+      "solemos",
+      "soléis",
+      "suelen"
+    ],
+    "descomponer": [
+      "descompongo",
+      "descompones",
+      "descompone",
+      "descomponemos",
+      "descomponéis",
+      "descomponen"
+    ],
+    "renacer": [
+      "renazco",
+      "renaces",
+      "renace",
+      "renacemos",
+      "renacéis",
+      "renacen"
+    ],
+    "avanzar": [
+      "avanzo",
+      "avanzas",
+      "avanza",
+      "avanzamos",
+      "avanzáis",
+      "avanzan"
+    ],
+    "hervir": [
+      "hiervo",
+      "hierves",
+      "hierve",
+      "hervimos",
+      "hervís",
+      "hierven"
+    ],
+    "lucir": [
+      "luzco",
+      "luces",
+      "luce",
+      "lucimos",
+      "lucís",
+      "lucen"
+    ],
+    "marchar": [
+      "marcho",
+      "marchas",
+      "marcha",
+      "marchamos",
+      "marcháis",
+      "marchan"
+    ],
+    "marcar": [
+      "marco",
+      "marcas",
+      "marca",
+      "marcamos",
+      "marcáis",
+      "marcan"
+    ],
+    "influir": [
+      "influyo",
+      "influyes",
+      "influye",
+      "influimos",
+      "influís",
+      "influyen"
+    ],
+    "habitar": [
+      "habito",
+      "habitas",
+      "habita",
+      "habitamos",
+      "habitáis",
+      "habitan"
+    ],
+    "unir": [
+      "uno",
+      "unes",
+      "une",
+      "unimos",
+      "unís",
+      "unen"
+    ],
+    "borrar": [
+      "borro",
+      "borras",
+      "borra",
+      "borramos",
+      "borráis",
+      "borran"
+    ],
+    "brillar": [
+      "brillo",
+      "brillas",
+      "brilla",
+      "brillamos",
+      "brilláis",
+      "brillan"
+    ],
+    "ilustrar": [
+      "ilustro",
+      "ilustras",
+      "ilustra",
+      "ilustramos",
+      "ilustráis",
+      "ilustran"
+    ],
+    "pagar": [
+      "pago",
+      "pagas",
+      "paga",
+      "pagamos",
+      "pagáis",
+      "pagan"
+    ],
+    "desdecir": [
+      "digo",
+      "dices",
+      "dice",
+      "decimos",
+      "decís",
+      "dicen"
+    ],
+    "cerrar": [
+      "cierro",
+      "cierras",
+      "cierra",
+      "cerramos",
+      "cerráis",
+      "cierran"
+    ],
+    "asociar": [
+      "asocio",
+      "asocias",
+      "asocia",
+      "asociamos",
+      "asociáis",
+      "asocian"
+    ],
+    "rodear": [
+      "rodeo",
+      "rodeas",
+      "rodea",
+      "rodeamos",
+      "rodeáis",
+      "rodean"
+    ],
+    "ir": [
+      "voy",
+      "vas",
+      "va",
+      "vamos",
+      "vais",
+      "van"
+    ],
+    "enfurecer": [
+      "enfurezco",
+      "enfureces",
+      "enfurece",
+      "enfurecemos",
+      "enfurecéis",
+      "enfurecen"
+    ],
+    "llegar": [
+      "llego",
+      "llegas",
+      "llega",
+      "llegamos",
+      "llegáis",
+      "llegan"
+    ],
+    "componer": [
+      "compongo",
+      "compones",
+      "compone",
+      "componemos",
+      "componéis",
+      "componen"
+    ],
+    "atrever": [
+      "atrevo",
+      "atreves",
+      "atreve",
+      "atrevemos",
+      "atrevéis",
+      "atreven"
+    ],
+    "encontrar": [
+      "encuentro",
+      "encuentras",
+      "encuentra",
+      "encontramos",
+      "encontráis",
+      "encuentran"
+    ],
+    "retirar": [
+      "retiro",
+      "retiras",
+      "retira",
+      "retiramos",
+      "retiráis",
+      "retiran"
+    ],
+    "bruñir": [
+      "bruño",
+      "bruñes",
+      "bruñe",
+      "bruñimos",
+      "bruñís",
+      "bruñen"
+    ],
+    "talar": [
+      "talo",
+      "talas",
+      "tala",
+      "talamos",
+      "taláis",
+      "talan"
+    ],
+    "cazar": [
+      "cazo",
+      "cazas",
+      "caza",
+      "cazamos",
+      "cazáis",
+      "cazan"
+    ],
+    "prender": [
+      "prendo",
+      "prendes",
+      "prende",
+      "prendemos",
+      "prendéis",
+      "prenden"
+    ],
+    "desatar": [
+      "desato",
+      "desatas",
+      "desata",
+      "desatamos",
+      "desatáis",
+      "desatan"
+    ],
+    "liberar": [
+      "libero",
+      "liberas",
+      "libera",
+      "liberamos",
+      "liberáis",
+      "liberan"
+    ],
+    "dejar": [
+      "dejo",
+      "dejas",
+      "deja",
+      "dejamos",
+      "dejáis",
+      "dejan"
+    ],
+    "sugerir": [
+      "sugiero",
+      "sugieres",
+      "sugiere",
+      "sugerimos",
+      "sugerís",
+      "sugieren"
+    ],
+    "cerner": [
+      "cierno",
+      "ciernes",
+      "cierne",
+      "cernemos",
+      "cernéis",
+      "ciernen"
+    ],
+    "clavar": [
+      "clavo",
+      "clavas",
+      "clava",
+      "clavamos",
+      "claváis",
+      "clavan"
+    ],
+    "eliminar": [
+      "elimino",
+      "eliminas",
+      "elimina",
+      "eliminamos",
+      "elimináis",
+      "eliminan"
+    ],
+    "adorar": [
+      "adoro",
+      "adoras",
+      "adora",
+      "adoramos",
+      "adoráis",
+      "adoran"
+    ],
+    "combinar": [
+      "combino",
+      "combinas",
+      "combina",
+      "combinamos",
+      "combináis",
+      "combinan"
+    ],
+    "traccionar": [
+      "tracciono",
+      "traccionas",
+      "tracciona",
+      "traccionamos",
+      "traccionáis",
+      "traccionan"
+    ],
+    "rematar": [
+      "remato",
+      "rematas",
+      "remata",
+      "rematamos",
+      "rematáis",
+      "rematan"
+    ],
+    "sobreponer": [
+      "sobrepongo",
+      "sobrepones",
+      "sobrepone",
+      "sobreponemos",
+      "sobreponéis",
+      "sobreponen"
+    ],
+    "transportar": [
+      "transporto",
+      "transportas",
+      "transporta",
+      "transportamos",
+      "transportáis",
+      "transportan"
+    ],
+    "volar": [
+      "vuelo",
+      "vuelas",
+      "vuela",
+      "volamos",
+      "voláis",
+      "vuelan"
+    ],
+    "unificar": [
+      "unifico",
+      "unificas",
+      "unifica",
+      "unificamos",
+      "unificáis",
+      "unifican"
+    ],
+    "negar": [
+      "niego",
+      "niegas",
+      "niega",
+      "negamos",
+      "negáis",
+      "niegan"
+    ],
+    "defender": [
+      "defiendo",
+      "defiendes",
+      "defiende",
+      "defendemos",
+      "defendéis",
+      "defienden"
+    ],
+    "vestirse": [
+      "me visto",
+      "te vistes",
+      "se viste",
+      "nos vestimos",
+      "os vestís",
+      "se visten"
+    ],
+    "proseguir": [
+      "prosigo",
+      "prosigues",
+      "prosigue",
+      "proseguimos",
+      "proseguís",
+      "prosiguen"
+    ],
+    "demostrar": [
+      "demuestro",
+      "demuestras",
+      "demuestra",
+      "demostramos",
+      "demostráis",
+      "demuestran"
+    ],
+    "finalizar": [
+      "finalizo",
+      "finalizas",
+      "finaliza",
+      "finalizamos",
+      "finalizáis",
+      "finalizan"
+    ],
+    "equilibrar": [
+      "equilibro",
+      "equilibras",
+      "equilibra",
+      "equilibramos",
+      "equilibráis",
+      "equilibran"
+    ],
+    "mojar": [
+      "mojo",
+      "mojas",
+      "moja",
+      "mojamos",
+      "mojáis",
+      "mojan"
+    ],
+    "trocar": [
+      "trueco",
+      "truecas",
+      "trueca",
+      "trocamos",
+      "trocáis",
+      "truecan"
+    ],
+    "estudiar": [
+      "estudio",
+      "estudias",
+      "estudia",
+      "estudiamos",
+      "estudiáis",
+      "estudian"
+    ],
+    "derrotar": [
+      "derroto",
+      "derrotas",
+      "derrota",
+      "derrotamos",
+      "derrotáis",
+      "derrotan"
+    ],
+    "viajar": [
+      "viajo",
+      "viajas",
+      "viaja",
+      "viajamos",
+      "viajáis",
+      "viajan"
+    ],
+    "sosegar": [
+      "sosiego",
+      "sosiegas",
+      "sosiega",
+      "sosegamos",
+      "sosegáis",
+      "sosiegan"
+    ],
+    "coser": [
+      "coso",
+      "coses",
+      "cose",
+      "cosemos",
+      "coséis",
+      "cosen"
+    ],
+    "financiar": [
+      "financio",
+      "financias",
+      "financia",
+      "financiamos",
+      "financiáis",
+      "financian"
+    ],
+    "controlar": [
+      "controlo",
+      "controlas",
+      "controla",
+      "controlamos",
+      "controláis",
+      "controlan"
+    ],
+    "notificar": [
+      "notifico",
+      "notificas",
+      "notifica",
+      "notificamos",
+      "notificáis",
+      "notifican"
+    ],
+    "responder": [
+      "respondo",
+      "respondes",
+      "responde",
+      "respondemos",
+      "respondéis",
+      "responden"
+    ],
+    "dañar": [
+      "daño",
+      "dañas",
+      "daña",
+      "dañamos",
+      "dañáis",
+      "dañan"
+    ],
+    "abrir": [
+      "abro",
+      "abres",
+      "abre",
+      "abrimos",
+      "abrís",
+      "abren"
+    ],
+    "caber": [
+      "quepo",
+      "cabes",
+      "cabe",
+      "cabemos",
+      "cabéis",
+      "caben"
+    ],
+    "engañar": [
+      "engaño",
+      "engañas",
+      "engaña",
+      "engañamos",
+      "engañáis",
+      "engañan"
+    ],
+    "pelear": [
+      "peleo",
+      "peleas",
+      "pelea",
+      "peleamos",
+      "peleáis",
+      "pelean"
+    ],
+    "apagar": [
+      "apago",
+      "apagas",
+      "apaga",
+      "apagamos",
+      "apagáis",
+      "apagan"
+    ],
+    "ver": [
+      "veo",
+      "ves",
+      "ve",
+      "vemos",
+      "veis",
+      "ven"
+    ],
+    "operar": [
+      "opero",
+      "operas",
+      "opera",
+      "operamos",
+      "operáis",
+      "operan"
+    ],
+    "sudar": [
+      "sudo",
+      "sudas",
+      "suda",
+      "sudamos",
+      "sudáis",
+      "sudan"
+    ],
+    "contestar": [
+      "contesto",
+      "contestas",
+      "contesta",
+      "contestamos",
+      "contestáis",
+      "contestan"
+    ],
+    "aprobar": [
+      "apruebo",
+      "apruebas",
+      "aprueba",
+      "aprobamos",
+      "aprobáis",
+      "aprueban"
+    ],
+    "comprar": [
+      "compro",
+      "compras",
+      "compra",
+      "compramos",
+      "compráis",
+      "compran"
+    ],
+    "lastimar": [
+      "lastimo",
+      "lastimas",
+      "lastima",
+      "lastimamos",
+      "lastimáis",
+      "lastiman"
+    ],
+    "susurrar": [
+      "susurro",
+      "susurras",
+      "susurra",
+      "susurramos",
+      "susurráis",
+      "susurran"
+    ],
+    "tantear": [
+      "tanteo",
+      "tanteas",
+      "tantea",
+      "tanteamos",
+      "tanteáis",
+      "tantean"
+    ],
+    "parar": [
+      "paro",
+      "paras",
+      "para",
+      "paramos",
+      "paráis",
+      "paran"
+    ],
+    "montar": [
+      "monto",
+      "montas",
+      "monta",
+      "montamos",
+      "montáis",
+      "montan"
+    ],
+    "clasificar": [
+      "clasifico",
+      "clasificas",
+      "clasifica",
+      "clasificamos",
+      "clasificáis",
+      "clasifican"
+    ],
+    "usar": [
+      "uso",
+      "usas",
+      "usa",
+      "usamos",
+      "usáis",
+      "usan"
+    ],
+    "mostrar": [
+      "muestro",
+      "muestras",
+      "muestra",
+      "mostramos",
+      "mostráis",
+      "muestran"
+    ],
+    "ordenar": [
+      "ordeno",
+      "ordenas",
+      "ordena",
+      "ordenamos",
+      "ordenáis",
+      "ordenan"
+    ],
+    "normalizar": [
+      "normalizo",
+      "normalizas",
+      "normaliza",
+      "normalizamos",
+      "normalizáis",
+      "normalizan"
+    ],
+    "mentar": [
+      "miento",
+      "mientas",
+      "mienta",
+      "mentamos",
+      "mentáis",
+      "mientan"
+    ],
+    "captar": [
+      "capto",
+      "captas",
+      "capta",
+      "captamos",
+      "captáis",
+      "captan"
+    ],
+    "perecer": [
+      "perezco",
+      "pereces",
+      "perece",
+      "perecemos",
+      "perecéis",
+      "perecen"
+    ],
+    "querer": [
+      "quiero",
+      "quieres",
+      "quiere",
+      "queremos",
+      "queréis",
+      "quieren"
+    ],
+    "convenir": [
+      "convengo",
+      "convienes",
+      "conviene",
+      "convenimos",
+      "convenís",
+      "convienen"
+    ],
+    "subrayar": [
+      "subrayo",
+      "subrayas",
+      "subraya",
+      "subrayamos",
+      "subrayáis",
+      "subrayan"
+    ],
+    "manifestar": [
+      "manifiesto",
+      "manifiestas",
+      "manifiesta",
+      "manifestamos",
+      "manifestáis",
+      "manifiestan"
+    ],
+    "soñar": [
+      "sueño",
+      "sueñas",
+      "sueña",
+      "soñamos",
+      "soñáis",
+      "sueñan"
+    ],
+    "avisar": [
+      "aviso",
+      "avisas",
+      "avisa",
+      "avisamos",
+      "avisáis",
+      "avisan"
+    ],
+    "curar": [
+      "curo",
+      "curas",
+      "cura",
+      "curamos",
+      "curáis",
+      "curan"
+    ],
+    "insistir": [
+      "insisto",
+      "insistes",
+      "insiste",
+      "insistimos",
+      "insistís",
+      "insisten"
+    ],
+    "regar": [
+      "riego",
+      "riegas",
+      "riega",
+      "regamos",
+      "regáis",
+      "riegan"
+    ],
+    "presuponer": [
+      "presupongo",
+      "presupones",
+      "presupone",
+      "presuponemos",
+      "presuponéis",
+      "presuponen"
+    ],
+    "felicitar": [
+      "felicito",
+      "felicitas",
+      "felicita",
+      "felicitamos",
+      "felicitáis",
+      "felicitan"
+    ],
+    "abandonar": [
+      "abandono",
+      "abandonas",
+      "abandona",
+      "abandonamos",
+      "abandonáis",
+      "abandonan"
+    ],
+    "prometer": [
+      "prometo",
+      "prometes",
+      "promete",
+      "prometemos",
+      "prometéis",
+      "prometen"
+    ],
+    "trabar": [
+      "trabo",
+      "trabas",
+      "traba",
+      "trabamos",
+      "trabáis",
+      "traban"
+    ],
+    "completar": [
+      "completo",
+      "completas",
+      "completa",
+      "completamos",
+      "completáis",
+      "completan"
+    ],
+    "empeorar": [
+      "empeoro",
+      "empeoras",
+      "empeora",
+      "empeoramos",
+      "empeoráis",
+      "empeoran"
+    ],
+    "anotar": [
+      "anoto",
+      "anotas",
+      "anota",
+      "anotamos",
+      "anotáis",
+      "anotan"
+    ],
+    "jugar": [
+      "juego",
+      "juegas",
+      "juega",
+      "jugamos",
+      "jugáis",
+      "juegan"
+    ],
+    "dudar": [
+      "dudo",
+      "dudas",
+      "duda",
+      "dudamos",
+      "dudáis",
+      "dudan"
+    ],
+    "desempeñar": [
+      "desempeño",
+      "desempeñas",
+      "desempeña",
+      "desempeñamos",
+      "desempeñáis",
+      "desempeñan"
+    ],
+    "gestionar": [
+      "gestiono",
+      "gestionas",
+      "gestiona",
+      "gestionamos",
+      "gestionáis",
+      "gestionan"
+    ],
+    "regresar": [
+      "regreso",
+      "regresas",
+      "regresa",
+      "regresamos",
+      "regresáis",
+      "regresan"
+    ],
+    "escoger": [
+      "escojo",
+      "escoges",
+      "escoge",
+      "escogemos",
+      "escogéis",
+      "escogen"
+    ],
+    "reciclar": [
+      "reciclo",
+      "reciclas",
+      "recicla",
+      "reciclamos",
+      "recicláis",
+      "reciclan"
+    ],
+    "contraer": [
+      "contrtraigo",
+      "contrtraes",
+      "contrtrae",
+      "contrtraemos",
+      "contrtraéis",
+      "contrtraen"
+    ],
+    "enrojecer": [
+      "enrojezco",
+      "enrojeces",
+      "enrojece",
+      "enrojecemos",
+      "enrojecéis",
+      "enrojecen"
+    ],
+    "adaptar": [
+      "adapto",
+      "adaptas",
+      "adapta",
+      "adaptamos",
+      "adaptáis",
+      "adaptan"
+    ],
+    "atacar": [
+      "ataco",
+      "atacas",
+      "ataca",
+      "atacamos",
+      "atacáis",
+      "atacan"
+    ],
+    "originar": [
+      "origino",
+      "originas",
+      "origina",
+      "originamos",
+      "origináis",
+      "originan"
+    ],
+    "contar": [
+      "cuento",
+      "cuentas",
+      "cuenta",
+      "contamos",
+      "contáis",
+      "cuentan"
+    ],
+    "liderar": [
+      "lidero",
+      "lideras",
+      "lidera",
+      "lideramos",
+      "lideráis",
+      "lideran"
+    ],
+    "festejar": [
+      "festejo",
+      "festejas",
+      "festeja",
+      "festejamos",
+      "festejáis",
+      "festejan"
+    ],
+    "peinar": [
+      "peino",
+      "peinas",
+      "peina",
+      "peinamos",
+      "peináis",
+      "peinan"
+    ],
+    "glorificar": [
+      "glorifico",
+      "glorificas",
+      "glorifica",
+      "glorificamos",
+      "glorificáis",
+      "glorifican"
+    ],
+    "reprobar": [
+      "repruebo",
+      "repruebas",
+      "reprueba",
+      "reprobamos",
+      "reprobáis",
+      "reprueban"
+    ],
+    "disparar": [
+      "disparo",
+      "disparas",
+      "dispara",
+      "disparamos",
+      "disparáis",
+      "disparan"
+    ],
+    "recluir": [
+      "recluyo",
+      "recluyes",
+      "recluye",
+      "recluimos",
+      "recluís",
+      "recluyen"
+    ],
+    "placer": [
+      "plazco",
+      "places",
+      "place",
+      "placemos",
+      "placéis",
+      "placen"
+    ],
+    "desarrollar": [
+      "desarrollo",
+      "desarrollas",
+      "desarrolla",
+      "desarrollamos",
+      "desarrolláis",
+      "desarrollan"
+    ],
+    "concentrar": [
+      "concentro",
+      "concentras",
+      "concentra",
+      "concentramos",
+      "concentráis",
+      "concentran"
+    ],
+    "solucionar": [
+      "soluciono",
+      "solucionas",
+      "soluciona",
+      "solucionamos",
+      "solucionáis",
+      "solucionan"
+    ],
+    "raspar": [
+      "raspo",
+      "raspas",
+      "raspa",
+      "raspamos",
+      "raspáis",
+      "raspan"
+    ],
+    "impresionar": [
+      "impresiono",
+      "impresionas",
+      "impresiona",
+      "impresionamos",
+      "impresionáis",
+      "impresionan"
+    ],
+    "zumbar": [
+      "zumbo",
+      "zumbas",
+      "zumba",
+      "zumbamos",
+      "zumbáis",
+      "zumban"
+    ],
+    "vocalizar": [
+      "vocalizo",
+      "vocalizas",
+      "vocaliza",
+      "vocalizamos",
+      "vocalizáis",
+      "vocalizan"
+    ],
+    "creer": [
+      "creo",
+      "crees",
+      "cree",
+      "creemos",
+      "creéis",
+      "creen"
+    ],
+    "morder": [
+      "muerdo",
+      "muerdes",
+      "muerde",
+      "mordemos",
+      "mordéis",
+      "muerden"
+    ],
+    "encender": [
+      "enciendo",
+      "enciendes",
+      "enciende",
+      "encendemos",
+      "encendéis",
+      "encienden"
+    ],
+    "plasmar": [
+      "plasmo",
+      "plasmas",
+      "plasma",
+      "plasmamos",
+      "plasmáis",
+      "plasman"
+    ],
+    "conocer": [
+      "conozco",
+      "conoces",
+      "conoce",
+      "conocemos",
+      "conocéis",
+      "conocen"
+    ],
+    "confundir": [
+      "confundo",
+      "confundes",
+      "confunde",
+      "confundimos",
+      "confundís",
+      "confunden"
+    ],
+    "consultar": [
+      "consulto",
+      "consultas",
+      "consulta",
+      "consultamos",
+      "consultáis",
+      "consultan"
+    ],
+    "aparecer": [
+      "aparezco",
+      "apareces",
+      "aparece",
+      "aparecemos",
+      "aparecéis",
+      "aparecen"
+    ],
+    "preferir": [
+      "prefiero",
+      "prefieres",
+      "prefiere",
+      "preferimos",
+      "preferís",
+      "prefieren"
+    ],
+    "ducharse": [
+      "me ducho",
+      "te duchas",
+      "se ducha",
+      "nos duchamos",
+      "os ducháis",
+      "se duchan"
+    ],
+    "recostar": [
+      "recuesto",
+      "recuestas",
+      "recuesta",
+      "recostamos",
+      "recostáis",
+      "recuestan"
+    ],
+    "velar": [
+      "velo",
+      "velas",
+      "vela",
+      "velamos",
+      "veláis",
+      "velan"
+    ],
+    "envolver": [
+      "envuelvo",
+      "envuelves",
+      "envuelve",
+      "envolvemos",
+      "envolvéis",
+      "envuelven"
+    ],
+    "actuar": [
+      "actúo",
+      "actúas",
+      "actúa",
+      "actuamos",
+      "actuáis",
+      "actúan"
+    ],
+    "favorecer": [
+      "favorezco",
+      "favoreces",
+      "favorece",
+      "favorecemos",
+      "favorecéis",
+      "favorecen"
+    ],
+    "odiar": [
+      "odio",
+      "odias",
+      "odia",
+      "odiamos",
+      "odiáis",
+      "odian"
+    ],
+    "agregar": [
+      "agrego",
+      "agregas",
+      "agrega",
+      "agregamos",
+      "agregáis",
+      "agregan"
+    ],
+    "bromear": [
+      "bromeo",
+      "bromeas",
+      "bromea",
+      "bromeamos",
+      "bromeáis",
+      "bromean"
+    ],
+    "gobernar": [
+      "gobierno",
+      "gobiernas",
+      "gobierna",
+      "gobernamos",
+      "gobernáis",
+      "gobiernan"
+    ],
+    "consolar": [
+      "consolo",
+      "consolas",
+      "consola",
+      "consolamos",
+      "consoláis",
+      "consolan"
+    ],
+    "aterrizar": [
+      "aterrizo",
+      "aterrizas",
+      "aterriza",
+      "aterrizamos",
+      "aterrizáis",
+      "aterrizan"
+    ],
+    "romper": [
+      "rompo",
+      "rompes",
+      "rompe",
+      "rompemos",
+      "rompéis",
+      "rompen"
+    ],
+    "castigar": [
+      "castigo",
+      "castigas",
+      "castiga",
+      "castigamos",
+      "castigáis",
+      "castigan"
+    ],
+    "rogar": [
+      "ruego",
+      "ruegas",
+      "ruega",
+      "rogamos",
+      "rogáis",
+      "ruegan"
+    ],
+    "torcer": [
+      "tuerzo",
+      "tuerces",
+      "tuerce",
+      "torcemos",
+      "torcéis",
+      "tuercen"
+    ],
+    "utilizar": [
+      "utilizo",
+      "utilizas",
+      "utiliza",
+      "utilizamos",
+      "utilizáis",
+      "utilizan"
+    ],
+    "grabar": [
+      "grabo",
+      "grabas",
+      "graba",
+      "grabamos",
+      "grabáis",
+      "graban"
+    ],
+    "afligir": [
+      "aflijo",
+      "afliges",
+      "aflige",
+      "afligimos",
+      "afligís",
+      "afligen"
+    ],
+    "teñir": [
+      "tiño",
+      "tiñes",
+      "tiñe",
+      "teñimos",
+      "teñís",
+      "tiñen"
+    ],
+    "barrer": [
+      "barro",
+      "barres",
+      "barre",
+      "barremos",
+      "barréis",
+      "barren"
+    ],
+    "encargar": [
+      "encargo",
+      "encargas",
+      "encarga",
+      "encargamos",
+      "encargáis",
+      "encargan"
+    ],
+    "buscar": [
+      "busco",
+      "buscas",
+      "busca",
+      "buscamos",
+      "buscáis",
+      "buscan"
+    ],
+    "tropezar": [
+      "tropiezo",
+      "tropiezas",
+      "tropieza",
+      "tropezamos",
+      "tropezáis",
+      "tropiezan"
+    ],
+    "mantener": [
+      "mantengo",
+      "mantienes",
+      "mantiene",
+      "mantenemos",
+      "mantenéis",
+      "mantienen"
+    ],
+    "circular": [
+      "circulo",
+      "circulas",
+      "circula",
+      "circulamos",
+      "circuláis",
+      "circulan"
+    ],
+    "sumergir": [
+      "sumerjo",
+      "sumerges",
+      "sumerge",
+      "sumergimos",
+      "sumergís",
+      "sumergen"
+    ],
+    "realizar": [
+      "realizo",
+      "realizas",
+      "realiza",
+      "realizamos",
+      "realizáis",
+      "realizan"
+    ],
+    "valer": [
+      "valgo",
+      "vales",
+      "vale",
+      "valemos",
+      "valéis",
+      "valen"
+    ],
+    "enojar": [
+      "enojo",
+      "enojas",
+      "enoja",
+      "enojamos",
+      "enojáis",
+      "enojan"
+    ],
+    "alegrar": [
+      "alegro",
+      "alegras",
+      "alegra",
+      "alegramos",
+      "alegráis",
+      "alegran"
+    ],
+    "comunicar": [
+      "comunico",
+      "comunicas",
+      "comunica",
+      "comunicamos",
+      "comunicáis",
+      "comunican"
+    ],
+    "gratificar": [
+      "gratifico",
+      "gratificas",
+      "gratifica",
+      "gratificamos",
+      "gratificáis",
+      "gratifican"
+    ],
+    "rozar": [
+      "rozo",
+      "rozas",
+      "roza",
+      "rozamos",
+      "rozáis",
+      "rozan"
+    ],
+    "convivir": [
+      "convivo",
+      "convives",
+      "convive",
+      "convivimos",
+      "convivís",
+      "conviven"
+    ],
+    "cultivar": [
+      "cultivo",
+      "cultivas",
+      "cultiva",
+      "cultivamos",
+      "cultiváis",
+      "cultivan"
+    ],
+    "transmitir": [
+      "transmito",
+      "transmites",
+      "transmite",
+      "transmitimos",
+      "transmitís",
+      "transmiten"
+    ],
+    "describir": [
+      "describo",
+      "describes",
+      "describe",
+      "describimos",
+      "describís",
+      "describen"
+    ],
+    "escanear": [
+      "escaneo",
+      "escaneas",
+      "escanea",
+      "escaneamos",
+      "escaneáis",
+      "escanean"
+    ],
+    "saludar": [
+      "saludo",
+      "saludas",
+      "saluda",
+      "saludamos",
+      "saludáis",
+      "saludan"
+    ],
+    "evitar": [
+      "evito",
+      "evitas",
+      "evita",
+      "evitamos",
+      "evitáis",
+      "evitan"
+    ],
+    "empezar": [
+      "empiezo",
+      "empiezas",
+      "empieza",
+      "empezamos",
+      "empezáis",
+      "empiezan"
+    ],
+    "acercar": [
+      "acerco",
+      "acercas",
+      "acerca",
+      "acercamos",
+      "acercáis",
+      "acercan"
+    ],
+    "girar": [
+      "giro",
+      "giras",
+      "gira",
+      "giramos",
+      "giráis",
+      "giran"
+    ],
+    "amarrar": [
+      "amarro",
+      "amarras",
+      "amarra",
+      "amarramos",
+      "amarráis",
+      "amarran"
+    ],
+    "recaer": [
+      "recaigo",
+      "recaes",
+      "recae",
+      "recaemos",
+      "recaéis",
+      "recaen"
+    ],
+    "cruzar": [
+      "cruzo",
+      "cruzas",
+      "cruza",
+      "cruzamos",
+      "cruzáis",
+      "cruzan"
+    ],
+    "convertir": [
+      "convierto",
+      "conviertes",
+      "convierte",
+      "convertimos",
+      "convertís",
+      "convierten"
+    ],
+    "causar": [
+      "causo",
+      "causas",
+      "causa",
+      "causamos",
+      "causáis",
+      "causan"
+    ],
+    "importar": [
+      "importo",
+      "importas",
+      "importa",
+      "importamos",
+      "importáis",
+      "importan"
+    ],
+    "retener": [
+      "retengo",
+      "retienes",
+      "retiene",
+      "retenemos",
+      "retenéis",
+      "retienen"
+    ],
+    "apartar": [
+      "aparto",
+      "apartas",
+      "aparta",
+      "apartamos",
+      "apartáis",
+      "apartan"
+    ],
+    "sostener": [
+      "sostengo",
+      "sostienes",
+      "sostiene",
+      "sostenemos",
+      "sostenéis",
+      "sostienen"
+    ],
+    "acordar": [
+      "acuerdo",
+      "acuerdas",
+      "acuerda",
+      "acordamos",
+      "acordáis",
+      "acuerdan"
+    ],
+    "esculpir": [
+      "esculpo",
+      "esculpes",
+      "esculpe",
+      "esculpimos",
+      "esculpís",
+      "esculpen"
+    ],
+    "diluir": [
+      "diluo",
+      "dilues",
+      "dilue",
+      "diluimos",
+      "diluís",
+      "diluen"
+    ],
+    "practicar": [
+      "practico",
+      "practicas",
+      "practica",
+      "practicamos",
+      "practicáis",
+      "practican"
+    ],
+    "competir": [
+      "compito",
+      "compites",
+      "compite",
+      "competimos",
+      "competís",
+      "compiten"
+    ],
+    "tabular": [
+      "tabulo",
+      "tabulas",
+      "tabula",
+      "tabulamos",
+      "tabuláis",
+      "tabulan"
+    ],
+    "contaminar": [
+      "contamino",
+      "contaminas",
+      "contamina",
+      "contaminamos",
+      "contamináis",
+      "contaminan"
+    ],
+    "palpar": [
+      "palpo",
+      "palpas",
+      "palpa",
+      "palpamos",
+      "palpáis",
+      "palpan"
+    ],
+    "cuidar": [
+      "cuido",
+      "cuidas",
+      "cuida",
+      "cuidamos",
+      "cuidáis",
+      "cuidan"
+    ],
+    "contactar": [
+      "contacto",
+      "contactas",
+      "contacta",
+      "contactamos",
+      "contactáis",
+      "contactan"
+    ],
+    "oír": [
+      "oigo",
+      "oyes",
+      "oye",
+      "oímos",
+      "oís",
+      "oyen"
+    ],
+    "excluir": [
+      "excluyo",
+      "excluyes",
+      "excluye",
+      "excluimos",
+      "excluís",
+      "excluyen"
+    ],
+    "ayudar": [
+      "ayudo",
+      "ayudas",
+      "ayuda",
+      "ayudamos",
+      "ayudáis",
+      "ayudan"
+    ]
+  },
+  "sources": {
+    "difundir": [
+      "verbs.json"
+    ],
+    "rebotar": [
+      "gen_spanish.js"
+    ],
+    "reventar": [
+      "gen_spanish.js"
+    ],
+    "excavar": [
+      "gen_spanish.js"
+    ],
+    "mover": [
+      "verbs.json",
+      "gen_spanish.js"
+    ],
+    "bucear": [
+      "gen_spanish.js"
+    ],
+    "desviar": [
+      "gen_spanish.js"
+    ],
+    "estirar": [
+      "verbs.json"
+    ],
+    "contratar": [
+      "verbs.json"
+    ],
+    "temblar": [
+      "gen_spanish.js"
+    ],
+    "inflar": [
+      "gen_spanish.js"
+    ],
+    "cubrir": [
+      "verbs.json",
+      "gen_spanish.js"
+    ],
+    "dibujar": [
+      "verbs.json",
+      "gen_spanish.js"
+    ],
+    "mugir": [
+      "gen_spanish.js"
+    ],
+    "emplear": [
+      "verbs.json"
+    ],
+    "explotar": [
+      "verbs.json"
+    ],
+    "despegar": [
+      "verbs.json"
+    ],
+    "descargar": [
+      "verbs.json"
+    ],
+    "alcanzar": [
+      "verbs.json",
+      "gen_spanish.js"
+    ],
+    "pactar": [
+      "gen_spanish.js"
+    ],
+    "descender": [
+      "gen_spanish.js"
+    ],
+    "valorar": [
+      "gen_spanish.js"
+    ],
+    "rebajar": [
+      "gen_spanish.js"
+    ],
+    "envenenar": [
+      "verbs.json"
+    ],
+    "devolver": [
+      "verbs.json",
+      "gen_spanish.js"
+    ],
+    "imponer": [
+      "gen_spanish.js"
+    ],
+    "condenar": [
+      "verbs.json"
+    ],
+    "reducir": [
+      "verbs.json",
+      "gen_spanish.js"
+    ],
+    "definir": [
+      "verbs.json",
+      "gen_spanish.js"
+    ],
+    "atribuir": [
+      "gen_spanish.js"
+    ],
+    "esparcir": [
+      "gen_spanish.js"
+    ],
+    "expresar": [
+      "verbs.json"
+    ],
+    "repetir": [
+      "verbs.json",
+      "gen_spanish.js"
+    ],
+    "armar": [
+      "verbs.json"
+    ],
+    "divertir": [
+      "verbs.json",
+      "gen_spanish.js"
+    ],
+    "aprovechar": [
+      "verbs.json"
+    ],
+    "mejorar": [
+      "verbs.json",
+      "gen_spanish.js"
+    ],
+    "frustrar": [
+      "verbs.json"
+    ],
+    "comenzar": [
+      "verbs.json",
+      "gen_spanish.js"
+    ],
+    "provenir": [
+      "gen_spanish.js"
+    ],
+    "presentar": [
+      "verbs.json"
+    ],
+    "negociar": [
+      "verbs.json"
+    ],
+    "vestir": [
+      "gen_spanish.js"
+    ],
+    "reproducir": [
+      "gen_spanish.js"
+    ],
+    "matar": [
+      "verbs.json"
+    ],
+    "mencionar": [
+      "gen_spanish.js"
+    ],
+    "denunciar": [
+      "verbs.json"
+    ],
+    "señalar": [
+      "gen_spanish.js"
+    ],
+    "depender": [
+      "verbs.json",
+      "gen_spanish.js"
+    ],
+    "deshacer": [
+      "gen_spanish.js"
+    ],
+    "dominar": [
+      "verbs.json"
+    ],
+    "concluir": [
+      "verbs.json",
+      "gen_spanish.js"
+    ],
+    "aburrir": [
+      "verbs.json"
+    ],
+    "leer": [
+      "verbs.json",
+      "gen_spanish.js"
+    ],
+    "despedirse": [
+      "verbs.json"
+    ],
+    "organizar": [
+      "verbs.json",
+      "gen_spanish.js"
+    ],
+    "acompañar": [
+      "verbs.json",
+      "gen_spanish.js"
+    ],
+    "debatir": [
+      "verbs.json"
+    ],
+    "deslizar": [
+      "verbs.json"
+    ],
+    "sobrevenir": [
+      "gen_spanish.js"
+    ],
+    "conseguir": [
+      "verbs.json",
+      "gen_spanish.js"
+    ],
+    "reparar": [
+      "verbs.json"
+    ],
+    "mentir": [
+      "verbs.json",
+      "gen_spanish.js"
+    ],
+    "temer": [
+      "gen_spanish.js"
+    ],
+    "vender": [
+      "verbs.json",
+      "gen_spanish.js"
+    ],
+    "morir": [
+      "verbs.json",
+      "gen_spanish.js"
+    ],
+    "soltar": [
+      "verbs.json",
+      "gen_spanish.js"
+    ],
+    "quemar": [
+      "verbs.json",
+      "gen_spanish.js"
+    ],
+    "requerir": [
+      "gen_spanish.js"
+    ],
+    "regatear": [
+      "gen_spanish.js"
+    ],
+    "tener": [
+      "verbs.json",
+      "gen_spanish.js"
+    ],
+    "rayar": [
+      "gen_spanish.js"
+    ],
+    "reaccionar": [
+      "verbs.json",
+      "gen_spanish.js"
+    ],
+    "afeitarse": [
+      "verbs.json"
+    ],
+    "soplar": [
+      "gen_spanish.js"
+    ],
+    "cortar": [
+      "verbs.json",
+      "gen_spanish.js"
+    ],
+    "conducir": [
+      "verbs.json",
+      "gen_spanish.js"
+    ],
+    "soldar": [
+      "gen_spanish.js"
+    ],
+    "alabar": [
+      "gen_spanish.js"
+    ],
+    "transitar": [
+      "gen_spanish.js"
+    ],
+    "trasladar": [
+      "gen_spanish.js"
+    ],
+    "guarecer": [
+      "gen_spanish.js"
+    ],
+    "frenar": [
+      "verbs.json",
+      "gen_spanish.js"
+    ],
+    "hornear": [
+      "verbs.json"
+    ],
+    "planchar": [
+      "verbs.json",
+      "gen_spanish.js"
+    ],
+    "incluir": [
+      "verbs.json",
+      "gen_spanish.js"
+    ],
+    "vedar": [
+      "gen_spanish.js"
+    ],
+    "gritar": [
+      "verbs.json",
+      "gen_spanish.js"
+    ],
+    "coger": [
+      "verbs.json",
+      "gen_spanish.js"
+    ],
+    "quebrar": [
+      "gen_spanish.js"
+    ],
+    "sacar": [
+      "verbs.json",
+      "gen_spanish.js"
+    ],
+    "pasar": [
+      "gen_spanish.js"
+    ],
+    "alquilar": [
+      "verbs.json",
+      "gen_spanish.js"
+    ],
+    "empujar": [
+      "verbs.json",
+      "gen_spanish.js"
+    ],
+    "volver": [
+      "verbs.json",
+      "gen_spanish.js"
+    ],
+    "venir": [
+      "verbs.json",
+      "gen_spanish.js"
+    ],
+    "presentir": [
+      "gen_spanish.js"
+    ],
+    "diferir": [
+      "gen_spanish.js"
+    ],
+    "aprehender": [
+      "gen_spanish.js"
+    ],
+    "plantar": [
+      "verbs.json",
+      "gen_spanish.js"
+    ],
+    "gozar": [
+      "verbs.json",
+      "gen_spanish.js"
+    ],
+    "helar": [
+      "gen_spanish.js"
+    ],
+    "palidecer": [
+      "gen_spanish.js"
+    ],
+    "manipular": [
+      "gen_spanish.js"
+    ],
+    "estar": [
+      "verbs.json",
+      "gen_spanish.js"
+    ],
+    "proponer": [
+      "verbs.json",
+      "gen_spanish.js"
+    ],
+    "tatuar": [
+      "gen_spanish.js"
+    ],
+    "preguntar": [
+      "verbs.json",
+      "gen_spanish.js"
+    ],
+    "poblar": [
+      "gen_spanish.js"
+    ],
+    "examinar": [
+      "verbs.json",
+      "gen_spanish.js"
+    ],
+    "atar": [
+      "gen_spanish.js"
+    ],
+    "embarazar": [
+      "verbs.json"
+    ],
+    "considerar": [
+      "verbs.json"
+    ],
+    "oscilar": [
+      "gen_spanish.js"
+    ],
+    "redactar": [
+      "gen_spanish.js"
+    ],
+    "construir": [
+      "verbs.json",
+      "gen_spanish.js"
+    ],
+    "reaparecer": [
+      "gen_spanish.js"
+    ],
+    "relucir": [
+      "gen_spanish.js"
+    ],
+    "disentir": [
+      "gen_spanish.js"
+    ],
+    "abstraer": [
+      "gen_spanish.js"
+    ],
+    "picar": [
+      "verbs.json",
+      "gen_spanish.js"
+    ],
+    "rendir": [
+      "gen_spanish.js"
+    ],
+    "resolver": [
+      "verbs.json",
+      "gen_spanish.js"
+    ],
+    "molestar": [
+      "verbs.json",
+      "gen_spanish.js"
+    ],
+    "estrenar": [
+      "verbs.json",
+      "gen_spanish.js"
+    ],
+    "contagiar": [
+      "verbs.json"
+    ],
+    "nadar": [
+      "verbs.json",
+      "gen_spanish.js"
+    ],
+    "combatir": [
+      "verbs.json"
+    ],
+    "distribuir": [
+      "verbs.json",
+      "gen_spanish.js"
+    ],
+    "titubear": [
+      "gen_spanish.js"
+    ],
+    "deducir": [
+      "gen_spanish.js"
+    ],
+    "localizar": [
+      "gen_spanish.js"
+    ],
+    "comer": [
+      "verbs.json",
+      "gen_spanish.js"
+    ],
+    "sentarse": [
+      "verbs.json"
+    ],
+    "garantizar": [
+      "verbs.json"
+    ],
+    "amar": [
+      "verbs.json",
+      "gen_spanish.js"
+    ],
+    "cocinar": [
+      "verbs.json",
+      "gen_spanish.js"
+    ],
+    "relajarse": [
+      "verbs.json"
+    ],
+    "transferir": [
+      "gen_spanish.js"
+    ],
+    "hender": [
+      "gen_spanish.js"
+    ],
+    "fingir": [
+      "verbs.json",
+      "gen_spanish.js"
+    ],
+    "entrevistar": [
+      "verbs.json"
+    ],
+    "discutir": [
+      "verbs.json"
+    ],
+    "registrar": [
+      "gen_spanish.js"
+    ],
+    "amanecer": [
+      "gen_spanish.js"
+    ],
+    "agrupar": [
+      "verbs.json"
+    ],
+    "contradecir": [
+      "gen_spanish.js"
+    ],
+    "escuchar": [
+      "verbs.json",
+      "gen_spanish.js"
+    ],
+    "florecer": [
+      "gen_spanish.js"
+    ],
+    "especializar": [
+      "verbs.json"
+    ],
+    "maулlar": [
+      "verbs.json"
+    ],
+    "encerrar": [
+      "verbs.json"
+    ],
+    "retraer": [
+      "gen_spanish.js"
+    ],
+    "suceder": [
+      "gen_spanish.js"
+    ],
+    "navegar": [
+      "gen_spanish.js"
+    ],
+    "destruir": [
+      "verbs.json",
+      "gen_spanish.js"
+    ],
+    "entristecer": [
+      "verbs.json",
+      "gen_spanish.js"
+    ],
+    "celebrar": [
+      "verbs.json",
+      "gen_spanish.js"
+    ],
+    "tentar": [
+      "gen_spanish.js"
+    ],
+    "asentir": [
+      "gen_spanish.js"
+    ],
+    "agitar": [
+      "gen_spanish.js"
+    ],
+    "desterrar": [
+      "gen_spanish.js"
+    ],
+    "recomponer": [
+      "gen_spanish.js"
+    ],
+    "cambiar": [
+      "verbs.json",
+      "gen_spanish.js"
+    ],
+    "imaginar": [
+      "verbs.json",
+      "gen_spanish.js"
+    ],
+    "saborear": [
+      "gen_spanish.js"
+    ],
+    "repartir": [
+      "verbs.json",
+      "gen_spanish.js"
+    ],
+    "almorzar": [
+      "verbs.json",
+      "gen_spanish.js"
+    ],
+    "costar": [
+      "verbs.json",
+      "gen_spanish.js"
+    ],
+    "quejarse": [
+      "verbs.json"
+    ],
+    "abastecer": [
+      "gen_spanish.js"
+    ],
+    "exigir": [
+      "verbs.json",
+      "gen_spanish.js"
+    ],
+    "confirmar": [
+      "verbs.json"
+    ],
+    "chocar": [
+      "verbs.json",
+      "gen_spanish.js"
+    ],
+    "despedir": [
+      "verbs.json",
+      "gen_spanish.js"
+    ],
+    "flotar": [
+      "verbs.json",
+      "gen_spanish.js"
+    ],
+    "verter": [
+      "gen_spanish.js"
+    ],
+    "ejercer": [
+      "verbs.json"
+    ],
+    "reunir": [
+      "verbs.json"
+    ],
+    "exportar": [
+      "verbs.json"
+    ],
+    "pecar": [
+      "verbs.json",
+      "gen_spanish.js"
+    ],
+    "tragar": [
+      "gen_spanish.js"
+    ],
+    "votar": [
+      "verbs.json",
+      "gen_spanish.js"
+    ],
+    "rodar": [
+      "gen_spanish.js"
+    ],
+    "cobrar": [
+      "verbs.json"
+    ],
+    "diseñar": [
+      "verbs.json"
+    ],
+    "justificar": [
+      "gen_spanish.js"
+    ],
+    "sonar": [
+      "gen_spanish.js"
+    ],
+    "correr": [
+      "verbs.json",
+      "gen_spanish.js"
+    ],
+    "facilitar": [
+      "verbs.json",
+      "gen_spanish.js"
+    ],
+    "pertenecer": [
+      "verbs.json",
+      "gen_spanish.js"
+    ],
+    "descubrir": [
+      "verbs.json",
+      "gen_spanish.js"
+    ],
+    "tumbar": [
+      "gen_spanish.js"
+    ],
+    "andar": [
+      "verbs.json",
+      "gen_spanish.js"
+    ],
+    "vencer": [
+      "verbs.json",
+      "gen_spanish.js"
+    ],
+    "jalar": [
+      "verbs.json"
+    ],
+    "bautizar": [
+      "verbs.json"
+    ],
+    "aumentar": [
+      "verbs.json"
+    ],
+    "agarrar": [
+      "verbs.json"
+    ],
+    "impulsar": [
+      "gen_spanish.js"
+    ],
+    "desear": [
+      "verbs.json"
+    ],
+    "expedir": [
+      "gen_spanish.js"
+    ],
+    "inferir": [
+      "gen_spanish.js"
+    ],
+    "editar": [
+      "verbs.json",
+      "gen_spanish.js"
+    ],
+    "fumar": [
+      "verbs.json"
+    ],
+    "sonreír": [
+      "verbs.json",
+      "gen_spanish.js"
+    ],
+    "besar": [
+      "verbs.json",
+      "gen_spanish.js"
+    ],
+    "despertar": [
+      "verbs.json",
+      "gen_spanish.js"
+    ],
+    "planificar": [
+      "verbs.json"
+    ],
+    "batir": [
+      "verbs.json"
+    ],
+    "urbanizar": [
+      "gen_spanish.js"
+    ],
+    "firmar": [
+      "verbs.json",
+      "gen_spanish.js"
+    ],
+    "ocupar": [
+      "verbs.json",
+      "gen_spanish.js"
+    ],
+    "jurar": [
+      "gen_spanish.js"
+    ],
+    "revisar": [
+      "gen_spanish.js"
+    ],
+    "lavarse": [
+      "verbs.json"
+    ],
+    "conservar": [
+      "verbs.json"
+    ],
+    "escalar": [
+      "verbs.json"
+    ],
+    "complacer": [
+      "gen_spanish.js"
+    ],
+    "saltar": [
+      "verbs.json",
+      "gen_spanish.js"
+    ],
+    "lograr": [
+      "verbs.json"
+    ],
+    "dar": [
+      "verbs.json",
+      "gen_spanish.js"
+    ],
+    "fraccionar": [
+      "verbs.json"
+    ],
+    "contribuir": [
+      "verbs.json",
+      "gen_spanish.js"
+    ],
+    "asegurar": [
+      "verbs.json"
+    ],
+    "imprimir": [
+      "verbs.json",
+      "gen_spanish.js"
+    ],
+    "producir": [
+      "verbs.json",
+      "gen_spanish.js"
+    ],
+    "ampliar": [
+      "verbs.json"
+    ],
+    "llevar": [
+      "verbs.json",
+      "gen_spanish.js"
+    ],
+    "efectuar": [
+      "verbs.json"
+    ],
+    "engrandecer": [
+      "gen_spanish.js"
+    ],
+    "juntar": [
+      "verbs.json"
+    ],
+    "tratar": [
+      "gen_spanish.js"
+    ],
+    "admitir": [
+      "verbs.json",
+      "gen_spanish.js"
+    ],
+    "mandar": [
+      "verbs.json",
+      "gen_spanish.js"
+    ],
+    "comprobar": [
+      "verbs.json"
+    ],
+    "determinar": [
+      "verbs.json"
+    ],
+    "aventurar": [
+      "verbs.json"
+    ],
+    "zanjar": [
+      "gen_spanish.js"
+    ],
+    "envejecer": [
+      "gen_spanish.js"
+    ],
+    "alumbrar": [
+      "verbs.json"
+    ],
+    "calmar": [
+      "verbs.json",
+      "gen_spanish.js"
+    ],
+    "acontecer": [
+      "gen_spanish.js"
+    ],
+    "herir": [
+      "gen_spanish.js"
+    ],
+    "encoger": [
+      "gen_spanish.js"
+    ],
+    "rejuvenecer": [
+      "gen_spanish.js"
+    ],
+    "tardar": [
+      "gen_spanish.js"
+    ],
+    "charlar": [
+      "gen_spanish.js"
+    ],
+    "copiar": [
+      "verbs.json"
+    ],
+    "necesitar": [
+      "verbs.json",
+      "gen_spanish.js"
+    ],
+    "rezar": [
+      "gen_spanish.js"
+    ],
+    "divorciarse": [
+      "verbs.json"
+    ],
+    "configurar": [
+      "verbs.json"
+    ],
+    "destacar": [
+      "verbs.json"
+    ],
+    "salar": [
+      "gen_spanish.js"
+    ],
+    "truncar": [
+      "gen_spanish.js"
+    ],
+    "restablecer": [
+      "gen_spanish.js"
+    ],
+    "renovar": [
+      "gen_spanish.js"
+    ],
+    "enriquecer": [
+      "gen_spanish.js"
+    ],
+    "advertir": [
+      "verbs.json",
+      "gen_spanish.js"
+    ],
+    "licuar": [
+      "verbs.json"
+    ],
+    "meter": [
+      "gen_spanish.js"
+    ],
+    "cenar": [
+      "verbs.json",
+      "gen_spanish.js"
+    ],
+    "brincar": [
+      "verbs.json"
+    ],
+    "progresar": [
+      "verbs.json"
+    ],
+    "entretener": [
+      "verbs.json",
+      "gen_spanish.js"
+    ],
+    "divulgar": [
+      "verbs.json"
+    ],
+    "resonar": [
+      "gen_spanish.js"
+    ],
+    "sanar": [
+      "verbs.json",
+      "gen_spanish.js"
+    ],
+    "crear": [
+      "verbs.json",
+      "gen_spanish.js"
+    ],
+    "saber": [
+      "verbs.json",
+      "gen_spanish.js"
+    ],
+    "obedecer": [
+      "verbs.json",
+      "gen_spanish.js"
+    ],
+    "permanecer": [
+      "verbs.json",
+      "gen_spanish.js"
+    ],
+    "revolver": [
+      "gen_spanish.js"
+    ],
+    "llorar": [
+      "verbs.json",
+      "gen_spanish.js"
+    ],
+    "absorber": [
+      "gen_spanish.js"
+    ],
+    "quedar": [
+      "verbs.json"
+    ],
+    "bajar": [
+      "verbs.json",
+      "gen_spanish.js"
+    ],
+    "perseguir": [
+      "verbs.json",
+      "gen_spanish.js"
+    ],
+    "poner": [
+      "verbs.json",
+      "gen_spanish.js"
+    ],
+    "reñir": [
+      "gen_spanish.js"
+    ],
+    "fluir": [
+      "verbs.json",
+      "gen_spanish.js"
+    ],
+    "poder": [
+      "verbs.json",
+      "gen_spanish.js"
+    ],
+    "fracasar": [
+      "verbs.json"
+    ],
+    "crecer": [
+      "verbs.json",
+      "gen_spanish.js"
+    ],
+    "invitar": [
+      "verbs.json",
+      "gen_spanish.js"
+    ],
+    "estrechar": [
+      "verbs.json"
+    ],
+    "deber": [
+      "verbs.json",
+      "gen_spanish.js"
+    ],
+    "adolecer": [
+      "gen_spanish.js"
+    ],
+    "rehacer": [
+      "gen_spanish.js"
+    ],
+    "plogar": [
+      "verbs.json"
+    ],
+    "pisar": [
+      "gen_spanish.js"
+    ],
+    "compartir": [
+      "verbs.json"
+    ],
+    "encantar": [
+      "verbs.json",
+      "gen_spanish.js"
+    ],
+    "generar": [
+      "verbs.json"
+    ],
+    "tejer": [
+      "gen_spanish.js"
+    ],
+    "sorprender": [
+      "verbs.json",
+      "gen_spanish.js"
+    ],
+    "adivinar": [
+      "verbs.json"
+    ],
+    "salpicar": [
+      "gen_spanish.js"
+    ],
+    "identificar": [
+      "verbs.json"
+    ],
+    "zurcir": [
+      "gen_spanish.js"
+    ],
+    "conferir": [
+      "gen_spanish.js"
+    ],
+    "zozobrar": [
+      "gen_spanish.js"
+    ],
+    "colgar": [
+      "verbs.json",
+      "gen_spanish.js"
+    ],
+    "extinguir": [
+      "gen_spanish.js"
+    ],
+    "multiplicar": [
+      "gen_spanish.js"
+    ],
+    "cantar": [
+      "verbs.json",
+      "gen_spanish.js"
+    ],
+    "totalizar": [
+      "gen_spanish.js"
+    ],
+    "pedir": [
+      "verbs.json",
+      "gen_spanish.js"
+    ],
+    "beber": [
+      "verbs.json",
+      "gen_spanish.js"
+    ],
+    "corregir": [
+      "verbs.json",
+      "gen_spanish.js"
+    ],
+    "faltar": [
+      "verbs.json"
+    ],
+    "ejecutar": [
+      "verbs.json"
+    ],
+    "apreciar": [
+      "verbs.json"
+    ],
+    "anunciar": [
+      "verbs.json"
+    ],
+    "recibir": [
+      "verbs.json",
+      "gen_spanish.js"
+    ],
+    "levantar": [
+      "verbs.json"
+    ],
+    "iniciar": [
+      "verbs.json",
+      "gen_spanish.js"
+    ],
+    "postear": [
+      "verbs.json"
+    ],
+    "vagar": [
+      "gen_spanish.js"
+    ],
+    "notar": [
+      "verbs.json",
+      "gen_spanish.js"
+    ],
+    "aceptar": [
+      "verbs.json"
+    ],
+    "freír": [
+      "verbs.json",
+      "gen_spanish.js"
+    ],
+    "ceñir": [
+      "gen_spanish.js"
+    ],
+    "disminuir": [
+      "verbs.json"
+    ],
+    "repasar": [
+      "gen_spanish.js"
+    ],
+    "relacionar": [
+      "gen_spanish.js"
+    ],
+    "extraer": [
+      "gen_spanish.js"
+    ],
+    "acostarse": [
+      "verbs.json"
+    ],
+    "validar": [
+      "gen_spanish.js"
+    ],
+    "secar": [
+      "gen_spanish.js"
+    ],
+    "asistir": [
+      "verbs.json",
+      "gen_spanish.js"
+    ],
+    "reírse": [
+      "verbs.json"
+    ],
+    "regular": [
+      "gen_spanish.js"
+    ],
+    "atardecer": [
+      "gen_spanish.js"
+    ],
+    "gemir": [
+      "gen_spanish.js"
+    ],
+    "presionar": [
+      "verbs.json"
+    ],
+    "conquistar": [
+      "verbs.json"
+    ],
+    "tocar": [
+      "verbs.json",
+      "gen_spanish.js"
+    ],
+    "labrar": [
+      "gen_spanish.js"
+    ],
+    "resignar": [
+      "gen_spanish.js"
+    ],
+    "respetar": [
+      "gen_spanish.js"
+    ],
+    "confesar": [
+      "verbs.json",
+      "gen_spanish.js"
+    ],
+    "donar": [
+      "verbs.json"
+    ],
+    "enterrar": [
+      "gen_spanish.js"
+    ],
+    "mudarse": [
+      "verbs.json"
+    ],
+    "engordar": [
+      "verbs.json"
+    ],
+    "luchar": [
+      "verbs.json",
+      "gen_spanish.js"
+    ],
+    "conmover": [
+      "verbs.json"
+    ],
+    "escapar": [
+      "verbs.json"
+    ],
+    "trabajar": [
+      "verbs.json",
+      "gen_spanish.js"
+    ],
+    "digitar": [
+      "verbs.json"
+    ],
+    "suspirar": [
+      "gen_spanish.js"
+    ],
+    "acortar": [
+      "verbs.json"
+    ],
+    "barajar": [
+      "gen_spanish.js"
+    ],
+    "contemplar": [
+      "verbs.json"
+    ],
+    "entrar": [
+      "verbs.json",
+      "gen_spanish.js"
+    ],
+    "filtrar": [
+      "verbs.json"
+    ],
+    "citar": [
+      "verbs.json"
+    ],
+    "entrenar": [
+      "verbs.json"
+    ],
+    "desafiar": [
+      "verbs.json"
+    ],
+    "indicar": [
+      "verbs.json",
+      "gen_spanish.js"
+    ],
+    "bordar": [
+      "gen_spanish.js"
+    ],
+    "emigrar": [
+      "verbs.json"
+    ],
+    "acostar": [
+      "gen_spanish.js"
+    ],
+    "silbar": [
+      "gen_spanish.js"
+    ],
+    "resistir": [
+      "gen_spanish.js"
+    ],
+    "persistir": [
+      "gen_spanish.js"
+    ],
+    "fallar": [
+      "verbs.json"
+    ],
+    "referir": [
+      "gen_spanish.js"
+    ],
+    "divertirse": [
+      "verbs.json"
+    ],
+    "distinguir": [
+      "verbs.json",
+      "gen_spanish.js"
+    ],
+    "espantar": [
+      "verbs.json"
+    ],
+    "urgir": [
+      "gen_spanish.js"
+    ],
+    "acabar": [
+      "verbs.json"
+    ],
+    "extrañar": [
+      "verbs.json",
+      "gen_spanish.js"
+    ],
+    "merecer": [
+      "verbs.json",
+      "gen_spanish.js"
+    ],
+    "embellecer": [
+      "gen_spanish.js"
+    ],
+    "durar": [
+      "verbs.json"
+    ],
+    "sentirse": [
+      "verbs.json"
+    ],
+    "gotear": [
+      "verbs.json"
+    ],
+    "topar": [
+      "gen_spanish.js"
+    ],
+    "desaparecer": [
+      "verbs.json",
+      "gen_spanish.js"
+    ],
+    "entregar": [
+      "verbs.json"
+    ],
+    "emocionar": [
+      "verbs.json"
+    ],
+    "entender": [
+      "verbs.json",
+      "gen_spanish.js"
+    ],
+    "fabricar": [
+      "verbs.json",
+      "gen_spanish.js"
+    ],
+    "vivir": [
+      "verbs.json",
+      "gen_spanish.js"
+    ],
+    "maquillarse": [
+      "verbs.json"
+    ],
+    "depositar": [
+      "verbs.json"
+    ],
+    "vacunar": [
+      "gen_spanish.js"
+    ],
+    "delinquir": [
+      "gen_spanish.js"
+    ],
+    "proteger": [
+      "verbs.json",
+      "gen_spanish.js"
+    ],
+    "enloquecer": [
+      "gen_spanish.js"
+    ],
+    "frotar": [
+      "verbs.json"
+    ],
+    "funcionar": [
+      "verbs.json",
+      "gen_spanish.js"
+    ],
+    "probar": [
+      "verbs.json",
+      "gen_spanish.js"
+    ],
+    "ocultar": [
+      "verbs.json"
+    ],
+    "cepillar": [
+      "verbs.json"
+    ],
+    "educar": [
+      "verbs.json"
+    ],
+    "traducir": [
+      "verbs.json",
+      "gen_spanish.js"
+    ],
+    "vetar": [
+      "gen_spanish.js"
+    ],
+    "bloquear": [
+      "gen_spanish.js"
+    ],
+    "aplicar": [
+      "verbs.json"
+    ],
+    "dedicar": [
+      "verbs.json"
+    ],
+    "premiar": [
+      "gen_spanish.js"
+    ],
+    "doblar": [
+      "verbs.json"
+    ],
+    "tirar": [
+      "verbs.json",
+      "gen_spanish.js"
+    ],
+    "servir": [
+      "verbs.json",
+      "gen_spanish.js"
+    ],
+    "recoger": [
+      "gen_spanish.js"
+    ],
+    "formular": [
+      "verbs.json"
+    ],
+    "apretar": [
+      "gen_spanish.js"
+    ],
+    "casar": [
+      "verbs.json"
+    ],
+    "detener": [
+      "verbs.json",
+      "gen_spanish.js"
+    ],
+    "sentar": [
+      "verbs.json",
+      "gen_spanish.js"
+    ],
+    "acoger": [
+      "gen_spanish.js"
+    ],
+    "doler": [
+      "verbs.json",
+      "gen_spanish.js"
+    ],
+    "alargar": [
+      "verbs.json"
+    ],
+    "fascinar": [
+      "verbs.json"
+    ],
+    "patinar": [
+      "verbs.json"
+    ],
+    "analizar": [
+      "verbs.json",
+      "gen_spanish.js"
+    ],
+    "esperar": [
+      "verbs.json",
+      "gen_spanish.js"
+    ],
+    "vendar": [
+      "gen_spanish.js"
+    ],
+    "disolver": [
+      "gen_spanish.js"
+    ],
+    "anochecer": [
+      "gen_spanish.js"
+    ],
+    "congelar": [
+      "verbs.json"
+    ],
+    "ondular": [
+      "gen_spanish.js"
+    ],
+    "huir": [
+      "verbs.json",
+      "gen_spanish.js"
+    ],
+    "recordar": [
+      "verbs.json",
+      "gen_spanish.js"
+    ],
+    "introducir": [
+      "verbs.json",
+      "gen_spanish.js"
+    ],
+    "cometer": [
+      "verbs.json",
+      "gen_spanish.js"
+    ],
+    "brotar": [
+      "gen_spanish.js"
+    ],
+    "disponer": [
+      "verbs.json",
+      "gen_spanish.js"
+    ],
+    "cocer": [
+      "verbs.json"
+    ],
+    "apoyar": [
+      "verbs.json"
+    ],
+    "ser": [
+      "verbs.json",
+      "gen_spanish.js"
+    ],
+    "cuidarse": [
+      "verbs.json"
+    ],
+    "forzar": [
+      "verbs.json",
+      "gen_spanish.js"
+    ],
+    "salir": [
+      "verbs.json",
+      "gen_spanish.js"
+    ],
+    "añadir": [
+      "verbs.json",
+      "gen_spanish.js"
+    ],
+    "revelar": [
+      "gen_spanish.js"
+    ],
+    "comprender": [
+      "verbs.json",
+      "gen_spanish.js"
+    ],
+    "simbolizar": [
+      "gen_spanish.js"
+    ],
+    "existir": [
+      "verbs.json",
+      "gen_spanish.js"
+    ],
+    "establecer": [
+      "verbs.json",
+      "gen_spanish.js"
+    ],
+    "consentir": [
+      "gen_spanish.js"
+    ],
+    "quitar": [
+      "verbs.json",
+      "gen_spanish.js"
+    ],
+    "cansar": [
+      "gen_spanish.js"
+    ],
+    "estacionar": [
+      "verbs.json"
+    ],
+    "bullir": [
+      "gen_spanish.js"
+    ],
+    "zarpar": [
+      "gen_spanish.js"
+    ],
+    "exclamar": [
+      "verbs.json"
+    ],
+    "guardar": [
+      "verbs.json",
+      "gen_spanish.js"
+    ],
+    "templar": [
+      "gen_spanish.js"
+    ],
+    "ensuciar": [
+      "verbs.json"
+    ],
+    "ensayar": [
+      "verbs.json",
+      "gen_spanish.js"
+    ],
+    "observar": [
+      "verbs.json"
+    ],
+    "declarar": [
+      "verbs.json"
+    ],
+    "exponer": [
+      "verbs.json",
+      "gen_spanish.js"
+    ],
+    "seguir": [
+      "verbs.json",
+      "gen_spanish.js"
+    ],
+    "desayunar": [
+      "verbs.json",
+      "gen_spanish.js"
+    ],
+    "predicar": [
+      "verbs.json"
+    ],
+    "comparar": [
+      "verbs.json",
+      "gen_spanish.js"
+    ],
+    "explicar": [
+      "verbs.json",
+      "gen_spanish.js"
+    ],
+    "regir": [
+      "gen_spanish.js"
+    ],
+    "lavar": [
+      "verbs.json",
+      "gen_spanish.js"
+    ],
+    "enfermar": [
+      "verbs.json"
+    ],
+    "caer": [
+      "verbs.json",
+      "gen_spanish.js"
+    ],
+    "acusar": [
+      "verbs.json"
+    ],
+    "pelar": [
+      "gen_spanish.js"
+    ],
+    "rasurar": [
+      "verbs.json"
+    ],
+    "elegir": [
+      "verbs.json",
+      "gen_spanish.js"
+    ],
+    "agradecer": [
+      "verbs.json",
+      "gen_spanish.js"
+    ],
+    "sustraer": [
+      "gen_spanish.js"
+    ],
+    "convalecer": [
+      "gen_spanish.js"
+    ],
+    "madrugar": [
+      "gen_spanish.js"
+    ],
+    "dividir": [
+      "verbs.json",
+      "gen_spanish.js"
+    ],
+    "verificar": [
+      "verbs.json"
+    ],
+    "permitir": [
+      "verbs.json",
+      "gen_spanish.js"
+    ],
+    "compadecer": [
+      "gen_spanish.js"
+    ],
+    "humedecer": [
+      "gen_spanish.js"
+    ],
+    "equivocar": [
+      "verbs.json"
+    ],
+    "suponer": [
+      "verbs.json",
+      "gen_spanish.js"
+    ],
+    "lanzar": [
+      "verbs.json",
+      "gen_spanish.js"
+    ],
+    "informar": [
+      "gen_spanish.js"
+    ],
+    "encanecer": [
+      "gen_spanish.js"
+    ],
+    "hacer": [
+      "verbs.json",
+      "gen_spanish.js"
+    ],
+    "ocurrir": [
+      "verbs.json"
+    ],
+    "tomar": [
+      "verbs.json",
+      "gen_spanish.js"
+    ],
+    "publicar": [
+      "verbs.json",
+      "gen_spanish.js"
+    ],
+    "bostezar": [
+      "verbs.json"
+    ],
+    "apetecer": [
+      "gen_spanish.js"
+    ],
+    "surgir": [
+      "gen_spanish.js"
+    ],
+    "olvidar": [
+      "verbs.json",
+      "gen_spanish.js"
+    ],
+    "pintar": [
+      "verbs.json"
+    ],
+    "puntuar": [
+      "gen_spanish.js"
+    ],
+    "formar": [
+      "verbs.json",
+      "gen_spanish.js"
+    ],
+    "fomentar": [
+      "verbs.json"
+    ],
+    "callar": [
+      "verbs.json",
+      "gen_spanish.js"
+    ],
+    "encontrarse": [
+      "verbs.json"
+    ],
+    "echar": [
+      "verbs.json"
+    ],
+    "ofrecer": [
+      "verbs.json",
+      "gen_spanish.js"
+    ],
+    "criticar": [
+      "verbs.json"
+    ],
+    "atravesar": [
+      "verbs.json",
+      "gen_spanish.js"
+    ],
+    "peinarse": [
+      "verbs.json"
+    ],
+    "colocar": [
+      "verbs.json"
+    ],
+    "enseñar": [
+      "verbs.json",
+      "gen_spanish.js"
+    ],
+    "llenar": [
+      "gen_spanish.js"
+    ],
+    "alentar": [
+      "gen_spanish.js"
+    ],
+    "amenazar": [
+      "gen_spanish.js"
+    ],
+    "intentar": [
+      "verbs.json",
+      "gen_spanish.js"
+    ],
+    "cooperar": [
+      "verbs.json"
+    ],
+    "ladrar": [
+      "verbs.json"
+    ],
+    "caminar": [
+      "verbs.json",
+      "gen_spanish.js"
+    ],
+    "prestar": [
+      "verbs.json"
+    ],
+    "esconder": [
+      "verbs.json",
+      "gen_spanish.js"
+    ],
+    "admirar": [
+      "verbs.json"
+    ],
+    "murmurar": [
+      "gen_spanish.js"
+    ],
+    "expulsar": [
+      "verbs.json"
+    ],
+    "emprender": [
+      "gen_spanish.js"
+    ],
+    "cosechar": [
+      "verbs.json"
+    ],
+    "ascender": [
+      "gen_spanish.js"
+    ],
+    "dirigir": [
+      "verbs.json",
+      "gen_spanish.js"
+    ],
+    "fregar": [
+      "verbs.json",
+      "gen_spanish.js"
+    ],
+    "crujir": [
+      "gen_spanish.js"
+    ],
+    "oscurecer": [
+      "gen_spanish.js"
+    ],
+    "tachar": [
+      "gen_spanish.js"
+    ],
+    "perder": [
+      "verbs.json",
+      "gen_spanish.js"
+    ],
+    "cegar": [
+      "gen_spanish.js"
+    ],
+    "sentir": [
+      "verbs.json",
+      "gen_spanish.js"
+    ],
+    "expandir": [
+      "verbs.json"
+    ],
+    "volcar": [
+      "gen_spanish.js"
+    ],
+    "ofender": [
+      "gen_spanish.js"
+    ],
+    "padecer": [
+      "gen_spanish.js"
+    ],
+    "provocar": [
+      "gen_spanish.js"
+    ],
+    "asustar": [
+      "verbs.json",
+      "gen_spanish.js"
+    ],
+    "cargar": [
+      "verbs.json",
+      "gen_spanish.js"
+    ],
+    "hablar": [
+      "verbs.json",
+      "gen_spanish.js"
+    ],
+    "penalizar": [
+      "gen_spanish.js"
+    ],
+    "traer": [
+      "verbs.json",
+      "gen_spanish.js"
+    ],
+    "visitar": [
+      "verbs.json",
+      "gen_spanish.js"
+    ],
+    "graduarse": [
+      "verbs.json"
+    ],
+    "fundar": [
+      "verbs.json"
+    ],
+    "ganar": [
+      "verbs.json",
+      "gen_spanish.js"
+    ],
+    "animar": [
+      "verbs.json",
+      "gen_spanish.js"
+    ],
+    "inducir": [
+      "gen_spanish.js"
+    ],
+    "subir": [
+      "verbs.json",
+      "gen_spanish.js"
+    ],
+    "aprender": [
+      "verbs.json",
+      "gen_spanish.js"
+    ],
+    "mezclar": [
+      "verbs.json",
+      "gen_spanish.js"
+    ],
+    "vigilar": [
+      "gen_spanish.js"
+    ],
+    "nacer": [
+      "verbs.json",
+      "gen_spanish.js"
+    ],
+    "comentar": [
+      "verbs.json",
+      "gen_spanish.js"
+    ],
+    "fotografiar": [
+      "verbs.json"
+    ],
+    "llamar": [
+      "verbs.json",
+      "gen_spanish.js"
+    ],
+    "pescar": [
+      "verbs.json"
+    ],
+    "rechazar": [
+      "verbs.json",
+      "gen_spanish.js"
+    ],
+    "masticar": [
+      "verbs.json"
+    ],
+    "escribir": [
+      "verbs.json",
+      "gen_spanish.js"
+    ],
+    "explorar": [
+      "verbs.json"
+    ],
+    "limitar": [
+      "verbs.json",
+      "gen_spanish.js"
+    ],
+    "reír": [
+      "verbs.json",
+      "gen_spanish.js"
+    ],
+    "inventar": [
+      "verbs.json",
+      "gen_spanish.js"
+    ],
+    "parecer": [
+      "verbs.json",
+      "gen_spanish.js"
+    ],
+    "decir": [
+      "verbs.json",
+      "gen_spanish.js"
+    ],
+    "fortalecer": [
+      "verbs.json"
+    ],
+    "numerar": [
+      "gen_spanish.js"
+    ],
+    "cancelar": [
+      "verbs.json"
+    ],
+    "guiar": [
+      "verbs.json"
+    ],
+    "retar": [
+      "gen_spanish.js"
+    ],
+    "irritar": [
+      "verbs.json",
+      "gen_spanish.js"
+    ],
+    "distraer": [
+      "verbs.json",
+      "gen_spanish.js"
+    ],
+    "poseer": [
+      "gen_spanish.js"
+    ],
+    "intervenir": [
+      "verbs.json",
+      "gen_spanish.js"
+    ],
+    "gastar": [
+      "verbs.json",
+      "gen_spanish.js"
+    ],
+    "cumplir": [
+      "verbs.json",
+      "gen_spanish.js"
+    ],
+    "heredar": [
+      "verbs.json"
+    ],
+    "radiar": [
+      "gen_spanish.js"
+    ],
+    "tender": [
+      "gen_spanish.js"
+    ],
+    "insultar": [
+      "verbs.json",
+      "gen_spanish.js"
+    ],
+    "recortar": [
+      "gen_spanish.js"
+    ],
+    "tostar": [
+      "gen_spanish.js"
+    ],
+    "omitir": [
+      "gen_spanish.js"
+    ],
+    "purificar": [
+      "gen_spanish.js"
+    ],
+    "derretir": [
+      "verbs.json"
+    ],
+    "estimar": [
+      "verbs.json"
+    ],
+    "calentar": [
+      "verbs.json",
+      "gen_spanish.js"
+    ],
+    "aconsejar": [
+      "verbs.json"
+    ],
+    "mirar": [
+      "verbs.json",
+      "gen_spanish.js"
+    ],
+    "consistir": [
+      "verbs.json",
+      "gen_spanish.js"
+    ],
+    "arrastrar": [
+      "verbs.json"
+    ],
+    "preocuparse": [
+      "verbs.json"
+    ],
+    "convencer": [
+      "verbs.json",
+      "gen_spanish.js"
+    ],
+    "cabalgar": [
+      "gen_spanish.js"
+    ],
+    "separar": [
+      "verbs.json",
+      "gen_spanish.js"
+    ],
+    "reconocer": [
+      "verbs.json",
+      "gen_spanish.js"
+    ],
+    "terminar": [
+      "verbs.json",
+      "gen_spanish.js"
+    ],
+    "despertarse": [
+      "verbs.json"
+    ],
+    "decidir": [
+      "verbs.json",
+      "gen_spanish.js"
+    ],
+    "rotar": [
+      "gen_spanish.js"
+    ],
+    "resbalar": [
+      "gen_spanish.js"
+    ],
+    "capturar": [
+      "verbs.json"
+    ],
+    "obtener": [
+      "verbs.json",
+      "gen_spanish.js"
+    ],
+    "exhibir": [
+      "verbs.json"
+    ],
+    "entumecer": [
+      "gen_spanish.js"
+    ],
+    "arreglar": [
+      "verbs.json",
+      "gen_spanish.js"
+    ],
+    "medir": [
+      "verbs.json",
+      "gen_spanish.js"
+    ],
+    "preparar": [
+      "verbs.json",
+      "gen_spanish.js"
+    ],
+    "dimitir": [
+      "verbs.json"
+    ],
+    "modificar": [
+      "verbs.json",
+      "gen_spanish.js"
+    ],
+    "fundir": [
+      "verbs.json",
+      "gen_spanish.js"
+    ],
+    "devenir": [
+      "gen_spanish.js"
+    ],
+    "estremecer": [
+      "gen_spanish.js"
+    ],
+    "variar": [
+      "gen_spanish.js"
+    ],
+    "atrapar": [
+      "verbs.json",
+      "gen_spanish.js"
+    ],
+    "pensar": [
+      "verbs.json",
+      "gen_spanish.js"
+    ],
+    "nevаr": [
+      "verbs.json"
+    ],
+    "dormir": [
+      "verbs.json",
+      "gen_spanish.js"
+    ],
+    "abrazar": [
+      "verbs.json",
+      "gen_spanish.js"
+    ],
+    "oponer": [
+      "gen_spanish.js"
+    ],
+    "extender": [
+      "verbs.json",
+      "gen_spanish.js"
+    ],
+    "pausar": [
+      "gen_spanish.js"
+    ],
+    "descifrar": [
+      "verbs.json"
+    ],
+    "rugir": [
+      "gen_spanish.js"
+    ],
+    "destrozar": [
+      "gen_spanish.js"
+    ],
+    "narrar": [
+      "gen_spanish.js"
+    ],
+    "emitir": [
+      "verbs.json",
+      "gen_spanish.js"
+    ],
+    "moler": [
+      "gen_spanish.js"
+    ],
+    "sustituir": [
+      "gen_spanish.js"
+    ],
+    "disfrutar": [
+      "verbs.json"
+    ],
+    "descansar": [
+      "verbs.json"
+    ],
+    "reformar": [
+      "gen_spanish.js"
+    ],
+    "transformar": [
+      "gen_spanish.js"
+    ],
+    "bailar": [
+      "verbs.json",
+      "gen_spanish.js"
+    ],
+    "ahorrar": [
+      "verbs.json"
+    ],
+    "consumir": [
+      "verbs.json"
+    ],
+    "afectar": [
+      "verbs.json"
+    ],
+    "prevenir": [
+      "verbs.json",
+      "gen_spanish.js"
+    ],
+    "opinar": [
+      "verbs.json"
+    ],
+    "golpear": [
+      "verbs.json"
+    ],
+    "manejar": [
+      "gen_spanish.js"
+    ],
+    "contener": [
+      "verbs.json",
+      "gen_spanish.js"
+    ],
+    "impedir": [
+      "verbs.json",
+      "gen_spanish.js"
+    ],
+    "concertar": [
+      "gen_spanish.js"
+    ],
+    "conectar": [
+      "verbs.json"
+    ],
+    "desperdiciar": [
+      "verbs.json"
+    ],
+    "haber": [
+      "gen_spanish.js"
+    ],
+    "restar": [
+      "gen_spanish.js"
+    ],
+    "decorar": [
+      "verbs.json"
+    ],
+    "limpiar": [
+      "verbs.json"
+    ],
+    "partir": [
+      "verbs.json",
+      "gen_spanish.js"
+    ],
+    "enamorar": [
+      "verbs.json"
+    ],
+    "sufrir": [
+      "verbs.json",
+      "gen_spanish.js"
+    ],
+    "recomendar": [
+      "verbs.json",
+      "gen_spanish.js"
+    ],
+    "ignorar": [
+      "gen_spanish.js"
+    ],
+    "soler": [
+      "gen_spanish.js"
+    ],
+    "descomponer": [
+      "gen_spanish.js"
+    ],
+    "renacer": [
+      "gen_spanish.js"
+    ],
+    "avanzar": [
+      "verbs.json",
+      "gen_spanish.js"
+    ],
+    "hervir": [
+      "gen_spanish.js"
+    ],
+    "lucir": [
+      "gen_spanish.js"
+    ],
+    "marchar": [
+      "gen_spanish.js"
+    ],
+    "marcar": [
+      "verbs.json",
+      "gen_spanish.js"
+    ],
+    "influir": [
+      "verbs.json"
+    ],
+    "habitar": [
+      "gen_spanish.js"
+    ],
+    "unir": [
+      "verbs.json",
+      "gen_spanish.js"
+    ],
+    "borrar": [
+      "verbs.json",
+      "gen_spanish.js"
+    ],
+    "brillar": [
+      "verbs.json",
+      "gen_spanish.js"
+    ],
+    "ilustrar": [
+      "verbs.json"
+    ],
+    "pagar": [
+      "verbs.json",
+      "gen_spanish.js"
+    ],
+    "desdecir": [
+      "gen_spanish.js"
+    ],
+    "cerrar": [
+      "verbs.json",
+      "gen_spanish.js"
+    ],
+    "asociar": [
+      "verbs.json"
+    ],
+    "rodear": [
+      "gen_spanish.js"
+    ],
+    "ir": [
+      "verbs.json",
+      "gen_spanish.js"
+    ],
+    "enfurecer": [
+      "gen_spanish.js"
+    ],
+    "llegar": [
+      "verbs.json",
+      "gen_spanish.js"
+    ],
+    "componer": [
+      "verbs.json",
+      "gen_spanish.js"
+    ],
+    "atrever": [
+      "gen_spanish.js"
+    ],
+    "encontrar": [
+      "verbs.json",
+      "gen_spanish.js"
+    ],
+    "retirar": [
+      "gen_spanish.js"
+    ],
+    "bruñir": [
+      "gen_spanish.js"
+    ],
+    "talar": [
+      "gen_spanish.js"
+    ],
+    "cazar": [
+      "verbs.json",
+      "gen_spanish.js"
+    ],
+    "prender": [
+      "gen_spanish.js"
+    ],
+    "desatar": [
+      "verbs.json"
+    ],
+    "liberar": [
+      "verbs.json"
+    ],
+    "dejar": [
+      "verbs.json",
+      "gen_spanish.js"
+    ],
+    "sugerir": [
+      "gen_spanish.js"
+    ],
+    "cerner": [
+      "gen_spanish.js"
+    ],
+    "clavar": [
+      "gen_spanish.js"
+    ],
+    "eliminar": [
+      "verbs.json"
+    ],
+    "adorar": [
+      "verbs.json"
+    ],
+    "combinar": [
+      "verbs.json"
+    ],
+    "traccionar": [
+      "gen_spanish.js"
+    ],
+    "rematar": [
+      "gen_spanish.js"
+    ],
+    "sobreponer": [
+      "gen_spanish.js"
+    ],
+    "transportar": [
+      "gen_spanish.js"
+    ],
+    "volar": [
+      "verbs.json",
+      "gen_spanish.js"
+    ],
+    "unificar": [
+      "gen_spanish.js"
+    ],
+    "negar": [
+      "verbs.json",
+      "gen_spanish.js"
+    ],
+    "defender": [
+      "verbs.json",
+      "gen_spanish.js"
+    ],
+    "vestirse": [
+      "verbs.json"
+    ],
+    "proseguir": [
+      "gen_spanish.js"
+    ],
+    "demostrar": [
+      "verbs.json",
+      "gen_spanish.js"
+    ],
+    "finalizar": [
+      "gen_spanish.js"
+    ],
+    "equilibrar": [
+      "verbs.json"
+    ],
+    "mojar": [
+      "verbs.json",
+      "gen_spanish.js"
+    ],
+    "trocar": [
+      "gen_spanish.js"
+    ],
+    "estudiar": [
+      "verbs.json",
+      "gen_spanish.js"
+    ],
+    "derrotar": [
+      "verbs.json"
+    ],
+    "viajar": [
+      "verbs.json",
+      "gen_spanish.js"
+    ],
+    "sosegar": [
+      "gen_spanish.js"
+    ],
+    "coser": [
+      "gen_spanish.js"
+    ],
+    "financiar": [
+      "verbs.json"
+    ],
+    "controlar": [
+      "verbs.json"
+    ],
+    "notificar": [
+      "gen_spanish.js"
+    ],
+    "responder": [
+      "gen_spanish.js"
+    ],
+    "dañar": [
+      "verbs.json"
+    ],
+    "abrir": [
+      "verbs.json",
+      "gen_spanish.js"
+    ],
+    "caber": [
+      "verbs.json",
+      "gen_spanish.js"
+    ],
+    "engañar": [
+      "verbs.json"
+    ],
+    "pelear": [
+      "verbs.json"
+    ],
+    "apagar": [
+      "verbs.json",
+      "gen_spanish.js"
+    ],
+    "ver": [
+      "verbs.json",
+      "gen_spanish.js"
+    ],
+    "operar": [
+      "gen_spanish.js"
+    ],
+    "sudar": [
+      "gen_spanish.js"
+    ],
+    "contestar": [
+      "verbs.json",
+      "gen_spanish.js"
+    ],
+    "aprobar": [
+      "verbs.json",
+      "gen_spanish.js"
+    ],
+    "comprar": [
+      "verbs.json",
+      "gen_spanish.js"
+    ],
+    "lastimar": [
+      "gen_spanish.js"
+    ],
+    "susurrar": [
+      "verbs.json"
+    ],
+    "tantear": [
+      "gen_spanish.js"
+    ],
+    "parar": [
+      "verbs.json",
+      "gen_spanish.js"
+    ],
+    "montar": [
+      "verbs.json",
+      "gen_spanish.js"
+    ],
+    "clasificar": [
+      "verbs.json"
+    ],
+    "usar": [
+      "verbs.json",
+      "gen_spanish.js"
+    ],
+    "mostrar": [
+      "verbs.json",
+      "gen_spanish.js"
+    ],
+    "ordenar": [
+      "verbs.json",
+      "gen_spanish.js"
+    ],
+    "normalizar": [
+      "gen_spanish.js"
+    ],
+    "mentar": [
+      "gen_spanish.js"
+    ],
+    "captar": [
+      "gen_spanish.js"
+    ],
+    "perecer": [
+      "gen_spanish.js"
+    ],
+    "querer": [
+      "verbs.json",
+      "gen_spanish.js"
+    ],
+    "convenir": [
+      "verbs.json",
+      "gen_spanish.js"
+    ],
+    "subrayar": [
+      "gen_spanish.js"
+    ],
+    "manifestar": [
+      "gen_spanish.js"
+    ],
+    "soñar": [
+      "verbs.json",
+      "gen_spanish.js"
+    ],
+    "avisar": [
+      "verbs.json",
+      "gen_spanish.js"
+    ],
+    "curar": [
+      "verbs.json"
+    ],
+    "insistir": [
+      "gen_spanish.js"
+    ],
+    "regar": [
+      "gen_spanish.js"
+    ],
+    "presuponer": [
+      "gen_spanish.js"
+    ],
+    "felicitar": [
+      "verbs.json",
+      "gen_spanish.js"
+    ],
+    "abandonar": [
+      "verbs.json"
+    ],
+    "prometer": [
+      "verbs.json",
+      "gen_spanish.js"
+    ],
+    "trabar": [
+      "gen_spanish.js"
+    ],
+    "completar": [
+      "verbs.json"
+    ],
+    "empeorar": [
+      "verbs.json"
+    ],
+    "anotar": [
+      "verbs.json",
+      "gen_spanish.js"
+    ],
+    "jugar": [
+      "verbs.json",
+      "gen_spanish.js"
+    ],
+    "dudar": [
+      "verbs.json"
+    ],
+    "desempeñar": [
+      "verbs.json"
+    ],
+    "gestionar": [
+      "verbs.json"
+    ],
+    "regresar": [
+      "verbs.json"
+    ],
+    "escoger": [
+      "verbs.json",
+      "gen_spanish.js"
+    ],
+    "reciclar": [
+      "verbs.json"
+    ],
+    "contraer": [
+      "gen_spanish.js"
+    ],
+    "enrojecer": [
+      "gen_spanish.js"
+    ],
+    "adaptar": [
+      "verbs.json"
+    ],
+    "atacar": [
+      "verbs.json"
+    ],
+    "originar": [
+      "gen_spanish.js"
+    ],
+    "contar": [
+      "verbs.json",
+      "gen_spanish.js"
+    ],
+    "liderar": [
+      "verbs.json"
+    ],
+    "festejar": [
+      "verbs.json"
+    ],
+    "peinar": [
+      "gen_spanish.js"
+    ],
+    "glorificar": [
+      "verbs.json"
+    ],
+    "reprobar": [
+      "verbs.json"
+    ],
+    "disparar": [
+      "verbs.json"
+    ],
+    "recluir": [
+      "gen_spanish.js"
+    ],
+    "placer": [
+      "gen_spanish.js"
+    ],
+    "desarrollar": [
+      "verbs.json"
+    ],
+    "concentrar": [
+      "verbs.json"
+    ],
+    "solucionar": [
+      "verbs.json"
+    ],
+    "raspar": [
+      "gen_spanish.js"
+    ],
+    "impresionar": [
+      "verbs.json"
+    ],
+    "zumbar": [
+      "gen_spanish.js"
+    ],
+    "vocalizar": [
+      "gen_spanish.js"
+    ],
+    "creer": [
+      "verbs.json",
+      "gen_spanish.js"
+    ],
+    "morder": [
+      "gen_spanish.js"
+    ],
+    "encender": [
+      "verbs.json",
+      "gen_spanish.js"
+    ],
+    "plasmar": [
+      "gen_spanish.js"
+    ],
+    "conocer": [
+      "verbs.json",
+      "gen_spanish.js"
+    ],
+    "confundir": [
+      "verbs.json"
+    ],
+    "consultar": [
+      "verbs.json"
+    ],
+    "aparecer": [
+      "verbs.json",
+      "gen_spanish.js"
+    ],
+    "preferir": [
+      "verbs.json",
+      "gen_spanish.js"
+    ],
+    "ducharse": [
+      "verbs.json"
+    ],
+    "recostar": [
+      "verbs.json"
+    ],
+    "velar": [
+      "gen_spanish.js"
+    ],
+    "envolver": [
+      "verbs.json",
+      "gen_spanish.js"
+    ],
+    "actuar": [
+      "verbs.json"
+    ],
+    "favorecer": [
+      "verbs.json",
+      "gen_spanish.js"
+    ],
+    "odiar": [
+      "verbs.json",
+      "gen_spanish.js"
+    ],
+    "agregar": [
+      "verbs.json"
+    ],
+    "bromear": [
+      "verbs.json"
+    ],
+    "gobernar": [
+      "verbs.json",
+      "gen_spanish.js"
+    ],
+    "consolar": [
+      "verbs.json"
+    ],
+    "aterrizar": [
+      "gen_spanish.js"
+    ],
+    "romper": [
+      "verbs.json",
+      "gen_spanish.js"
+    ],
+    "castigar": [
+      "verbs.json"
+    ],
+    "rogar": [
+      "gen_spanish.js"
+    ],
+    "torcer": [
+      "verbs.json"
+    ],
+    "utilizar": [
+      "verbs.json",
+      "gen_spanish.js"
+    ],
+    "grabar": [
+      "verbs.json"
+    ],
+    "afligir": [
+      "gen_spanish.js"
+    ],
+    "teñir": [
+      "gen_spanish.js"
+    ],
+    "barrer": [
+      "verbs.json",
+      "gen_spanish.js"
+    ],
+    "encargar": [
+      "verbs.json"
+    ],
+    "buscar": [
+      "verbs.json",
+      "gen_spanish.js"
+    ],
+    "tropezar": [
+      "verbs.json",
+      "gen_spanish.js"
+    ],
+    "mantener": [
+      "verbs.json",
+      "gen_spanish.js"
+    ],
+    "circular": [
+      "verbs.json"
+    ],
+    "sumergir": [
+      "gen_spanish.js"
+    ],
+    "realizar": [
+      "verbs.json",
+      "gen_spanish.js"
+    ],
+    "valer": [
+      "verbs.json",
+      "gen_spanish.js"
+    ],
+    "enojar": [
+      "verbs.json"
+    ],
+    "alegrar": [
+      "verbs.json",
+      "gen_spanish.js"
+    ],
+    "comunicar": [
+      "verbs.json"
+    ],
+    "gratificar": [
+      "verbs.json"
+    ],
+    "rozar": [
+      "gen_spanish.js"
+    ],
+    "convivir": [
+      "verbs.json"
+    ],
+    "cultivar": [
+      "verbs.json",
+      "gen_spanish.js"
+    ],
+    "transmitir": [
+      "gen_spanish.js"
+    ],
+    "describir": [
+      "verbs.json"
+    ],
+    "escanear": [
+      "verbs.json"
+    ],
+    "saludar": [
+      "verbs.json"
+    ],
+    "evitar": [
+      "verbs.json"
+    ],
+    "empezar": [
+      "verbs.json",
+      "gen_spanish.js"
+    ],
+    "acercar": [
+      "gen_spanish.js"
+    ],
+    "girar": [
+      "verbs.json"
+    ],
+    "amarrar": [
+      "gen_spanish.js"
+    ],
+    "recaer": [
+      "gen_spanish.js"
+    ],
+    "cruzar": [
+      "verbs.json",
+      "gen_spanish.js"
+    ],
+    "convertir": [
+      "verbs.json",
+      "gen_spanish.js"
+    ],
+    "causar": [
+      "verbs.json"
+    ],
+    "importar": [
+      "verbs.json",
+      "gen_spanish.js"
+    ],
+    "retener": [
+      "gen_spanish.js"
+    ],
+    "apartar": [
+      "verbs.json"
+    ],
+    "sostener": [
+      "verbs.json",
+      "gen_spanish.js"
+    ],
+    "acordar": [
+      "verbs.json",
+      "gen_spanish.js"
+    ],
+    "esculpir": [
+      "gen_spanish.js"
+    ],
+    "diluir": [
+      "verbs.json"
+    ],
+    "practicar": [
+      "verbs.json"
+    ],
+    "competir": [
+      "verbs.json",
+      "gen_spanish.js"
+    ],
+    "tabular": [
+      "gen_spanish.js"
+    ],
+    "contaminar": [
+      "verbs.json"
+    ],
+    "palpar": [
+      "gen_spanish.js"
+    ],
+    "cuidar": [
+      "verbs.json"
+    ],
+    "contactar": [
+      "verbs.json"
+    ],
+    "oír": [
+      "verbs.json",
+      "gen_spanish.js"
+    ],
+    "excluir": [
+      "verbs.json",
+      "gen_spanish.js"
+    ],
+    "ayudar": [
+      "verbs.json",
+      "gen_spanish.js"
+    ]
+  },
+  "conflicts": {
+    "enviar": {
+      "json": [
+        "envío",
+        "envías",
+        "envía",
+        "enviamos",
+        "enviáis",
+        "envían"
+      ],
+      "js": [
+        "envio",
+        "envias",
+        "envia",
+        "enviamos",
+        "enviáis",
+        "envian"
+      ]
+    },
+    "graduar": {
+      "json": [
+        "gradúo",
+        "gradúas",
+        "gradúa",
+        "graduamos",
+        "graduáis",
+        "gradúan"
+      ],
+      "js": [
+        "graduo",
+        "graduas",
+        "gradua",
+        "graduamos",
+        "graduáis",
+        "graduan"
+      ]
+    },
+    "fallecer": {
+      "json": [
+        "falleco",
+        "falleces",
+        "fallece",
+        "fallecemos",
+        "fallecéis",
+        "fallecen"
+      ],
+      "js": [
+        "fallezco",
+        "falleces",
+        "fallece",
+        "fallecemos",
+        "fallecéis",
+        "fallecen"
+      ]
+    },
+    "vaciar": {
+      "json": [
+        "vacío",
+        "vacías",
+        "vacía",
+        "vaciamos",
+        "vaciáis",
+        "vacían"
+      ],
+      "js": [
+        "vacio",
+        "vacias",
+        "vacia",
+        "vaciamos",
+        "vaciáis",
+        "vacian"
+      ]
+    },
+    "confiar": {
+      "json": [
+        "confío",
+        "confías",
+        "confía",
+        "confiamos",
+        "confiáis",
+        "confían"
+      ],
+      "js": [
+        "confio",
+        "confias",
+        "confia",
+        "confiamos",
+        "confiáis",
+        "confian"
+      ]
+    },
+    "prohibir": {
+      "json": [
+        "prohíbo",
+        "prohíbes",
+        "prohíbe",
+        "prohibimos",
+        "prohibís",
+        "prohíben"
+      ],
+      "js": [
+        "prohibo",
+        "prohibes",
+        "prohibe",
+        "prohibimos",
+        "prohibís",
+        "prohiben"
+      ]
+    },
+    "atender": {
+      "json": [
+        "atendo",
+        "atendes",
+        "atende",
+        "atendemos",
+        "atendéis",
+        "atenden"
+      ],
+      "js": [
+        "atiendo",
+        "atiendes",
+        "atiende",
+        "atendemos",
+        "atendéis",
+        "atienden"
+      ]
+    },
+    "bendecir": {
+      "json": [
+        "bendigo",
+        "bendices",
+        "bendice",
+        "bendecimos",
+        "bendecís",
+        "bendicen"
+      ],
+      "js": [
+        "digo",
+        "dices",
+        "dice",
+        "decimos",
+        "decís",
+        "dicen"
+      ]
+    },
+    "predecir": {
+      "json": [
+        "predigo",
+        "predices",
+        "predice",
+        "predecimos",
+        "predecís",
+        "predicen"
+      ],
+      "js": [
+        "digo",
+        "dices",
+        "dice",
+        "decimos",
+        "decís",
+        "dicen"
+      ]
+    },
+    "carecer": {
+      "json": [
+        "careco",
+        "careces",
+        "carece",
+        "carecemos",
+        "carecéis",
+        "carecen"
+      ],
+      "js": [
+        "carezco",
+        "careces",
+        "carece",
+        "carecemos",
+        "carecéis",
+        "carecen"
+      ]
+    },
+    "atraer": {
+      "json": [
+        "atraigo",
+        "atraes",
+        "atrae",
+        "atraemos",
+        "atraéis",
+        "atraen"
+      ],
+      "js": [
+        "atrtraigo",
+        "atrtraes",
+        "atrtrae",
+        "atrtraemos",
+        "atrtraéis",
+        "atrtraen"
+      ]
+    },
+    "continuar": {
+      "json": [
+        "continúo",
+        "continúas",
+        "continúa",
+        "continuamos",
+        "continuáis",
+        "continúan"
+      ],
+      "js": [
+        "continuo",
+        "continuas",
+        "continua",
+        "continuamos",
+        "continuáis",
+        "continuan"
+      ]
+    },
+    "maldecir": {
+      "json": [
+        "maldigo",
+        "maldices",
+        "maldice",
+        "maldecimos",
+        "maldecís",
+        "maldicen"
+      ],
+      "js": [
+        "digo",
+        "dices",
+        "dice",
+        "decimos",
+        "decís",
+        "dicen"
+      ]
+    }
+  }
+}

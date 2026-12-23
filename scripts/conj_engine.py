@@ -58,6 +58,11 @@ STEM_CHANGERS = {
     "llegar":    ["llego", "llegas", "llega", "llegamos", "llegáis", "llegan"],
     "pegar":     ["pego", "pegas", "pega", "pegamos", "pegáis", "pegan"],
     "conocer":   ["conozco", "conoces", "conoce", "conocemos", "conocéis", "conocen"],
+    "parecer":   ["parezco", "pareces", "parece", "parecemos", "parecéis", "parecen"],
+    "suponer":   ["supongo", "supones", "supone", "suponemos", "suponéis", "suponen"],
+    "acostarse": ["me acuesto", "te acuestas", "se acuesta", "nos acostamos",
+                  "os acostáis", "se acuestan"],
+    "acostar":   ["acuesto", "acuestas", "acuesta", "acostamos", "acostáis", "acuestan"],
     "producir":  ["produzco", "produces", "produce", "producimos", "producís", "producen"],
     "conducir":  ["conduzco", "conduces", "conduce", "conducimos", "conducís", "conducen"],
     "reducir":   ["reduzco", "reduces", "reduce", "reducimos", "reducís", "reducen"],
@@ -101,7 +106,8 @@ def _orth(stem, ending, person):
       · -er/-ir 词干以 y 结尾 → 全部人称 y→e（leer → leo, lees, lee…）
     """
     yo = person == 0
-    # -er / -ir：c 在 yo 变位变 z（conocer → conozco）
+    # -er / -ir：词干以 c 结尾时，yo 变位 c→z（conocer → conozco, parecer → parezco）
+    # 注意：buscar/encargar 这类 -ar 动词，c 后接 a/o 时不变 z
     if ending in ("er", "ir") and stem.endswith("c") and yo:
         stem = stem[:-1] + "z"
     # -ir：g 在 yo 变位变 j（elegir → elijo）
@@ -148,10 +154,12 @@ def conjugate(inf):
             reflexive = True
             base = cand
 
+    # 自反动词也可能有词干变化（acostarse → me acuesto）
+    # 表中已按「含自反代词」的完整形式登记
+    if word in STEM_CHANGERS:
+        return list(STEM_CHANGERS[word])
     if not reflexive and word in IRREGULAR:
         return list(IRREGULAR[word])
-    if not reflexive and word in STEM_CHANGERS:
-        return list(STEM_CHANGERS[word])
 
     stem, ending = _stem(base)
     if ending not in ENDINGS:

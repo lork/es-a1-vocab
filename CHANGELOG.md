@@ -20,6 +20,13 @@
 - **变位形式词条**：教材单列的 8 条变位形式（soy / eres / es / somos / son / te llamas / me llamo / se llama）保留在词本中可刷到，卡片上展示所属动词的完整 6 人称变位表
 - **句型结构卡片**：5 条句型结构（al + inf. / tener que + inf. / volver a + inf. / no... hasta / llevar + 表示时间的名词 + 地点）使用独立卡片样式，顶部语法紫标识，详解区新增「结构解析」块，答题同为 4 选 1
 
+### 修正
+- **动词变位准确性**：引入两个独立的外部西语变位数据集做逐条权威核对（`scripts/verify_conjugations.py`），修正 3 处错误变位
+  - `acostarse` → `me acuesto / te acuestas / se acuesta / nos acostamos / os acostáis / se acuestan`（o→ue 词干变化）
+  - `parecer` → `parezco / pareces / parece / parecemos / parecéis / parecen`（c→z，yo 变位）
+  - `suponer` → `supongo / supones / supone / suponemos / suponéis / suponen`（o→ue 词干变化）
+  - 89 个动词全部核对通过：80 个与权威源逐字一致（其中 70 个双源确认），其余 9 个参考源未收录的自反动词通过规则实证（`scripts/prove_reflexive_conjugations.py`）
+
 ### 改动
 - 移除答题反馈条中的「✅ 答对了！详解已解锁，现在可以标记「记住」」提示
 - 离线发音扩充至 **1911 段**（A1 1408 + 新词库 503），音频按全局文本去重共享文件

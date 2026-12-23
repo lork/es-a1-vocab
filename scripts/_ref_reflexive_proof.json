@@ -1,0 +1,205 @@
+{
+  "bañarse": {
+    "rule": "-ar 规则动词 + 自反代词（词干不变）",
+    "comparable": [
+      "lavarse",
+      "ducharse",
+      "afeitarse",
+      "cuidarse",
+      "peinarse"
+    ],
+    "comparable_forms": [
+      "lavarse=lav/lav/lav/lav/lav/lav",
+      "ducharse=duch/duch/duch/duch/duch/duch",
+      "afeitarse=afeit/afeit/afeit/afeit/afeit/afeit",
+      "cuidarse=cuid/cuid/cuid/cuid/cuid/cuid",
+      "peinarse=pein/pein/pein/pein/pein/pein"
+    ],
+    "project": [
+      "me baño",
+      "te bañas",
+      "se baña",
+      "nos bañamos",
+      "os bañáis",
+      "se bañan"
+    ],
+    "pronoun_ok": true,
+    "pattern_ok": true,
+    "spelling_ok": true,
+    "verified": true
+  },
+  "cepillarse": {
+    "rule": "-ar 规则动词 + 自反代词（词干不变）",
+    "comparable": [
+      "lavarse",
+      "ducharse",
+      "afeitarse",
+      "cuidarse",
+      "peinarse"
+    ],
+    "comparable_forms": [
+      "lavarse=lav/lav/lav/lav/lav/lav",
+      "ducharse=duch/duch/duch/duch/duch/duch",
+      "afeitarse=afeit/afeit/afeit/afeit/afeit/afeit",
+      "cuidarse=cuid/cuid/cuid/cuid/cuid/cuid",
+      "peinarse=pein/pein/pein/pein/pein/pein"
+    ],
+    "project": [
+      "me cepillo",
+      "te cepillas",
+      "se cepilla",
+      "nos cepillamos",
+      "os cepilláis",
+      "se cepillan"
+    ],
+    "pronoun_ok": true,
+    "pattern_ok": true,
+    "spelling_ok": true,
+    "verified": true
+  },
+  "encargarse": {
+    "rule": "-ar 规则动词 + 自反代词；yo 变位 c 保留不转 z（权威源实证：buscar→busco, chocar→choco, tocar→toco, sacar→saco）",
+    "comparable": [
+      "lavarse",
+      "ducharse",
+      "afeitarse",
+      "cuidarse",
+      "peinarse"
+    ],
+    "comparable_forms": [
+      "lavarse=lav/lav/lav/lav/lav/lav",
+      "ducharse=duch/duch/duch/duch/duch/duch",
+      "afeitarse=afeit/afeit/afeit/afeit/afeit/afeit",
+      "cuidarse=cuid/cuid/cuid/cuid/cuid/cuid",
+      "peinarse=pein/pein/pein/pein/pein/pein"
+    ],
+    "project": [
+      "me encargo",
+      "te encargas",
+      "se encarga",
+      "nos encargamos",
+      "os encargáis",
+      "se encargan"
+    ],
+    "pronoun_ok": true,
+    "pattern_ok": true,
+    "spelling_ok": true,
+    "verified": true
+  },
+  "levantarse": {
+    "rule": "-ar 规则动词 + 自反代词（词干不变）",
+    "comparable": [
+      "lavarse",
+      "ducharse",
+      "afeitarse",
+      "cuidarse",
+      "peinarse"
+    ],
+    "comparable_forms": [
+      "lavarse=lav/lav/lav/lav/lav/lav",
+      "ducharse=duch/duch/duch/duch/duch/duch",
+      "afeitarse=afeit/afeit/afeit/afeit/afeit/afeit",
+      "cuidarse=cuid/cuid/cuid/cuid/cuid/cuid",
+      "peinarse=pein/pein/pein/pein/pein/pein"
+    ],
+    "project": [
+      "me levanto",
+      "te levantas",
+      "se levanta",
+      "nos levantamos",
+      "os levantáis",
+      "se levantan"
+    ],
+    "pronoun_ok": true,
+    "pattern_ok": true,
+    "spelling_ok": true,
+    "verified": true
+  },
+  "llamarse": {
+    "rule": "-ar 规则动词 + 自反代词（词干不变）",
+    "comparable": [
+      "lavarse",
+      "ducharse",
+      "afeitarse",
+      "cuidarse",
+      "peinarse"
+    ],
+    "comparable_forms": [
+      "lavarse=lav/lav/lav/lav/lav/lav",
+      "ducharse=duch/duch/duch/duch/duch/duch",
+      "afeitarse=afeit/afeit/afeit/afeit/afeit/afeit",
+      "cuidarse=cuid/cuid/cuid/cuid/cuid/cuid",
+      "peinarse=pein/pein/pein/pein/pein/pein"
+    ],
+    "project": [
+      "me llamo",
+      "te llamas",
+      "se llama",
+      "nos llamamos",
+      "os llamáis",
+      "se llaman"
+    ],
+    "pronoun_ok": true,
+    "pattern_ok": true,
+    "spelling_ok": true,
+    "verified": true
+  },
+  "prepararse": {
+    "rule": "-ar 规则动词 + 自反代词（词干不变）",
+    "comparable": [
+      "lavarse",
+      "ducharse",
+      "afeitarse",
+      "cuidarse",
+      "peinarse"
+    ],
+    "comparable_forms": [
+      "lavarse=lav/lav/lav/lav/lav/lav",
+      "ducharse=duch/duch/duch/duch/duch/duch",
+      "afeitarse=afeit/afeit/afeit/afeit/afeit/afeit",
+      "cuidarse=cuid/cuid/cuid/cuid/cuid/cuid",
+      "peinarse=pein/pein/pein/pein/pein/pein"
+    ],
+    "project": [
+      "me preparo",
+      "te preparas",
+      "se prepara",
+      "nos preparamos",
+      "os preparáis",
+      "se preparan"
+    ],
+    "pronoun_ok": true,
+    "pattern_ok": true,
+    "spelling_ok": true,
+    "verified": true
+  },
+  "quedarse": {
+    "rule": "-ar 规则动词 + 自反代词（词干不变）",
+    "comparable": [
+      "lavarse",
+      "ducharse",
+      "afeitarse",
+      "cuidarse",
+      "peinarse"
+    ],
+    "comparable_forms": [
+      "lavarse=lav/lav/lav/lav/lav/lav",
+      "ducharse=duch/duch/duch/duch/duch/duch",
+      "afeitarse=afeit/afeit/afeit/afeit/afeit/afeit",
+      "cuidarse=cuid/cuid/cuid/cuid/cuid/cuid",
+      "peinarse=pein/pein/pein/pein/pein/pein"
+    ],
+    "project": [
+      "me quedo",
+      "te quedas",
+      "se queda",
+      "nos quedamos",
+      "os quedáis",
+      "se quedan"
+    ],
+    "pronoun_ok": true,
+    "pattern_ok": true,
+    "spelling_ok": true,
+    "verified": true
+  }
+}

@@ -18,6 +18,10 @@ toolchain/
 dl/
 tmp/
 
+# 变位核对用的临时执行脚本（数据文件 _ref_*.json / _ref_gen_spanish.py 入库，便于离线复现）
+scripts/_ref_engine_run.js
+scripts/_ref_probe.js
+
 # 工作区与系统文件
 .workbuddy/
 .DS_Store
