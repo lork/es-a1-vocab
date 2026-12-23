@@ -3,6 +3,8 @@
 *.keystore
 *.jks
 *.idsig
+# 工作区内的密钥备份（同上，绝不入库）
+.keystore_backup
 
 # 离线发音（edge-tts 生成，随仓库分发，贡献者对应用 scripts/audio/）
 # 音频已纳入版本管理，请勿忽略 scripts/audio/*.mp3

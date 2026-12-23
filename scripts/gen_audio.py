@@ -16,7 +16,7 @@
   python3 scripts/gen_audio.py --out /tmp/es_apk/audio  # 指定输出目录（供 APK 打包链路）
   python3 scripts/gen_audio.py --workers 4              # 并发数（默认 6）
 """
-import argparse, asyncio, json, pathlib, sys
+import argparse, asyncio, json, pathlib, re, sys
 
 try:
     import edge_tts
@@ -39,20 +39,26 @@ SPEAK_FN = '''function speak(text){
 
 def build_jobs():
     """返回 (任务列表, 映射表)。任务项 = (文件名, 文本)；文本去重后共用同一文件。"""
-    items = json.loads((HERE / 'words.json').read_text(encoding='utf-8'))
-    assert len(items) == 510, f'词条数异常: {len(items)}'
-    conj = json.loads((HERE / 'conjugations.json').read_text(encoding='utf-8'))
-
     jobs, amap, seen = [], {}, {}
+    counters = {}
 
-    def add(prefix, text, idx):
+    def add(prefix, text, idx=None):
+        if not text:
+            return
         if text in seen:            # 文本重复：共用已生成的文件
             amap[text] = seen[text]
             return
-        name = f'{prefix}{idx:04d}.mp3'
+        n = counters.get(prefix, 0)
+        counters[prefix] = n + 1
+        name = f'{prefix}{n:04d}.mp3'
         seen[text] = name
         amap[text] = name
         jobs.append((name, text))
+
+    # ── A1 单词本 ──
+    items = json.loads((HERE / 'words.json').read_text(encoding='utf-8'))
+    assert len(items) == 510, f'词条数异常: {len(items)}'
+    conj = json.loads((HERE / 'conjugations.json').read_text(encoding='utf-8'))
 
     for i, it in enumerate(items):
         add('w', it['w'], i)   # 单词
@@ -63,6 +69,27 @@ def build_jobs():
         for form in forms:         # 动词 6 人称变位
             add('c', form, ci)
             ci += 1
+
+    # ── 现代西班牙语（第一册）──
+    # 词条数据在 data_mod1.js 里（JS 字面量），用正则提取 w / ex / v 字段。
+    mod1 = HERE / 'data_mod1.js'
+    if mod1.exists():
+        src = mod1.read_text(encoding='utf-8')
+        for m in re.finditer(r'\{g:"[^"]*",w:"((?:[^"\\]|\\.)*)"[^}]*?\}', src):
+            blob = m.group(0)
+            w = json.loads(f'"{m.group(1)}"')
+            ex_m = re.search(r'ex:"((?:[^"\\]|\\.)*)"', blob)
+            if ex_m:
+                ex = json.loads(f'"{ex_m.group(1)}"')
+                if ex:
+                    add('m', ex, 0)   # 新词库例句
+            add('m', w, 0)            # 新词库单词
+            # 动词变位
+            v_m = re.search(r'v:\[([^\]]*)\]', blob)
+            if v_m:
+                for form in re.findall(r'"((?:[^"\\]|\\.)*)"', v_m.group(1)):
+                    if form:
+                        add('m', json.loads(f'"{form}"'), 0)
 
     return jobs, amap
 

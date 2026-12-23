@@ -1,0 +1,3209 @@
+[
+  {
+    "w": "cómo",
+    "pe": "adj.",
+    "pos": "形容词",
+    "zh": "怎么",
+    "unit": "1-3",
+    "kind": "normal",
+    "pair": "",
+    "note": "疑问副词，本教材作形容词标注"
+  },
+  {
+    "w": "llamarse",
+    "pe": "prnl.",
+    "pos": "反身动词",
+    "zh": "叫……名字",
+    "unit": "1-3",
+    "kind": "normal",
+    "pair": "",
+    "note": ""
+  },
+  {
+    "w": "te llamas",
+    "pe": "",
+    "pos": "动词变位形式",
+    "zh": "你叫",
+    "unit": "1-3",
+    "kind": "form",
+    "pair": "",
+    "note": "llamarse 的陈述式变位",
+    "base": "llamarse"
+  },
+  {
+    "w": "Ana",
+    "pe": "",
+    "pos": "人名",
+    "zh": "安娜（女子名）",
+    "unit": "1-3",
+    "kind": "name",
+    "pair": "",
+    "note": "人名，按要求剔除"
+  },
+  {
+    "w": "hola",
+    "pe": "interj.",
+    "pos": "感叹词",
+    "zh": "你好",
+    "unit": "1-3",
+    "kind": "normal",
+    "pair": "",
+    "note": ""
+  },
+  {
+    "w": "bueno",
+    "pe": "adj.",
+    "pos": "形容词",
+    "zh": "好",
+    "unit": "1-3",
+    "kind": "normal",
+    "pair": "bueno,na",
+    "note": ""
+  },
+  {
+    "w": "buena",
+    "pe": "adj.",
+    "pos": "形容词",
+    "zh": "好",
+    "unit": "1-3",
+    "kind": "normal",
+    "pair": "bueno,na",
+    "note": ""
+  },
+  {
+    "w": "día",
+    "pe": "m.",
+    "pos": "名词",
+    "zh": "天",
+    "unit": "1-3",
+    "kind": "normal",
+    "pair": "",
+    "note": ""
+  },
+  {
+    "w": "buenos días",
+    "pe": "",
+    "pos": "短语",
+    "zh": "早上好",
+    "unit": "1-3",
+    "kind": "normal",
+    "pair": "",
+    "note": ""
+  },
+  {
+    "w": "Paco",
+    "pe": "",
+    "pos": "人名",
+    "zh": "帕科（男子名）",
+    "unit": "1-3",
+    "kind": "name",
+    "pair": "",
+    "note": "人名，按要求剔除"
+  },
+  {
+    "w": "yo",
+    "pe": "pron.",
+    "pos": "代词",
+    "zh": "我",
+    "unit": "1-3",
+    "kind": "normal",
+    "pair": "",
+    "note": ""
+  },
+  {
+    "w": "ser",
+    "pe": "v.cop.",
+    "pos": "系动词",
+    "zh": "是",
+    "unit": "1-3",
+    "kind": "normal",
+    "pair": "",
+    "note": ""
+  },
+  {
+    "w": "soy",
+    "pe": "",
+    "pos": "动词变位形式",
+    "zh": "我是",
+    "unit": "1-3",
+    "kind": "form",
+    "pair": "",
+    "note": "ser 的陈述式变位",
+    "base": "ser"
+  },
+  {
+    "w": "y",
+    "pe": "conj.",
+    "pos": "连词",
+    "zh": "和，与",
+    "unit": "1-3",
+    "kind": "normal",
+    "pair": "",
+    "note": ""
+  },
+  {
+    "w": "tú",
+    "pe": "pron.",
+    "pos": "代词",
+    "zh": "你",
+    "unit": "1-3",
+    "kind": "normal",
+    "pair": "",
+    "note": ""
+  },
+  {
+    "w": "me llamo",
+    "pe": "",
+    "pos": "动词变位形式",
+    "zh": "我叫",
+    "unit": "1-3",
+    "kind": "form",
+    "pair": "",
+    "note": "",
+    "base": "llamarse"
+  },
+  {
+    "w": "ellos",
+    "pe": "pron.",
+    "pos": "代词",
+    "zh": "他们",
+    "unit": "1-3",
+    "kind": "normal",
+    "pair": "",
+    "note": ""
+  },
+  {
+    "w": "son",
+    "pe": "",
+    "pos": "动词变位形式",
+    "zh": "他（她）他们是；你们（礼貌式）是",
+    "unit": "1-3",
+    "kind": "form",
+    "pair": "",
+    "note": "",
+    "base": "ser"
+  },
+  {
+    "w": "mi",
+    "pe": "adj.",
+    "pos": "形容词",
+    "zh": "我的",
+    "unit": "1-3",
+    "kind": "normal",
+    "pair": "",
+    "note": ""
+  },
+  {
+    "w": "amigo",
+    "pe": "m.f.",
+    "pos": "名词",
+    "zh": "朋友",
+    "unit": "1-3",
+    "kind": "normal",
+    "pair": "amigo, ga",
+    "note": ""
+  },
+  {
+    "w": "amiga",
+    "pe": "m.f.",
+    "pos": "名词",
+    "zh": "朋友",
+    "unit": "1-3",
+    "kind": "normal",
+    "pair": "amigo, ga",
+    "note": ""
+  },
+  {
+    "w": "ella",
+    "pe": "pron.",
+    "pos": "代词",
+    "zh": "她，它",
+    "unit": "1-3",
+    "kind": "normal",
+    "pair": "",
+    "note": ""
+  },
+  {
+    "w": "se llama",
+    "pe": "",
+    "pos": "动词变位形式",
+    "zh": "他（她，您）叫",
+    "unit": "1-3",
+    "kind": "form",
+    "pair": "",
+    "note": "",
+    "base": "llamarse"
+  },
+  {
+    "w": "Susana",
+    "pe": "",
+    "pos": "人名",
+    "zh": "苏珊娜（女子名）",
+    "unit": "1-3",
+    "kind": "name",
+    "pair": "",
+    "note": "人名，按要求剔除"
+  },
+  {
+    "w": "el",
+    "pe": "pron.",
+    "pos": "代词",
+    "zh": "他",
+    "unit": "1-3",
+    "kind": "normal",
+    "pair": "",
+    "note": "非定冠词用法"
+  },
+  {
+    "w": "Tomás",
+    "pe": "",
+    "pos": "人名",
+    "zh": "托马斯（男子名）",
+    "unit": "1-3",
+    "kind": "name",
+    "pair": "",
+    "note": "人名，按要求剔除"
+  },
+  {
+    "w": "ustedes",
+    "pe": "pron.",
+    "pos": "代词",
+    "zh": "你们（礼貌式）",
+    "unit": "1-3",
+    "kind": "normal",
+    "pair": "",
+    "note": ""
+  },
+  {
+    "w": "español",
+    "pe": "m.f.",
+    "pos": "名词",
+    "zh": "西班牙人",
+    "unit": "1-3",
+    "kind": "normal",
+    "pair": "español, la",
+    "note": ""
+  },
+  {
+    "w": "española",
+    "pe": "m.f.",
+    "pos": "名词",
+    "zh": "西班牙人",
+    "unit": "1-3",
+    "kind": "normal",
+    "pair": "español, la",
+    "note": ""
+  },
+  {
+    "w": "cubano",
+    "pe": "m.f.",
+    "pos": "名词",
+    "zh": "古巴人",
+    "unit": "1-3",
+    "kind": "normal",
+    "pair": "cubano, na",
+    "note": ""
+  },
+  {
+    "w": "cubana",
+    "pe": "m.f.",
+    "pos": "名词",
+    "zh": "古巴人",
+    "unit": "1-3",
+    "kind": "normal",
+    "pair": "cubano, na",
+    "note": ""
+  },
+  {
+    "w": "chileno",
+    "pe": "m.f.",
+    "pos": "名词",
+    "zh": "智利人",
+    "unit": "1-3",
+    "kind": "normal",
+    "pair": "chileno, na",
+    "note": ""
+  },
+  {
+    "w": "chilena",
+    "pe": "m.f.",
+    "pos": "名词",
+    "zh": "智利人",
+    "unit": "1-3",
+    "kind": "normal",
+    "pair": "chileno, na",
+    "note": ""
+  },
+  {
+    "w": "encantado",
+    "pe": "p.p.",
+    "pos": "过去分词/形容词",
+    "zh": "很高兴……",
+    "unit": "1-3",
+    "kind": "normal",
+    "pair": "encantado, da",
+    "note": "亦可作客套语"
+  },
+  {
+    "w": "encantada",
+    "pe": "p.p.",
+    "pos": "过去分词/形容词",
+    "zh": "很高兴……",
+    "unit": "1-3",
+    "kind": "normal",
+    "pair": "encantado, da",
+    "note": ""
+  },
+  {
+    "w": "de",
+    "pe": "prep.",
+    "pos": "介词",
+    "zh": "（表示所属、来源等关系）",
+    "unit": "1-3",
+    "kind": "normal",
+    "pair": "",
+    "note": ""
+  },
+  {
+    "w": "conocer",
+    "pe": "tr.",
+    "pos": "及物动词",
+    "zh": "认识，了解",
+    "unit": "1-3",
+    "kind": "normal",
+    "pair": "",
+    "note": ""
+  },
+  {
+    "w": "los",
+    "pe": "pron.",
+    "pos": "代词",
+    "zh": "你们（礼貌式），诸位，他们，她们，它们（第三人称复数宾格代词）",
+    "unit": "1-3",
+    "kind": "normal",
+    "pair": "los, las",
+    "note": ""
+  },
+  {
+    "w": "las",
+    "pe": "pron.",
+    "pos": "代词",
+    "zh": "你们（礼貌式），诸位，他们，她们，它们（第三人称复数宾格代词）",
+    "unit": "1-3",
+    "kind": "normal",
+    "pair": "los, las",
+    "note": ""
+  },
+  {
+    "w": "mucho gusto",
+    "pe": "",
+    "pos": "短语",
+    "zh": "很高兴（认识你，您，你们，诸位）",
+    "unit": "1-3",
+    "kind": "normal",
+    "pair": "",
+    "note": ""
+  },
+  {
+    "w": "es",
+    "pe": "",
+    "pos": "动词变位形式",
+    "zh": "您（他，她，它）是……",
+    "unit": "1-3",
+    "kind": "form",
+    "pair": "",
+    "note": "ser 的陈述式变位；教材释义跨行",
+    "base": "ser"
+  },
+  {
+    "w": "usted",
+    "pe": "pron.",
+    "pos": "代词",
+    "zh": "您",
+    "unit": "1-3",
+    "kind": "normal",
+    "pair": "",
+    "note": ""
+  },
+  {
+    "w": "profesor",
+    "pe": "m.f.",
+    "pos": "名词",
+    "zh": "教师",
+    "unit": "1-3",
+    "kind": "normal",
+    "pair": "profesor, ra",
+    "note": ""
+  },
+  {
+    "w": "profesora",
+    "pe": "m.f.",
+    "pos": "名词",
+    "zh": "教师",
+    "unit": "1-3",
+    "kind": "normal",
+    "pair": "profesor, ra",
+    "note": ""
+  },
+  {
+    "w": "sí",
+    "pe": "adv.",
+    "pos": "副词",
+    "zh": "是的，对",
+    "unit": "1-3",
+    "kind": "normal",
+    "pair": "",
+    "note": ""
+  },
+  {
+    "w": "chino",
+    "pe": "m.",
+    "pos": "名词",
+    "zh": "汉语，中文",
+    "unit": "1-3",
+    "kind": "normal",
+    "pair": "",
+    "note": ""
+  },
+  {
+    "w": "ah",
+    "pe": "interj.",
+    "pos": "感叹词",
+    "zh": "啊",
+    "unit": "1-3",
+    "kind": "normal",
+    "pair": "",
+    "note": ""
+  },
+  {
+    "w": "nuestro",
+    "pe": "adj.",
+    "pos": "形容词",
+    "zh": "我们的",
+    "unit": "1-3",
+    "kind": "normal",
+    "pair": "nuestro, tra",
+    "note": ""
+  },
+  {
+    "w": "nuestra",
+    "pe": "adj.",
+    "pos": "形容词",
+    "zh": "我们的",
+    "unit": "1-3",
+    "kind": "normal",
+    "pair": "nuestro, tra",
+    "note": ""
+  },
+  {
+    "w": "entonces",
+    "pe": "adv.",
+    "pos": "副词",
+    "zh": "那么",
+    "unit": "1-3",
+    "kind": "normal",
+    "pair": "",
+    "note": ""
+  },
+  {
+    "w": "somos",
+    "pe": "",
+    "pos": "动词变位形式",
+    "zh": "我们是",
+    "unit": "1-3",
+    "kind": "form",
+    "pair": "",
+    "note": "ser 的陈述式变位",
+    "base": "ser"
+  },
+  {
+    "w": "su",
+    "pe": "adj.",
+    "pos": "形容词",
+    "zh": "您（诸位，他[们]，她[们]）的",
+    "unit": "1-3",
+    "kind": "normal",
+    "pair": "",
+    "note": ""
+  },
+  {
+    "w": "alumno",
+    "pe": "m.f.",
+    "pos": "名词",
+    "zh": "学生",
+    "unit": "1-3",
+    "kind": "normal",
+    "pair": "alumno, na",
+    "note": ""
+  },
+  {
+    "w": "alumna",
+    "pe": "m.f.",
+    "pos": "名词",
+    "zh": "学生",
+    "unit": "1-3",
+    "kind": "normal",
+    "pair": "alumno, na",
+    "note": ""
+  },
+  {
+    "w": "quién",
+    "pe": "pron.",
+    "pos": "疑问代词",
+    "zh": "谁，哪几位",
+    "unit": "1-3",
+    "kind": "normal",
+    "pair": "quién, es",
+    "note": ""
+  },
+  {
+    "w": "quiénes",
+    "pe": "pron.",
+    "pos": "疑问代词",
+    "zh": "谁，哪几位",
+    "unit": "1-3",
+    "kind": "normal",
+    "pair": "quién, es",
+    "note": ""
+  },
+  {
+    "w": "el",
+    "pe": "art.",
+    "pos": "冠词",
+    "zh": "（单数阳性定冠词）",
+    "unit": "1-3",
+    "kind": "normal",
+    "pair": "",
+    "note": "教材同页另有代词义项「他」，此处为定冠词"
+  },
+  {
+    "w": "chico",
+    "pe": "m.f.",
+    "pos": "名词",
+    "zh": "小伙子；小姑娘",
+    "unit": "1-3",
+    "kind": "normal",
+    "pair": "chico, ca",
+    "note": ""
+  },
+  {
+    "w": "chica",
+    "pe": "m.f.",
+    "pos": "名词",
+    "zh": "小伙子；小姑娘",
+    "unit": "1-3",
+    "kind": "normal",
+    "pair": "chico, ca",
+    "note": ""
+  },
+  {
+    "w": "mexicano",
+    "pe": "m.f.",
+    "pos": "名词",
+    "zh": "墨西哥人",
+    "unit": "1-3",
+    "kind": "normal",
+    "pair": "mexicano, na",
+    "note": ""
+  },
+  {
+    "w": "mexicana",
+    "pe": "m.f.",
+    "pos": "名词",
+    "zh": "墨西哥人",
+    "unit": "1-3",
+    "kind": "normal",
+    "pair": "mexicano, na",
+    "note": ""
+  },
+  {
+    "w": "chino",
+    "pe": "m.f.",
+    "pos": "名词",
+    "zh": "中国人",
+    "unit": "1-3",
+    "kind": "normal",
+    "pair": "chino, na",
+    "note": "与「汉语，中文」为同形不同义"
+  },
+  {
+    "w": "china",
+    "pe": "m.f.",
+    "pos": "名词",
+    "zh": "中国人",
+    "unit": "1-3",
+    "kind": "normal",
+    "pair": "chino, na",
+    "note": ""
+  },
+  {
+    "w": "las",
+    "pe": "art.",
+    "pos": "冠词",
+    "zh": "（复数阴性定冠词）",
+    "unit": "1-3",
+    "kind": "normal",
+    "pair": "",
+    "note": ""
+  },
+  {
+    "w": "dos",
+    "pe": "num.",
+    "pos": "数词",
+    "zh": "二，两个",
+    "unit": "1-3",
+    "kind": "normal",
+    "pair": "",
+    "note": ""
+  },
+  {
+    "w": "estudiante",
+    "pe": "m.f.",
+    "pos": "名词",
+    "zh": "学生",
+    "unit": "1-3",
+    "kind": "normal",
+    "pair": "",
+    "note": ""
+  },
+  {
+    "w": "eres",
+    "pe": "",
+    "pos": "动词变位形式",
+    "zh": "你是",
+    "unit": "1-3",
+    "kind": "form",
+    "pair": "",
+    "note": "ser 的陈述式变位",
+    "base": "ser"
+  },
+  {
+    "w": "esos",
+    "pe": "adj.",
+    "pos": "形容词",
+    "zh": "那些",
+    "unit": "1-3",
+    "kind": "normal",
+    "pair": "esos, as",
+    "note": ""
+  },
+  {
+    "w": "esas",
+    "pe": "adj.",
+    "pos": "形容词",
+    "zh": "那些",
+    "unit": "1-3",
+    "kind": "normal",
+    "pair": "esos, as",
+    "note": ""
+  },
+  {
+    "w": "joven",
+    "pe": "m.f.",
+    "pos": "名词",
+    "zh": "青年人",
+    "unit": "1-3",
+    "kind": "normal",
+    "pair": "",
+    "note": ""
+  },
+  {
+    "w": "ellos",
+    "pe": "pron.",
+    "pos": "代词",
+    "zh": "他们，她们，它们",
+    "unit": "1-3",
+    "kind": "normal",
+    "pair": "ellos, las",
+    "note": "与 1-3 左栏「他们」为同形不同义"
+  },
+  {
+    "w": "ellas",
+    "pe": "pron.",
+    "pos": "代词",
+    "zh": "他们，她们，它们",
+    "unit": "1-3",
+    "kind": "normal",
+    "pair": "ellos, las",
+    "note": ""
+  },
+  {
+    "w": "ese",
+    "pe": "adj.",
+    "pos": "形容词",
+    "zh": "那个",
+    "unit": "1-3",
+    "kind": "normal",
+    "pair": "ese, sa",
+    "note": ""
+  },
+  {
+    "w": "esa",
+    "pe": "adj.",
+    "pos": "形容词",
+    "zh": "那个",
+    "unit": "1-3",
+    "kind": "normal",
+    "pair": "ese, sa",
+    "note": ""
+  },
+  {
+    "w": "Manolo",
+    "pe": "",
+    "pos": "人名",
+    "zh": "马诺罗（男子名）",
+    "unit": "1-3",
+    "kind": "name",
+    "pair": "",
+    "note": "人名，按要求剔除"
+  },
+  {
+    "w": "no",
+    "pe": "adv.",
+    "pos": "副词",
+    "zh": "不，不是",
+    "unit": "1-3",
+    "kind": "normal",
+    "pair": "",
+    "note": ""
+  },
+  {
+    "w": "panameño",
+    "pe": "m.f.",
+    "pos": "名词",
+    "zh": "巴拿马人",
+    "unit": "1-3",
+    "kind": "normal",
+    "pair": "panameño, ña",
+    "note": ""
+  },
+  {
+    "w": "panameña",
+    "pe": "m.f.",
+    "pos": "名词",
+    "zh": "巴拿马人",
+    "unit": "1-3",
+    "kind": "normal",
+    "pair": "panameño, ña",
+    "note": ""
+  },
+  {
+    "w": "Elena",
+    "pe": "",
+    "pos": "人名",
+    "zh": "艾莲娜（女子名）",
+    "unit": "1-3",
+    "kind": "name",
+    "pair": "",
+    "note": "人名，按要求剔除"
+  },
+  {
+    "w": "novio",
+    "pe": "m.f.",
+    "pos": "名词",
+    "zh": "情侣，朋友",
+    "unit": "1-3",
+    "kind": "normal",
+    "pair": "novio, via",
+    "note": ""
+  },
+  {
+    "w": "novia",
+    "pe": "m.f.",
+    "pos": "名词",
+    "zh": "情侣，朋友",
+    "unit": "1-3",
+    "kind": "normal",
+    "pair": "novio, via",
+    "note": ""
+  },
+  {
+    "w": "¡Qué va!",
+    "pe": "",
+    "pos": "感叹词",
+    "zh": "不是！哪里！",
+    "unit": "1-3",
+    "kind": "normal",
+    "pair": "",
+    "note": ""
+  },
+  {
+    "w": "solo",
+    "pe": "adj.",
+    "pos": "形容词",
+    "zh": "只是",
+    "unit": "1-3",
+    "kind": "normal",
+    "pair": "",
+    "note": ""
+  },
+  {
+    "w": "estar",
+    "pe": "v.cop.",
+    "pos": "系动词",
+    "zh": "在，处于……状况",
+    "unit": "2-3",
+    "kind": "normal",
+    "pair": "",
+    "note": ""
+  },
+  {
+    "w": "Mario",
+    "pe": "",
+    "pos": "人名",
+    "zh": "马里奥（男子名）",
+    "unit": "2-3",
+    "kind": "name",
+    "pair": "",
+    "note": "人名，按要求剔除"
+  },
+  {
+    "w": "Carmen",
+    "pe": "",
+    "pos": "人名",
+    "zh": "卡门（女子名）",
+    "unit": "2-3",
+    "kind": "name",
+    "pair": "",
+    "note": "人名，按要求剔除"
+  },
+  {
+    "w": "Fernando",
+    "pe": "",
+    "pos": "人名",
+    "zh": "费尔南多（男子名）",
+    "unit": "2-3",
+    "kind": "name",
+    "pair": "",
+    "note": "人名，按要求剔除"
+  },
+  {
+    "w": "tres",
+    "pe": "num.",
+    "pos": "数词",
+    "zh": "三",
+    "unit": "2-3",
+    "kind": "normal",
+    "pair": "",
+    "note": ""
+  },
+  {
+    "w": "latinoamericano",
+    "pe": "adj.-s.",
+    "pos": "形容词/名词",
+    "zh": "拉丁美洲的；拉丁美洲人",
+    "unit": "2-3",
+    "kind": "normal",
+    "pair": "latinoamericano, na",
+    "note": ""
+  },
+  {
+    "w": "latinoamericana",
+    "pe": "adj.-s.",
+    "pos": "形容词/名词",
+    "zh": "拉丁美洲的；拉丁美洲人",
+    "unit": "2-3",
+    "kind": "normal",
+    "pair": "latinoamericano, na",
+    "note": ""
+  },
+  {
+    "w": "argentino",
+    "pe": "m.f.",
+    "pos": "名词",
+    "zh": "阿根廷人",
+    "unit": "2-3",
+    "kind": "normal",
+    "pair": "argentino, na",
+    "note": ""
+  },
+  {
+    "w": "argentina",
+    "pe": "m.f.",
+    "pos": "名词",
+    "zh": "阿根廷人",
+    "unit": "2-3",
+    "kind": "normal",
+    "pair": "argentino, na",
+    "note": ""
+  },
+  {
+    "w": "Cuba",
+    "pe": "",
+    "pos": "地名",
+    "zh": "古巴",
+    "unit": "2-3",
+    "kind": "place",
+    "pair": "",
+    "note": "国家名"
+  },
+  {
+    "w": "los",
+    "pe": "art.",
+    "pos": "冠词",
+    "zh": "（复数阳性定冠词）",
+    "unit": "2-3",
+    "kind": "normal",
+    "pair": "",
+    "note": ""
+  },
+  {
+    "w": "Carlos",
+    "pe": "",
+    "pos": "人名",
+    "zh": "卡洛斯（男子名）",
+    "unit": "2-3",
+    "kind": "name",
+    "pair": "",
+    "note": "人名，按要求剔除"
+  },
+  {
+    "w": "Ramírez",
+    "pe": "",
+    "pos": "人名",
+    "zh": "拉米雷斯（姓）",
+    "unit": "2-3",
+    "kind": "name",
+    "pair": "",
+    "note": "姓氏，按要求剔除"
+  },
+  {
+    "w": "tarde",
+    "pe": "f.",
+    "pos": "名词",
+    "zh": "下午",
+    "unit": "2-3",
+    "kind": "normal",
+    "pair": "",
+    "note": "名词义"
+  },
+  {
+    "w": "bien",
+    "pe": "adv.",
+    "pos": "副词",
+    "zh": "好",
+    "unit": "2-3",
+    "kind": "normal",
+    "pair": "",
+    "note": ""
+  },
+  {
+    "w": "gracias",
+    "pe": "f.pl.",
+    "pos": "名词",
+    "zh": "谢谢",
+    "unit": "2-3",
+    "kind": "normal",
+    "pair": "",
+    "note": "仅复数形式"
+  },
+  {
+    "w": "le",
+    "pe": "pron.",
+    "pos": "代词",
+    "zh": "您、他（她，它）（第三人称单数与格代词）",
+    "unit": "2-3",
+    "kind": "normal",
+    "pair": "",
+    "note": ""
+  },
+  {
+    "w": "presentar",
+    "pe": "tr.",
+    "pos": "及物动词",
+    "zh": "介绍",
+    "unit": "2-3",
+    "kind": "normal",
+    "pair": "",
+    "note": ""
+  },
+  {
+    "w": "dónde",
+    "pe": "adv.",
+    "pos": "疑问副词",
+    "zh": "（在）哪里",
+    "unit": "2-3",
+    "kind": "normal",
+    "pair": "",
+    "note": ""
+  },
+  {
+    "w": "también",
+    "pe": "adv.",
+    "pos": "副词",
+    "zh": "同样，也",
+    "unit": "2-3",
+    "kind": "normal",
+    "pair": "",
+    "note": ""
+  },
+  {
+    "w": "pero",
+    "pe": "conj.",
+    "pos": "连词",
+    "zh": "但是",
+    "unit": "2-3",
+    "kind": "normal",
+    "pair": "",
+    "note": ""
+  },
+  {
+    "w": "ahora",
+    "pe": "adv.",
+    "pos": "副词",
+    "zh": "现在",
+    "unit": "2-3",
+    "kind": "normal",
+    "pair": "",
+    "note": ""
+  },
+  {
+    "w": "China",
+    "pe": "",
+    "pos": "地名",
+    "zh": "中国",
+    "unit": "2-3",
+    "kind": "place",
+    "pair": "",
+    "note": "国家名"
+  },
+  {
+    "w": "enseñar",
+    "pe": "tr.",
+    "pos": "及物动词",
+    "zh": "教，授课",
+    "unit": "2-3",
+    "kind": "normal",
+    "pair": "",
+    "note": ""
+  },
+  {
+    "w": "lengua",
+    "pe": "f.",
+    "pos": "名词",
+    "zh": "语言",
+    "unit": "2-3",
+    "kind": "normal",
+    "pair": "",
+    "note": ""
+  },
+  {
+    "w": "en",
+    "pe": "prep.",
+    "pos": "介词",
+    "zh": "在……里（上）",
+    "unit": "2-3",
+    "kind": "normal",
+    "pair": "",
+    "note": ""
+  },
+  {
+    "w": "uno",
+    "pe": "art.",
+    "pos": "冠词",
+    "zh": "一个",
+    "unit": "2-3",
+    "kind": "normal",
+    "pair": "uno, na",
+    "note": ""
+  },
+  {
+    "w": "una",
+    "pe": "art.",
+    "pos": "冠词",
+    "zh": "一个",
+    "unit": "2-3",
+    "kind": "normal",
+    "pair": "uno, na",
+    "note": ""
+  },
+  {
+    "w": "universidad",
+    "pe": "f.",
+    "pos": "名词",
+    "zh": "大学",
+    "unit": "2-3",
+    "kind": "normal",
+    "pair": "",
+    "note": ""
+  },
+  {
+    "w": "este",
+    "pe": "adj.",
+    "pos": "形容词",
+    "zh": "这个",
+    "unit": "2-3",
+    "kind": "normal",
+    "pair": "este, ta",
+    "note": ""
+  },
+  {
+    "w": "esta",
+    "pe": "adj.",
+    "pos": "形容词",
+    "zh": "这个",
+    "unit": "2-3",
+    "kind": "normal",
+    "pair": "este, ta",
+    "note": ""
+  },
+  {
+    "w": "país",
+    "pe": "m.",
+    "pos": "名词",
+    "zh": "国家",
+    "unit": "2-3",
+    "kind": "normal",
+    "pair": "",
+    "note": ""
+  },
+  {
+    "w": "hispano hablante",
+    "pe": "m.f.",
+    "pos": "名词",
+    "zh": "以西班牙语为母语的人",
+    "unit": "2-3",
+    "kind": "normal",
+    "pair": "",
+    "note": "教材作两词分写，RAE 现规范为 hispanohablante；词条保留教材原样"
+  },
+  {
+    "w": "ocupado",
+    "pe": "adj.",
+    "pos": "形容词",
+    "zh": "忙碌的",
+    "unit": "2-3",
+    "kind": "normal",
+    "pair": "ocupado, da",
+    "note": ""
+  },
+  {
+    "w": "ocupada",
+    "pe": "adj.",
+    "pos": "形容词",
+    "zh": "忙碌的",
+    "unit": "2-3",
+    "kind": "normal",
+    "pair": "ocupado, da",
+    "note": ""
+  },
+  {
+    "w": "contento",
+    "pe": "adj.",
+    "pos": "形容词",
+    "zh": "高兴的",
+    "unit": "2-3",
+    "kind": "normal",
+    "pair": "contento,ta",
+    "note": ""
+  },
+  {
+    "w": "contenta",
+    "pe": "adj.",
+    "pos": "形容词",
+    "zh": "高兴的",
+    "unit": "2-3",
+    "kind": "normal",
+    "pair": "contento,ta",
+    "note": ""
+  },
+  {
+    "w": "Víctor",
+    "pe": "",
+    "pos": "人名",
+    "zh": "维克多（男子名）",
+    "unit": "2-3",
+    "kind": "name",
+    "pair": "",
+    "note": "人名，按要求剔除"
+  },
+  {
+    "w": "Pablo",
+    "pe": "",
+    "pos": "人名",
+    "zh": "巴布罗（男子名）",
+    "unit": "2-3",
+    "kind": "name",
+    "pair": "",
+    "note": "人名，按要求剔除"
+  },
+  {
+    "w": "Pilar",
+    "pe": "",
+    "pos": "人名",
+    "zh": "比拉尔（女子名）",
+    "unit": "2-3",
+    "kind": "name",
+    "pair": "",
+    "note": "人名，按要求剔除"
+  },
+  {
+    "w": "cuatro",
+    "pe": "num.",
+    "pos": "数词",
+    "zh": "四",
+    "unit": "2-3",
+    "kind": "normal",
+    "pair": "",
+    "note": ""
+  },
+  {
+    "w": "Alemania",
+    "pe": "",
+    "pos": "地名",
+    "zh": "德国",
+    "unit": "2-3",
+    "kind": "place",
+    "pair": "",
+    "note": "国家名"
+  },
+  {
+    "w": "estudiar",
+    "pe": "tr.intr.",
+    "pos": "及物/不及物动词",
+    "zh": "学习",
+    "unit": "2-3",
+    "kind": "normal",
+    "pair": "",
+    "note": ""
+  },
+  {
+    "w": "alemán",
+    "pe": "m.",
+    "pos": "名词",
+    "zh": "德语",
+    "unit": "2-3",
+    "kind": "normal",
+    "pair": "",
+    "note": ""
+  },
+  {
+    "w": "tener",
+    "pe": "tr.",
+    "pos": "及物动词",
+    "zh": "有",
+    "unit": "2-3",
+    "kind": "normal",
+    "pair": "",
+    "note": ""
+  },
+  {
+    "w": "mucho",
+    "pe": "adj.",
+    "pos": "形容词",
+    "zh": "很多的",
+    "unit": "2-3",
+    "kind": "normal",
+    "pair": "mucho, cha",
+    "note": ""
+  },
+  {
+    "w": "mucha",
+    "pe": "adj.",
+    "pos": "形容词",
+    "zh": "很多的",
+    "unit": "2-3",
+    "kind": "normal",
+    "pair": "mucho, cha",
+    "note": ""
+  },
+  {
+    "w": "clase",
+    "pe": "f.",
+    "pos": "名词",
+    "zh": "（一节）课",
+    "unit": "2-3",
+    "kind": "normal",
+    "pair": "",
+    "note": ""
+  },
+  {
+    "w": "todo",
+    "pe": "adj.",
+    "pos": "形容词",
+    "zh": "所有的",
+    "unit": "2-3",
+    "kind": "normal",
+    "pair": "todo, da",
+    "note": ""
+  },
+  {
+    "w": "toda",
+    "pe": "adj.",
+    "pos": "形容词",
+    "zh": "所有的",
+    "unit": "2-3",
+    "kind": "normal",
+    "pair": "todo, da",
+    "note": ""
+  },
+  {
+    "w": "siempre",
+    "pe": "adv.",
+    "pos": "副词",
+    "zh": "总是",
+    "unit": "2-3",
+    "kind": "normal",
+    "pair": "",
+    "note": ""
+  },
+  {
+    "w": "muy",
+    "pe": "adv.",
+    "pos": "副词",
+    "zh": "很",
+    "unit": "2-3",
+    "kind": "normal",
+    "pair": "",
+    "note": ""
+  },
+  {
+    "w": "me",
+    "pe": "pron.",
+    "pos": "代词",
+    "zh": "我（单数第一人称宾格与格代词）",
+    "unit": "2-3",
+    "kind": "normal",
+    "pair": "",
+    "note": ""
+  },
+  {
+    "w": "preguntar",
+    "pe": "tr.",
+    "pos": "及物动词",
+    "zh": "提问",
+    "unit": "2-3",
+    "kind": "normal",
+    "pair": "",
+    "note": ""
+  },
+  {
+    "w": "pues",
+    "pe": "conj.",
+    "pos": "连词",
+    "zh": "嗯，是这样",
+    "unit": "2-3",
+    "kind": "normal",
+    "pair": "",
+    "note": ""
+  },
+  {
+    "w": "vario",
+    "pe": "adj.",
+    "pos": "形容词",
+    "zh": "几个",
+    "unit": "2-3",
+    "kind": "normal",
+    "pair": "vario, ria",
+    "note": ""
+  },
+  {
+    "w": "varias",
+    "pe": "adj.",
+    "pos": "形容词",
+    "zh": "几个",
+    "unit": "2-3",
+    "kind": "normal",
+    "pair": "vario, ria",
+    "note": ""
+  },
+  {
+    "w": "hombre",
+    "pe": "m.",
+    "pos": "名词",
+    "zh": "男人",
+    "unit": "2-3",
+    "kind": "normal",
+    "pair": "",
+    "note": ""
+  },
+  {
+    "w": "mujer",
+    "pe": "f.",
+    "pos": "名词",
+    "zh": "女人",
+    "unit": "2-3",
+    "kind": "normal",
+    "pair": "",
+    "note": ""
+  },
+  {
+    "w": "cada",
+    "pe": "adj.",
+    "pos": "形容词",
+    "zh": "每一个",
+    "unit": "2-3",
+    "kind": "normal",
+    "pair": "",
+    "note": ""
+  },
+  {
+    "w": "encargarse",
+    "pe": "prnl.",
+    "pos": "反身动词",
+    "zh": "担任，承办",
+    "unit": "2-3",
+    "kind": "normal",
+    "pair": "",
+    "note": ""
+  },
+  {
+    "w": "asignatura",
+    "pe": "f.",
+    "pos": "名词",
+    "zh": "课程",
+    "unit": "2-3",
+    "kind": "normal",
+    "pair": "",
+    "note": ""
+  },
+  {
+    "w": "lectura",
+    "pe": "f.",
+    "pos": "名词",
+    "zh": "阅读",
+    "unit": "2-3",
+    "kind": "normal",
+    "pair": "",
+    "note": ""
+  },
+  {
+    "w": "gramática",
+    "pe": "f.",
+    "pos": "名词",
+    "zh": "语法",
+    "unit": "2-3",
+    "kind": "normal",
+    "pair": "",
+    "note": ""
+  },
+  {
+    "w": "conversación",
+    "pe": "f.",
+    "pos": "名词",
+    "zh": "会话，谈话",
+    "unit": "2-3",
+    "kind": "normal",
+    "pair": "",
+    "note": ""
+  },
+  {
+    "w": "otro",
+    "pe": "adj.",
+    "pos": "形容词",
+    "zh": "其他的",
+    "unit": "2-3",
+    "kind": "normal",
+    "pair": "otro, tra",
+    "note": ""
+  },
+  {
+    "w": "otra",
+    "pe": "adj.",
+    "pos": "形容词",
+    "zh": "其他的",
+    "unit": "2-3",
+    "kind": "normal",
+    "pair": "otro, tra",
+    "note": ""
+  },
+  {
+    "w": "cosa",
+    "pe": "f.",
+    "pos": "名词",
+    "zh": "事情",
+    "unit": "2-3",
+    "kind": "normal",
+    "pair": "",
+    "note": ""
+  },
+  {
+    "w": "trabajar",
+    "pe": "tr.intr.",
+    "pos": "及物/不及物动词",
+    "zh": "工作，劳动",
+    "unit": "2-3",
+    "kind": "normal",
+    "pair": "",
+    "note": ""
+  },
+  {
+    "w": "casa",
+    "pe": "f.",
+    "pos": "名词",
+    "zh": "家，房子",
+    "unit": "3-3",
+    "kind": "normal",
+    "pair": "",
+    "note": ""
+  },
+  {
+    "w": "Juan",
+    "pe": "",
+    "pos": "人名",
+    "zh": "胡安（男子名）",
+    "unit": "3-3",
+    "kind": "name",
+    "pair": "",
+    "note": "人名，按要求剔除"
+  },
+  {
+    "w": "habitación",
+    "pe": "f.",
+    "pos": "名词",
+    "zh": "房间",
+    "unit": "3-3",
+    "kind": "normal",
+    "pair": "",
+    "note": ""
+  },
+  {
+    "w": "Lima",
+    "pe": "",
+    "pos": "地名",
+    "zh": "利马",
+    "unit": "3-3",
+    "kind": "place",
+    "pair": "",
+    "note": "城市名"
+  },
+  {
+    "w": "Perú",
+    "pe": "",
+    "pos": "地名",
+    "zh": "秘鲁",
+    "unit": "3-3",
+    "kind": "place",
+    "pair": "",
+    "note": "国家名"
+  },
+  {
+    "w": "familia",
+    "pe": "f.",
+    "pos": "名词",
+    "zh": "家庭",
+    "unit": "3-3",
+    "kind": "normal",
+    "pair": "",
+    "note": ""
+  },
+  {
+    "w": "vivir",
+    "pe": "intr.",
+    "pos": "不及物动词",
+    "zh": "住，生活",
+    "unit": "3-3",
+    "kind": "normal",
+    "pair": "",
+    "note": ""
+  },
+  {
+    "w": "padre",
+    "pe": "m.",
+    "pos": "名词",
+    "zh": "父亲",
+    "unit": "3-3",
+    "kind": "normal",
+    "pair": "",
+    "note": ""
+  },
+  {
+    "w": "médico",
+    "pe": "m.f.",
+    "pos": "名词",
+    "zh": "医生",
+    "unit": "3-3",
+    "kind": "normal",
+    "pair": "médico, ca",
+    "note": ""
+  },
+  {
+    "w": "médica",
+    "pe": "m.f.",
+    "pos": "名词",
+    "zh": "医生",
+    "unit": "3-3",
+    "kind": "normal",
+    "pair": "médico, ca",
+    "note": ""
+  },
+  {
+    "w": "hospital",
+    "pe": "m.",
+    "pos": "名词",
+    "zh": "医院",
+    "unit": "3-3",
+    "kind": "normal",
+    "pair": "",
+    "note": ""
+  },
+  {
+    "w": "madre",
+    "pe": "f.",
+    "pos": "名词",
+    "zh": "母亲",
+    "unit": "3-3",
+    "kind": "normal",
+    "pair": "",
+    "note": ""
+  },
+  {
+    "w": "inglés",
+    "pe": "m.",
+    "pos": "名词",
+    "zh": "英语",
+    "unit": "3-3",
+    "kind": "normal",
+    "pair": ""
+  },
+  {
+    "w": "colegio",
+    "pe": "m.",
+    "pos": "名词",
+    "zh": "小学",
+    "unit": "3-3",
+    "kind": "normal",
+    "pair": "",
+    "note": ""
+  },
+  {
+    "w": "hermano",
+    "pe": "m.f.",
+    "pos": "名词",
+    "zh": "兄弟；姊妹",
+    "unit": "3-3",
+    "kind": "normal",
+    "pair": "hermano, na",
+    "note": ""
+  },
+  {
+    "w": "hermana",
+    "pe": "m.f.",
+    "pos": "名词",
+    "zh": "兄弟；姊妹",
+    "unit": "3-3",
+    "kind": "normal",
+    "pair": "hermano, na",
+    "note": ""
+  },
+  {
+    "w": "menor",
+    "pe": "adj.",
+    "pos": "形容词",
+    "zh": "年纪较小的",
+    "unit": "3-3",
+    "kind": "normal",
+    "pair": "",
+    "note": ""
+  },
+  {
+    "w": "ir",
+    "pe": "intr.",
+    "pos": "不及物动词",
+    "zh": "去",
+    "unit": "3-3",
+    "kind": "normal",
+    "pair": "",
+    "note": ""
+  },
+  {
+    "w": "abuelo",
+    "pe": "m.f.",
+    "pos": "名词",
+    "zh": "祖父母；外祖父母",
+    "unit": "3-3",
+    "kind": "normal",
+    "pair": "abuelo, la",
+    "note": ""
+  },
+  {
+    "w": "abuela",
+    "pe": "m.f.",
+    "pos": "名词",
+    "zh": "祖父母；外祖父母",
+    "unit": "3-3",
+    "kind": "normal",
+    "pair": "abuelo, la",
+    "note": ""
+  },
+  {
+    "w": "ya",
+    "pe": "adv.",
+    "pos": "副词",
+    "zh": "已经；好了",
+    "unit": "3-3",
+    "kind": "normal",
+    "pair": "",
+    "note": ""
+  },
+  {
+    "w": "mayor",
+    "pe": "adj.",
+    "pos": "形容词",
+    "zh": "年纪大的",
+    "unit": "3-3",
+    "kind": "normal",
+    "pair": "",
+    "note": ""
+  },
+  {
+    "w": "bachillerato",
+    "pe": "m.",
+    "pos": "名词",
+    "zh": "高中",
+    "unit": "3-3",
+    "kind": "normal",
+    "pair": "",
+    "note": ""
+  },
+  {
+    "w": "secundaria",
+    "pe": "f.",
+    "pos": "名词",
+    "zh": "中学",
+    "unit": "3-3",
+    "kind": "normal",
+    "pair": "",
+    "note": ""
+  },
+  {
+    "w": "levantarse",
+    "pe": "prnl.",
+    "pos": "反身动词",
+    "zh": "起床",
+    "unit": "3-3",
+    "kind": "normal",
+    "pair": "",
+    "note": ""
+  },
+  {
+    "w": "temprano",
+    "pe": "adv.",
+    "pos": "副词",
+    "zh": "早",
+    "unit": "3-3",
+    "kind": "normal",
+    "pair": "",
+    "note": ""
+  },
+  {
+    "w": "bañarse",
+    "pe": "prnl.",
+    "pos": "反身动词",
+    "zh": "泡澡",
+    "unit": "3-3",
+    "kind": "normal",
+    "pair": "",
+    "note": ""
+  },
+  {
+    "w": "cepillarse",
+    "pe": "prnl.",
+    "pos": "反身动词",
+    "zh": "刷牙",
+    "unit": "3-3",
+    "kind": "normal",
+    "pair": "",
+    "note": ""
+  },
+  {
+    "w": "diente",
+    "pe": "m.",
+    "pos": "名词",
+    "zh": "牙",
+    "unit": "3-3",
+    "kind": "normal",
+    "pair": "",
+    "note": ""
+  },
+  {
+    "w": "peinarse",
+    "pe": "prnl.",
+    "pos": "反身动词",
+    "zh": "梳头",
+    "unit": "3-3",
+    "kind": "normal",
+    "pair": "",
+    "note": ""
+  },
+  {
+    "w": "después de",
+    "pe": "loc.adv.",
+    "pos": "固定短语",
+    "zh": "在……之后",
+    "unit": "3-3",
+    "kind": "normal",
+    "pair": "",
+    "note": ""
+  },
+  {
+    "w": "desayunar",
+    "pe": "intr.",
+    "pos": "不及物动词",
+    "zh": "吃早饭",
+    "unit": "3-3",
+    "kind": "normal",
+    "pair": "",
+    "note": ""
+  },
+  {
+    "w": "primero",
+    "pe": "adv.",
+    "pos": "副词",
+    "zh": "首先",
+    "unit": "3-3",
+    "kind": "normal",
+    "pair": "",
+    "note": ""
+  },
+  {
+    "w": "llevar",
+    "pe": "tr.",
+    "pos": "及物动词",
+    "zh": "送去，带去",
+    "unit": "3-3",
+    "kind": "normal",
+    "pair": "",
+    "note": ""
+  },
+  {
+    "w": "escuela",
+    "pe": "f.",
+    "pos": "名词",
+    "zh": "学校",
+    "unit": "3-3",
+    "kind": "normal",
+    "pair": "",
+    "note": ""
+  },
+  {
+    "w": "luego",
+    "pe": "adv.",
+    "pos": "副词",
+    "zh": "之后",
+    "unit": "3-3",
+    "kind": "normal",
+    "pair": "",
+    "note": ""
+  },
+  {
+    "w": "tomar",
+    "pe": "tr.",
+    "pos": "及物动词",
+    "zh": "拿；乘坐",
+    "unit": "3-3",
+    "kind": "normal",
+    "pair": "",
+    "note": ""
+  },
+  {
+    "w": "autobús",
+    "pe": "m.",
+    "pos": "名词",
+    "zh": "公共汽车",
+    "unit": "3-3",
+    "kind": "normal",
+    "pair": "",
+    "note": ""
+  },
+  {
+    "w": "para",
+    "pe": "prep.",
+    "pos": "介词",
+    "zh": "为了",
+    "unit": "3-3",
+    "kind": "normal",
+    "pair": "",
+    "note": ""
+  },
+  {
+    "w": "instituto",
+    "pe": "m.",
+    "pos": "名词",
+    "zh": "中学",
+    "unit": "3-3",
+    "kind": "normal",
+    "pair": "",
+    "note": ""
+  },
+  {
+    "w": "centro",
+    "pe": "m.",
+    "pos": "名词",
+    "zh": "中心",
+    "unit": "3-3",
+    "kind": "normal",
+    "pair": "",
+    "note": ""
+  },
+  {
+    "w": "estudio",
+    "pe": "m.",
+    "pos": "名词",
+    "zh": "学习，研究",
+    "unit": "3-3",
+    "kind": "normal",
+    "pair": "",
+    "note": ""
+  },
+  {
+    "w": "por la mañana",
+    "pe": "loc.adv.",
+    "pos": "固定短语",
+    "zh": "上午",
+    "unit": "3-3",
+    "kind": "normal",
+    "pair": "",
+    "note": ""
+  },
+  {
+    "w": "por eso",
+    "pe": "conj.",
+    "pos": "固定短语/连词",
+    "zh": "因此",
+    "unit": "3-3",
+    "kind": "normal",
+    "pair": "",
+    "note": ""
+  },
+  {
+    "w": "regresar",
+    "pe": "intr.",
+    "pos": "不及物动词",
+    "zh": "回，返回",
+    "unit": "3-3",
+    "kind": "normal",
+    "pair": "",
+    "note": ""
+  },
+  {
+    "w": "tarde",
+    "pe": "adv.",
+    "pos": "副词",
+    "zh": "晚",
+    "unit": "3-3",
+    "kind": "normal",
+    "pair": "",
+    "note": "副词义，与 2-3 名词义「下午」分列"
+  },
+  {
+    "w": "cuánto",
+    "pe": "adj.:pron.",
+    "pos": "疑问词",
+    "zh": "多少",
+    "unit": "3-3",
+    "kind": "normal",
+    "pair": "cuánto, ta",
+    "note": ""
+  },
+  {
+    "w": "cuánta",
+    "pe": "adj.:pron.",
+    "pos": "疑问词",
+    "zh": "多少",
+    "unit": "3-3",
+    "kind": "normal",
+    "pair": "cuánto, ta",
+    "note": ""
+  },
+  {
+    "w": "señor",
+    "pe": "m.f.",
+    "pos": "名词",
+    "zh": "先生；女士",
+    "unit": "3-3",
+    "kind": "normal",
+    "pair": "señor, ra",
+    "note": ""
+  },
+  {
+    "w": "señora",
+    "pe": "m.f.",
+    "pos": "名词",
+    "zh": "先生；女士",
+    "unit": "3-3",
+    "kind": "normal",
+    "pair": "señor, ra",
+    "note": ""
+  },
+  {
+    "w": "José",
+    "pe": "",
+    "pos": "人名",
+    "zh": "何塞（男子名）",
+    "unit": "3-3",
+    "kind": "name",
+    "pair": "",
+    "note": "人名，按要求剔除"
+  },
+  {
+    "w": "parecer",
+    "pe": "intr.",
+    "pos": "不及物动词",
+    "zh": "好像",
+    "unit": "3-3",
+    "kind": "normal",
+    "pair": "",
+    "note": ""
+  },
+  {
+    "w": "grande",
+    "pe": "adj.",
+    "pos": "形容词",
+    "zh": "大",
+    "unit": "3-3",
+    "kind": "normal",
+    "pair": "",
+    "note": ""
+  },
+  {
+    "w": "ciudad",
+    "pe": "f.",
+    "pos": "名词",
+    "zh": "城市",
+    "unit": "3-3",
+    "kind": "normal",
+    "pair": "",
+    "note": ""
+  },
+  {
+    "w": "bastante",
+    "pe": "adv.",
+    "pos": "副词",
+    "zh": "相当地",
+    "unit": "3-3",
+    "kind": "normal",
+    "pair": "",
+    "note": ""
+  },
+  {
+    "w": "allí",
+    "pe": "adv.",
+    "pos": "副词",
+    "zh": "那里",
+    "unit": "3-3",
+    "kind": "normal",
+    "pair": "",
+    "note": ""
+  },
+  {
+    "w": "con",
+    "pe": "prep.",
+    "pos": "介词",
+    "zh": "和，用",
+    "unit": "3-3",
+    "kind": "normal",
+    "pair": "",
+    "note": ""
+  },
+  {
+    "w": "verdad",
+    "pe": "f.",
+    "pos": "名词",
+    "zh": "真实",
+    "unit": "3-3",
+    "kind": "normal",
+    "pair": "",
+    "note": ""
+  },
+  {
+    "w": "siete",
+    "pe": "num.",
+    "pos": "数词",
+    "zh": "七",
+    "unit": "3-3",
+    "kind": "normal",
+    "pair": "",
+    "note": ""
+  },
+  {
+    "w": "suponer",
+    "pe": "tr.",
+    "pos": "及物动词",
+    "zh": "设想，猜测",
+    "unit": "3-3",
+    "kind": "normal",
+    "pair": "",
+    "note": ""
+  },
+  {
+    "w": "sala de estar",
+    "pe": "f.",
+    "pos": "名词",
+    "zh": "客厅",
+    "unit": "3-3",
+    "kind": "normal",
+    "pair": "",
+    "note": ""
+  },
+  {
+    "w": "dormitorio",
+    "pe": "m.",
+    "pos": "名词",
+    "zh": "卧室",
+    "unit": "3-3",
+    "kind": "normal",
+    "pair": "",
+    "note": ""
+  },
+  {
+    "w": "cocina",
+    "pe": "f.",
+    "pos": "名词",
+    "zh": "厨房",
+    "unit": "3-3",
+    "kind": "normal",
+    "pair": "",
+    "note": ""
+  },
+  {
+    "w": "cuarto de baño",
+    "pe": "m.",
+    "pos": "名词",
+    "zh": "卫生间",
+    "unit": "3-3",
+    "kind": "normal",
+    "pair": "",
+    "note": ""
+  },
+  {
+    "w": "todavía",
+    "pe": "adv.",
+    "pos": "副词",
+    "zh": "仍然，还",
+    "unit": "3-3",
+    "kind": "normal",
+    "pair": "",
+    "note": ""
+  },
+  {
+    "w": "qué",
+    "pe": "adj.",
+    "pos": "形容词",
+    "zh": "多么",
+    "unit": "3-3",
+    "kind": "normal",
+    "pair": "",
+    "note": "与 4-3 的疑问代词义「什么」分列"
+  },
+  {
+    "w": "tan",
+    "pe": "adv.",
+    "pos": "副词",
+    "zh": "如此地",
+    "unit": "3-3",
+    "kind": "normal",
+    "pair": "",
+    "note": ""
+  },
+  {
+    "w": "recargado",
+    "pe": "adj.",
+    "pos": "形容词",
+    "zh": "繁重的",
+    "unit": "3-3",
+    "kind": "normal",
+    "pair": "recargado, da",
+    "note": ""
+  },
+  {
+    "w": "recargada",
+    "pe": "adj.",
+    "pos": "形容词",
+    "zh": "繁重的",
+    "unit": "3-3",
+    "kind": "normal",
+    "pair": "recargado, da",
+    "note": ""
+  },
+  {
+    "w": "tiempo",
+    "pe": "m.",
+    "pos": "名词",
+    "zh": "时间",
+    "unit": "3-3",
+    "kind": "normal",
+    "pair": "",
+    "note": ""
+  },
+  {
+    "w": "cinco",
+    "pe": "num.",
+    "pos": "数词",
+    "zh": "五",
+    "unit": "3-3 补充",
+    "kind": "normal",
+    "pair": "",
+    "note": ""
+  },
+  {
+    "w": "hijo",
+    "pe": "m.f.",
+    "pos": "名词",
+    "zh": "儿子，女儿",
+    "unit": "3-3 补充",
+    "kind": "normal",
+    "pair": "hijo, ja",
+    "note": ""
+  },
+  {
+    "w": "hija",
+    "pe": "m.f.",
+    "pos": "名词",
+    "zh": "儿子，女儿",
+    "unit": "3-3 补充",
+    "kind": "normal",
+    "pair": "hijo, ja",
+    "note": ""
+  },
+  {
+    "w": "primo",
+    "pe": "m.f.",
+    "pos": "名词",
+    "zh": "（堂、表）兄弟姐妹",
+    "unit": "3-3 补充",
+    "kind": "normal",
+    "pair": "primo, ma",
+    "note": ""
+  },
+  {
+    "w": "prima",
+    "pe": "m.f.",
+    "pos": "名词",
+    "zh": "（堂、表）兄弟姐妹",
+    "unit": "3-3 补充",
+    "kind": "normal",
+    "pair": "primo, ma",
+    "note": ""
+  },
+  {
+    "w": "seis",
+    "pe": "num.",
+    "pos": "数词",
+    "zh": "六",
+    "unit": "3-3 补充",
+    "kind": "normal",
+    "pair": "",
+    "note": ""
+  },
+  {
+    "w": "sobrino",
+    "pe": "m.f.",
+    "pos": "名词",
+    "zh": "外甥，侄子；外甥女，侄女",
+    "unit": "3-3 补充",
+    "kind": "normal",
+    "pair": "sobrino, na",
+    "note": ""
+  },
+  {
+    "w": "sobrina",
+    "pe": "m.f.",
+    "pos": "名词",
+    "zh": "外甥，侄子；外甥女，侄女",
+    "unit": "3-3 补充",
+    "kind": "normal",
+    "pair": "sobrino, na",
+    "note": ""
+  },
+  {
+    "w": "tío",
+    "pe": "m.f.",
+    "pos": "名词",
+    "zh": "伯、叔、舅；姑、姨、婶、婶",
+    "unit": "3-3 补充",
+    "kind": "normal",
+    "pair": "tío, a",
+    "note": "末两字教材原文如此，疑为排印重复，待核对"
+  },
+  {
+    "w": "tía",
+    "pe": "m.f.",
+    "pos": "名词",
+    "zh": "伯、叔、舅；姑、姨、婶、婶",
+    "unit": "3-3 补充",
+    "kind": "normal",
+    "pair": "tío, a",
+    "note": "同上"
+  },
+  {
+    "w": "por qué",
+    "pe": "adv.",
+    "pos": "疑问副词",
+    "zh": "为什么",
+    "unit": "4-3",
+    "kind": "normal",
+    "pair": "",
+    "note": ""
+  },
+  {
+    "w": "hablar",
+    "pe": "intr.",
+    "pos": "不及物动词",
+    "zh": "谈论",
+    "unit": "4-3",
+    "kind": "normal",
+    "pair": "",
+    "note": "此处为「谈论」义，与 A1 词库的「说」为同词不同义"
+  },
+  {
+    "w": "más",
+    "pe": "adv.",
+    "pos": "副词",
+    "zh": "更多地",
+    "unit": "4-3",
+    "kind": "normal",
+    "pair": "",
+    "note": ""
+  },
+  {
+    "w": "vida",
+    "pe": "f.",
+    "pos": "名词",
+    "zh": "生活",
+    "unit": "4-3",
+    "kind": "normal",
+    "pair": "",
+    "note": ""
+  },
+  {
+    "w": "Yolanda",
+    "pe": "",
+    "pos": "人名",
+    "zh": "约兰达（女子名）",
+    "unit": "4-3",
+    "kind": "name",
+    "pair": "",
+    "note": "人名，按要求剔除"
+  },
+  {
+    "w": "España",
+    "pe": "",
+    "pos": "地名",
+    "zh": "西班牙",
+    "unit": "4-3",
+    "kind": "place",
+    "pair": "",
+    "note": "国家名"
+  },
+  {
+    "w": "casualidad",
+    "pe": "f.",
+    "pos": "名词",
+    "zh": "偶然性",
+    "unit": "4-3",
+    "kind": "normal",
+    "pair": "",
+    "note": ""
+  },
+  {
+    "w": "alegría",
+    "pe": "f.",
+    "pos": "名词",
+    "zh": "欢乐，欣喜",
+    "unit": "4-3",
+    "kind": "normal",
+    "pair": "",
+    "note": ""
+  },
+  {
+    "w": "volver a + inf.",
+    "pe": "",
+    "pos": "句型结构",
+    "zh": "再一次，重新",
+    "unit": "4-3",
+    "kind": "struct",
+    "pair": "",
+    "note": "动词短语结构"
+  },
+  {
+    "w": "ver",
+    "pe": "tr.",
+    "pos": "及物动词",
+    "zh": "看见",
+    "unit": "4-3",
+    "kind": "normal",
+    "pair": "",
+    "note": ""
+  },
+  {
+    "w": "te",
+    "pe": "pron.",
+    "pos": "代词",
+    "zh": "你（第二人称单数宾格、与格代词）",
+    "unit": "4-3",
+    "kind": "normal",
+    "pair": "",
+    "note": ""
+  },
+  {
+    "w": "qué",
+    "pe": "pron.",
+    "pos": "疑问代词",
+    "zh": "什么",
+    "unit": "4-3",
+    "kind": "normal",
+    "pair": "",
+    "note": "与 3-3 的形容词义「多么」分列"
+  },
+  {
+    "w": "hacer",
+    "pe": "tr.",
+    "pos": "及物动词",
+    "zh": "做，干",
+    "unit": "4-3",
+    "kind": "normal",
+    "pair": "",
+    "note": ""
+  },
+  {
+    "w": "por",
+    "pe": "prep.",
+    "pos": "介词",
+    "zh": "（课文）在……；为了……",
+    "unit": "4-3",
+    "kind": "normal",
+    "pair": "",
+    "note": ""
+  },
+  {
+    "w": "aquí",
+    "pe": "adv.",
+    "pos": "副词",
+    "zh": "这里",
+    "unit": "4-3",
+    "kind": "normal",
+    "pair": "",
+    "note": ""
+  },
+  {
+    "w": "venir",
+    "pe": "intr.",
+    "pos": "不及物动词",
+    "zh": "来",
+    "unit": "4-3",
+    "kind": "normal",
+    "pair": "",
+    "note": ""
+  },
+  {
+    "w": "curso",
+    "pe": "m.",
+    "pos": "名词",
+    "zh": "学年；教程",
+    "unit": "4-3",
+    "kind": "normal",
+    "pair": "",
+    "note": ""
+  },
+  {
+    "w": "verano",
+    "pe": "m.",
+    "pos": "名词",
+    "zh": "夏天",
+    "unit": "4-3",
+    "kind": "normal",
+    "pair": "",
+    "note": ""
+  },
+  {
+    "w": "organizar",
+    "pe": "tr.",
+    "pos": "及物动词",
+    "zh": "组织",
+    "unit": "4-3",
+    "kind": "normal",
+    "pair": "",
+    "note": ""
+  },
+  {
+    "w": "estos",
+    "pe": "adj.",
+    "pos": "形容词",
+    "zh": "这些",
+    "unit": "4-3",
+    "kind": "normal",
+    "pair": "estos, tas",
+    "note": ""
+  },
+  {
+    "w": "estas",
+    "pe": "adj.",
+    "pos": "形容词",
+    "zh": "这些",
+    "unit": "4-3",
+    "kind": "normal",
+    "pair": "estos, tas",
+    "note": ""
+  },
+  {
+    "w": "año",
+    "pe": "m.",
+    "pos": "名词",
+    "zh": "年",
+    "unit": "4-3",
+    "kind": "normal",
+    "pair": "",
+    "note": ""
+  },
+  {
+    "w": "llevar + 表示时间的名词 + 地点",
+    "pe": "",
+    "pos": "句型结构",
+    "zh": "呆在……地方……时间",
+    "unit": "4-3",
+    "kind": "struct",
+    "pair": "",
+    "note": "语法结构条目"
+  },
+  {
+    "w": "medio",
+    "pe": "adj.",
+    "pos": "形容词",
+    "zh": "半",
+    "unit": "4-3",
+    "kind": "normal",
+    "pair": "",
+    "note": ""
+  },
+  {
+    "w": "doctorado",
+    "pe": "m.",
+    "pos": "名词",
+    "zh": "博士学位",
+    "unit": "4-3",
+    "kind": "normal",
+    "pair": "",
+    "note": ""
+  },
+  {
+    "w": "sin",
+    "pe": "prep.",
+    "pos": "介词",
+    "zh": "没有",
+    "unit": "4-3",
+    "kind": "normal",
+    "pair": "",
+    "note": ""
+  },
+  {
+    "w": "saber",
+    "pe": "tr.",
+    "pos": "及物动词",
+    "zh": "知道",
+    "unit": "4-3",
+    "kind": "normal",
+    "pair": "",
+    "note": ""
+  },
+  {
+    "w": "lo",
+    "pe": "pron.",
+    "pos": "代词",
+    "zh": "您（他，她，它）（第三人称单数宾格代词）",
+    "unit": "4-3",
+    "kind": "normal",
+    "pair": "lo, la",
+    "note": "教材原文作「单数宾数宾格」，疑为排印重复"
+  },
+  {
+    "w": "la",
+    "pe": "pron.",
+    "pos": "代词",
+    "zh": "您（他，她，它）（第三人称单数宾格代词）",
+    "unit": "4-3",
+    "kind": "normal",
+    "pair": "lo, la",
+    "note": "同上"
+  },
+  {
+    "w": "en realidad",
+    "pe": "loc.adv.",
+    "pos": "固定短语",
+    "zh": "实际上",
+    "unit": "4-3",
+    "kind": "normal",
+    "pair": "",
+    "note": ""
+  },
+  {
+    "w": "haber",
+    "pe": "v.imp.",
+    "pos": "无人称动词",
+    "zh": "有",
+    "unit": "4-3",
+    "kind": "normal",
+    "pair": "",
+    "note": ""
+  },
+  {
+    "w": "decir",
+    "pe": "tr.",
+    "pos": "及物动词",
+    "zh": "说",
+    "unit": "4-3",
+    "kind": "normal",
+    "pair": "",
+    "note": ""
+  },
+  {
+    "w": "lo mismo",
+    "pe": "",
+    "pos": "固定短语",
+    "zh": "同样的事情",
+    "unit": "4-3",
+    "kind": "normal",
+    "pair": "",
+    "note": ""
+  },
+  {
+    "w": "en punto",
+    "pe": "loc.adv.",
+    "pos": "固定短语",
+    "zh": "整点",
+    "unit": "4-3",
+    "kind": "normal",
+    "pair": "",
+    "note": ""
+  },
+  {
+    "w": "comedor",
+    "pe": "m.",
+    "pos": "名词",
+    "zh": "饭厅，食堂",
+    "unit": "4-3",
+    "kind": "normal",
+    "pair": "",
+    "note": ""
+  },
+  {
+    "w": "no... hasta",
+    "pe": "",
+    "pos": "句型结构",
+    "zh": "直到……才",
+    "unit": "4-3",
+    "kind": "struct",
+    "pair": "",
+    "note": ""
+  },
+  {
+    "w": "comenzar",
+    "pe": "tr.intr.",
+    "pos": "及物/不及物动词",
+    "zh": "开始",
+    "unit": "4-3",
+    "kind": "normal",
+    "pair": "",
+    "note": ""
+  },
+  {
+    "w": "nueve",
+    "pe": "num.",
+    "pos": "数词",
+    "zh": "九",
+    "unit": "4-3",
+    "kind": "normal",
+    "pair": "",
+    "note": ""
+  },
+  {
+    "w": "leer",
+    "pe": "tr.intr.",
+    "pos": "及物/不及物动词",
+    "zh": "读，看",
+    "unit": "4-3",
+    "kind": "normal",
+    "pair": "",
+    "note": ""
+  },
+  {
+    "w": "repasar",
+    "pe": "tr.",
+    "pos": "及物动词",
+    "zh": "复习",
+    "unit": "4-3",
+    "kind": "normal",
+    "pair": "",
+    "note": ""
+  },
+  {
+    "w": "lección",
+    "pe": "f.",
+    "pos": "名词",
+    "zh": "功课",
+    "unit": "4-3",
+    "kind": "normal",
+    "pair": "",
+    "note": ""
+  },
+  {
+    "w": "estudiado",
+    "pe": "p.p.",
+    "pos": "过去分词/形容词",
+    "zh": "学过的",
+    "unit": "4-3",
+    "kind": "normal",
+    "pair": "estudiado, da",
+    "note": ""
+  },
+  {
+    "w": "estudiada",
+    "pe": "p.p.",
+    "pos": "过去分词/形容词",
+    "zh": "学过的",
+    "unit": "4-3",
+    "kind": "normal",
+    "pair": "estudiado, da",
+    "note": ""
+  },
+  {
+    "w": "prepararse",
+    "pe": "prnl.",
+    "pos": "反身动词",
+    "zh": "准备",
+    "unit": "4-3",
+    "kind": "normal",
+    "pair": "",
+    "note": ""
+  },
+  {
+    "w": "nuevo",
+    "pe": "adj.",
+    "pos": "形容词",
+    "zh": "新",
+    "unit": "4-3",
+    "kind": "normal",
+    "pair": "nuevo, va",
+    "note": ""
+  },
+  {
+    "w": "nueva",
+    "pe": "adj.",
+    "pos": "形容词",
+    "zh": "新",
+    "unit": "4-3",
+    "kind": "normal",
+    "pair": "nuevo, va",
+    "note": ""
+  },
+  {
+    "w": "ocho",
+    "pe": "num.",
+    "pos": "数词",
+    "zh": "八",
+    "unit": "4-3",
+    "kind": "normal",
+    "pair": "",
+    "note": ""
+  },
+  {
+    "w": "salir",
+    "pe": "intr.",
+    "pos": "不及物动词",
+    "zh": "离开",
+    "unit": "4-3",
+    "kind": "normal",
+    "pair": "",
+    "note": ""
+  },
+  {
+    "w": "residencia",
+    "pe": "f.",
+    "pos": "名词",
+    "zh": "公寓",
+    "unit": "4-3",
+    "kind": "normal",
+    "pair": "",
+    "note": ""
+  },
+  {
+    "w": "facultad",
+    "pe": "f.",
+    "pos": "名词",
+    "zh": "（院）系",
+    "unit": "4-3",
+    "kind": "normal",
+    "pair": "",
+    "note": ""
+  },
+  {
+    "w": "metro",
+    "pe": "m.",
+    "pos": "名词",
+    "zh": "地铁",
+    "unit": "4-3",
+    "kind": "normal",
+    "pair": "",
+    "note": ""
+  },
+  {
+    "w": "horario",
+    "pe": "m.",
+    "pos": "名词",
+    "zh": "作息时间",
+    "unit": "4-3",
+    "kind": "normal",
+    "pair": "",
+    "note": ""
+  },
+  {
+    "w": "apretado",
+    "pe": "adj.",
+    "pos": "形容词",
+    "zh": "拥挤的；紧要的",
+    "unit": "4-3",
+    "kind": "normal",
+    "pair": "apretado, da",
+    "note": ""
+  },
+  {
+    "w": "apretada",
+    "pe": "adj.",
+    "pos": "形容词",
+    "zh": "拥挤的；紧要的",
+    "unit": "4-3",
+    "kind": "normal",
+    "pair": "apretado, da",
+    "note": ""
+  },
+  {
+    "w": "eso",
+    "pe": "pron.",
+    "pos": "代词",
+    "zh": "那",
+    "unit": "4-3",
+    "kind": "normal",
+    "pair": "",
+    "note": ""
+  },
+  {
+    "w": "antes de",
+    "pe": "loc.adv.",
+    "pos": "固定短语",
+    "zh": "在……之前",
+    "unit": "4-3",
+    "kind": "normal",
+    "pair": "",
+    "note": ""
+  },
+  {
+    "w": "jornada",
+    "pe": "f.",
+    "pos": "名词",
+    "zh": "工作日",
+    "unit": "4-3",
+    "kind": "normal",
+    "pair": "",
+    "note": ""
+  },
+  {
+    "w": "real",
+    "pe": "adj.",
+    "pos": "形容词",
+    "zh": "真正的",
+    "unit": "4-3",
+    "kind": "normal",
+    "pair": "",
+    "note": ""
+  },
+  {
+    "w": "al mediodía",
+    "pe": "loc.adv.",
+    "pos": "固定短语",
+    "zh": "中午",
+    "unit": "4-3",
+    "kind": "normal",
+    "pair": "",
+    "note": ""
+  },
+  {
+    "w": "almorzar",
+    "pe": "intr.",
+    "pos": "不及物动词",
+    "zh": "吃午饭",
+    "unit": "4-3",
+    "kind": "normal",
+    "pair": "",
+    "note": ""
+  },
+  {
+    "w": "campus",
+    "pe": "m.",
+    "pos": "名词",
+    "zh": "大学校园",
+    "unit": "4-3",
+    "kind": "normal",
+    "pair": "",
+    "note": ""
+  },
+  {
+    "w": "quedarse",
+    "pe": "prnl.",
+    "pos": "反身动词",
+    "zh": "呆，留在",
+    "unit": "4-3",
+    "kind": "normal",
+    "pair": "",
+    "note": ""
+  },
+  {
+    "w": "biblioteca",
+    "pe": "f.",
+    "pos": "名词",
+    "zh": "图书馆",
+    "unit": "4-3",
+    "kind": "normal",
+    "pair": "",
+    "note": ""
+  },
+  {
+    "w": "casi",
+    "pe": "adv.",
+    "pos": "副词",
+    "zh": "几乎",
+    "unit": "4-3",
+    "kind": "normal",
+    "pair": "",
+    "note": ""
+  },
+  {
+    "w": "universitario",
+    "pe": "adj.",
+    "pos": "形容词",
+    "zh": "大学的",
+    "unit": "4-3",
+    "kind": "normal",
+    "pair": "universitario, ria",
+    "note": ""
+  },
+  {
+    "w": "universitaria",
+    "pe": "adj.",
+    "pos": "形容词",
+    "zh": "大学的",
+    "unit": "4-3",
+    "kind": "normal",
+    "pair": "universitario, ria",
+    "note": ""
+  },
+  {
+    "w": "si",
+    "pe": "conj.",
+    "pos": "连词",
+    "zh": "如果",
+    "unit": "4-3",
+    "kind": "normal",
+    "pair": "",
+    "note": "注意与条件句 es si 的区别"
+  },
+  {
+    "w": "nos",
+    "pe": "pron.",
+    "pos": "代词",
+    "zh": "我们（第一人称复数宾格、与格代词）",
+    "unit": "4-3",
+    "kind": "normal",
+    "pair": "",
+    "note": ""
+  },
+  {
+    "w": "quedar",
+    "pe": "intr.",
+    "pos": "不及物动词",
+    "zh": "剩下，还有",
+    "unit": "4-3",
+    "kind": "normal",
+    "pair": "",
+    "note": ""
+  },
+  {
+    "w": "algo",
+    "pe": "pron.",
+    "pos": "代词",
+    "zh": "一点的，一些",
+    "unit": "4-3",
+    "kind": "normal",
+    "pair": "",
+    "note": ""
+  },
+  {
+    "w": "al + inf.",
+    "pe": "",
+    "pos": "句型结构",
+    "zh": "当……时候；……就",
+    "unit": "4-3",
+    "kind": "struct",
+    "pair": "",
+    "note": ""
+  },
+  {
+    "w": "apenas",
+    "pe": "adv.",
+    "pos": "副词",
+    "zh": "几乎没有，几乎不",
+    "unit": "4-3",
+    "kind": "normal",
+    "pair": "",
+    "note": ""
+  },
+  {
+    "w": "respirar",
+    "pe": "tr.intr.",
+    "pos": "及物/不及物动词",
+    "zh": "呼吸",
+    "unit": "4-3",
+    "kind": "normal",
+    "pair": "",
+    "note": ""
+  },
+  {
+    "w": "almuerzo",
+    "pe": "m.",
+    "pos": "名词",
+    "zh": "午餐",
+    "unit": "4-3",
+    "kind": "normal",
+    "pair": "",
+    "note": ""
+  },
+  {
+    "w": "tener que + inf.",
+    "pe": "",
+    "pos": "句型结构",
+    "zh": "必须",
+    "unit": "4-3",
+    "kind": "struct",
+    "pair": "",
+    "note": ""
+  },
+  {
+    "w": "descansar",
+    "pe": "intr.",
+    "pos": "不及物动词",
+    "zh": "休息",
+    "unit": "4-3",
+    "kind": "normal",
+    "pair": "",
+    "note": ""
+  },
+  {
+    "w": "hora",
+    "pe": "f.",
+    "pos": "名词",
+    "zh": "小时",
+    "unit": "4-3",
+    "kind": "normal",
+    "pair": "",
+    "note": ""
+  },
+  {
+    "w": "por la tarde",
+    "pe": "",
+    "pos": "固定短语",
+    "zh": "下午",
+    "unit": "4-3",
+    "kind": "normal",
+    "pair": "",
+    "note": ""
+  },
+  {
+    "w": "deporte",
+    "pe": "m.",
+    "pos": "名词",
+    "zh": "运动",
+    "unit": "4-3",
+    "kind": "normal",
+    "pair": "",
+    "note": ""
+  },
+  {
+    "w": "por la noche",
+    "pe": "",
+    "pos": "固定短语",
+    "zh": "晚上",
+    "unit": "4-3",
+    "kind": "normal",
+    "pair": "",
+    "note": ""
+  },
+  {
+    "w": "trabajo de casa",
+    "pe": "",
+    "pos": "固定短语",
+    "zh": "作业",
+    "unit": "4-3",
+    "kind": "normal",
+    "pair": "",
+    "note": ""
+  },
+  {
+    "w": "acostarse",
+    "pe": "prnl.",
+    "pos": "反身动词",
+    "zh": "上床睡觉",
+    "unit": "4-3",
+    "kind": "normal",
+    "pair": "",
+    "note": ""
+  },
+  {
+    "w": "once",
+    "pe": "num.",
+    "pos": "数词",
+    "zh": "十一",
+    "unit": "4-3",
+    "kind": "normal",
+    "pair": "",
+    "note": ""
+  },
+  {
+    "w": "estudiantil",
+    "pe": "adj.",
+    "pos": "形容词",
+    "zh": "学生的",
+    "unit": "4-3",
+    "kind": "normal",
+    "pair": "",
+    "note": ""
+  },
+  {
+    "w": "aunque",
+    "pe": "conj.",
+    "pos": "连词",
+    "zh": "虽然",
+    "unit": "4-3",
+    "kind": "normal",
+    "pair": "",
+    "note": ""
+  },
+  {
+    "w": "terminar",
+    "pe": "tr.",
+    "pos": "及物动词",
+    "zh": "结束",
+    "unit": "4-3",
+    "kind": "normal",
+    "pair": "",
+    "note": ""
+  },
+  {
+    "w": "cansado",
+    "pe": "adj.",
+    "pos": "形容词",
+    "zh": "累的，疲劳的",
+    "unit": "4-3",
+    "kind": "normal",
+    "pair": "cansado, da",
+    "note": ""
+  },
+  {
+    "w": "cansada",
+    "pe": "adj.",
+    "pos": "形容词",
+    "zh": "累的，疲劳的",
+    "unit": "4-3",
+    "kind": "normal",
+    "pair": "cansado, da",
+    "note": ""
+  }
+]

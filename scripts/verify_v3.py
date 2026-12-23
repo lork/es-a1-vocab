@@ -2,13 +2,38 @@
 """APK v3.1 综合验证：包结构 / 新功能注入 / 音频 STORED / 证书 / App 内桥接冒烟"""
 import zipfile, re, io, os, subprocess, pathlib
 
+import os
+
 HERE = pathlib.Path(__file__).resolve().parent
 APP = HERE.parent
 APK = str(APP / '西班牙语A1单词本.apk')
-PROJ_HTML = '/tmp/es_apk/project/assets/index.html'
-JDK = '/tmp/es_apk/toolchain/jdk/amazon-corretto-17.jdk/Contents/Home'
-BT = '/tmp/es_apk/toolchain/bt/android-15'
-KS = '/Users/lork/WorkBuddy/2026-12-01-11-21-18/西语A1-签名密钥.keystore'
+WORK = os.environ.get('WORK', '/tmp/es_apk')
+TOOLCHAIN = os.environ.get('TOOLCHAIN', f'{WORK}/toolchain')
+PROJ_HTML = f'{WORK}/project/assets/index.html'
+
+
+def _find_dir(root, pattern):
+    hits = sorted(pathlib.Path(root).glob(pattern)) if pathlib.Path(root).exists() else []
+    return str(hits[0]) if hits else ''
+
+
+BT = _find_dir(f'{TOOLCHAIN}/bt', 'android-*')
+# JDK：直接找含 bin/keytool 的目录
+JDK = ''
+for _c in sorted(pathlib.Path(TOOLCHAIN).glob('**/bin/keytool')):
+    JDK = str(_c.parent.parent)
+    break
+PLAT = _find_dir(f'{TOOLCHAIN}/platform', 'android-*')
+
+# 签名密钥：环境变量 → 工作区备份 → 历史目录
+KS = os.environ.get('KS', '')
+if not KS:
+    for c in (APP / '.keystore_backup',
+              pathlib.Path('/Users/lork/WorkBuddy/2026-12-01-11-21-18/西语A1-签名密钥.keystore'),
+              pathlib.Path.home() / '.es_a1_keystore.keystore'):
+        if c.exists():
+            KS = str(c)
+            break
 
 z = zipfile.ZipFile(APK)
 names = z.namelist()
@@ -23,6 +48,13 @@ print('音频', len(audio), '条 / STORED', len(stored), '条')
 print('HTML 与工程产物一致:', html == proj)
 
 print('\n== 新版内容与注入 ==')
+# 按词库分段统计（HTML 内含两本词库）
+_a1_start = html.index('const DATA_A1 = [')
+_a1_end = html.index('const DATA_MOD1 = [')
+_a1_block = html[_a1_start:_a1_end]
+_mod1_start = _a1_end
+_mod1_end = html.index('const BOOKS')
+_mod1_block = html[_mod1_start:_mod1_end]
 checks = {
     'dopamine 主题块': 'html[data-theme="dopamine"]' in html,
     'mono 主题块': 'html[data-theme="mono"]' in html,
@@ -35,28 +67,41 @@ checks = {
     'speak 走 playAudio': 'EsNative.playAudio(af)' in html,
     '复制走原生桥接': 'EsNative.copy(text)' in html,
     '无旧 5 套残留': not any(x in html for x in ['海盐蓝', '经典红', '暖阳橙', '书页米', '暗夜黑']),
-    '510 条词数据': len(re.findall(r'\{g:"', html)) == 510,
-    # v3.1 新增
+    'A1 510 条词数据': len(re.findall(r'\{g:"', _a1_block)) == 510,
+    # v3.1
     '默认未学栏位': 'let filter="unseen"' in html,
     '无全部筛选按钮': 'data-f="all"' not in html,
     '词库入口': 'id="vocabBtn"' in html and 'id="vocabMask"' in html and 'function vocabRender' in html,
-    '67 动词变位数据': len(re.findall(r',v:\[', html)) == 67,
+    'A1 67 动词变位': len(re.findall(r',v:\[', _a1_block)) == 67,
     '变位表渲染': '一般现在时变位' in html and 'CJ_LABEL' in html,
     '无预览调试字样': '当前只是预览' not in html,
     '无性数旧文案': '无性数变化' not in html,
-    'Manifest v3.1': True,  # 由 packageInfo 段校验
+    # v3.2 多单词本
+    'BOOKS 注册表': 'const BOOKS=[' in html,
+    'A1 词库数据': 'const DATA_A1 = [' in html,
+    '现代西语词库数据': 'const DATA_MOD1 = [' in html,
+    '首页容器': 'id="home"' in html,
+    '首页选本逻辑': 'function showHome' in html and 'function enterBook' in html,
+    '进度分区': 'es_a1_vocab_v1' in html and 'es_a1_vocab_mod1' in html,
+    'MOD1 303 条': len(re.findall(r'\{g:"', _mod1_block)) == 303,
+    '两库合计 813 条': len(re.findall(r'\{g:"', html)) == 813,
+    '变位形式卡片': 'd.k==="form"' in html and '所属动词' in html,
+    '句型结构卡片': 'd.k==="struct"' in html and '结构解析' in html,
+    '自反动词变位带代词': 'me llamo' in html and 'os llamáis' in html,
+    '无「答对了」提示': '答对了！详解已解锁' not in html,
+    'Manifest v3.2': True,  # 由 packageInfo 段校验
 }
 for k, v in checks.items():
     print(('  PASS ' if v else '  FAIL ') + k)
 assert all(checks.values()), '内容断言失败'
-assert len(audio) == 1408 and len(stored) == 1408, '音频数量/压缩方式异常'
+assert len(audio) == 1911 and len(stored) == 1911, f'音频数量/压缩方式异常: {len(audio)}/{len(stored)}'
 assert html == proj, 'APK 内 HTML 不是最新工程产物'
 
 print('\n== Manifest 版本 ==')
 info = subprocess.run([BT + '/aapt2', 'dump', 'badging', APK], capture_output=True, text=True).stdout
 m = re.search(r"versionName='([^']+)'", info)
 print('versionName:', m.group(1) if m else '?')
-assert m and m.group(1) == '3.1.0', 'versionName 异常'
+assert m and m.group(1) == '3.2.0', 'versionName 异常'
 
 print('\n== 签名证书（确认与旧版同密钥，可覆盖安装）==')
 env = dict(os.environ, JAVA_HOME=JDK, PATH=JDK + '/bin:' + os.environ['PATH'])
@@ -89,6 +134,12 @@ window.addEventListener("load",function(){
   var r=[];
   r.push("theme="+document.documentElement.dataset.theme);
   r.push("themeItems="+document.querySelectorAll("#themeList .tp-item").length);
+  r.push("homeOn="+document.getElementById("home").classList.contains("on"));
+  r.push("books="+document.querySelectorAll("#home .bk").length);
+  r.push("bookNames="+Array.from(document.querySelectorAll("#home .bk-name")).map(function(e){return e.textContent}).join("/"));
+  r.push("prog="+Array.from(document.querySelectorAll("#home .bk-num")).map(function(e){return e.textContent}).join("/"));
+  document.querySelector('#home [data-book="0"]').click();
+  r.push("afterEnter="+view);
   r.push("cards="+document.querySelectorAll(".card").length);
   r.push("speakSVG="+(!!document.querySelector(".speak svg")));
   r.push("vocabBtn="+(!!document.querySelector("#vocabBtn")));
@@ -120,7 +171,10 @@ r3 = subprocess.run([chrome, '--headless=new', '--disable-gpu', '--no-sandbox',
 m = re.search(r'id="smokeout">([^<]*)', r3.stdout)
 out = m.group(1) if m else 'NO OUTPUT'
 print(out)
-assert 'theme=dopamine' in out and 'cards=511' in out
+assert 'theme=dopamine' in out
+assert 'homeOn=true' in out and 'books=2' in out
+assert 'A1单词' in out and '现代西班牙语（一）' in out
+assert 'afterEnter=study' in out and 'cards=511' in out
 assert 'play:w0000.mp3' in out and 'play:e0000.mp3' in out and 'copy:hola' in out
 assert 'vocabBtn=true' in out
 assert 'noWebSpeech=true' in out and 'opt picked wrong' in out and 'opt picked right' in out

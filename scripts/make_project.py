@@ -69,8 +69,8 @@ print('图标: 5 个密度已生成')
 (ROOT / 'AndroidManifest.xml').write_text('''<?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     package="com.buddy.esa1vocab"
-    android:versionCode="4"
-    android:versionName="3.1.0">
+    android:versionCode="5"
+    android:versionName="3.2.0">
     <uses-sdk android:minSdkVersion="24" android:targetSdkVersion="34" />
     <application
         android:label="西语A1"
