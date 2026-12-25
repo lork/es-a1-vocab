@@ -80,11 +80,9 @@ _mod1_start = _a1_end
 _mod1_end = html.index('const BOOKS')
 _mod1_block = html[_mod1_start:_mod1_end]
 checks = {
-    'dopamine 主题块': 'html[data-theme="dopamine"]' in html,
-    'mono 主题块': 'html[data-theme="mono"]' in html,
-    '默认 dopamine': 'var k="dopamine"' in html,
+    '固定多巴胺配色': '--nav-bg:#5B2BE0' in html and 'data-theme="mono"' not in html,
+    '换肤入口已移除': 'id="themeBtn"' not in html and 'id="themeMask"' not in html,
     '扁平化无阴影': 'box-shadow' not in html and 'backdrop-filter' not in html,
-    '2 套切换器': '{k:"dopamine"' in html and '{k:"mono"' in html,
     'SPK_SVG': 'const SPK_SVG' in html,
     'picked 选中态': '.opt.picked' in html,
     '离线音频映射': 'const AUDIO_MAP=' in html,
@@ -113,7 +111,6 @@ checks = {
     '句型结构卡片': 'd.k==="struct"' in html and '结构解析' in html,
     '自反动词变位带代词': 'me llamo' in html and 'os llamáis' in html,
     '无「答对了」提示': '答对了！详解已解锁' not in html,
-    'Manifest v3.2': True,  # 由 packageInfo 段校验
     # v3.2.1 修复点
     '唯一 id 分配': 'function assignIds' in html,
     'sk 用唯一 id': 'DATA[i].id||DATA[i].w' in html,
@@ -125,9 +122,14 @@ checks = {
     '音频完成自动释放': 'OnCompletionListener' in _java,
     'onDestroy 释放播放器': 'releasePlayer();' in _java,
     '返回键钩子': 'window.__onBack' in html,
-    '主题同步原生': 'EsNative.setTheme' in html,
     '词库标题动态': 'vocabTitle' in html,
     'markTimer 清理': 'clearTimeout(markTimer)' in html,
+    # v3.3.0 小测验 + 去换肤
+    '小测验容器与入口': 'id="quizView"' in html and 'id="quizBtn"' in html and 'function startQuiz' in html,
+    '4档筛选含已搞定': 'data-f="done"' in html,
+    '阴阳性脱敏与判题': 'function maskGen' in html and 'function normAns' in html,
+    '首页不显示没记住': '✗ 没记住 ${no}' not in html,
+    '原生固定多巴胺': 'applyDopamineTheme' in _java and 'setTheme' not in _java,
 }
 for k, v in checks.items():
     print(('  PASS ' if v else '  FAIL ') + k)
@@ -139,7 +141,7 @@ print('\n== Manifest 版本 ==')
 info = subprocess.run([BT + '/aapt2', 'dump', 'badging', APK], capture_output=True, text=True).stdout
 m = re.search(r"versionName='([^']+)'", info)
 print('versionName:', m.group(1) if m else '?')
-assert m and m.group(1) == '3.2.1', 'versionName 异常'
+assert m and m.group(1) == '3.3.0', 'versionName 异常'
 
 print('\n== 签名证书（确认与旧版同密钥，可覆盖安装）==')
 env = dict(os.environ, JAVA_HOME=JDK, PATH=JDK + '/bin:' + os.environ['PATH'])
@@ -175,14 +177,15 @@ try{window.speechSynthesis.speak=function(){window.__calls.push("webspeech")}}ca
 window.addEventListener("load",function(){
  setTimeout(function(){
   var r=[];
-  r.push("theme="+document.documentElement.dataset.theme);
-  r.push("themeItems="+document.querySelectorAll("#themeList .tp-item").length);
+  r.push("noThemeBtn="+(!document.getElementById("themeBtn")));
   r.push("homeOn="+document.getElementById("home").classList.contains("on"));
   r.push("books="+document.querySelectorAll("#home .bk").length);
   r.push("bookNames="+Array.from(document.querySelectorAll("#home .bk-name")).map(function(e){return e.textContent}).join("/"));
-  r.push("prog="+Array.from(document.querySelectorAll("#home .bk-num")).map(function(e){return e.textContent}).join("/"));
+  r.push("homeNoBad="+(document.getElementById("home").textContent.indexOf("没记住")<0));
   document.querySelector('#home [data-book="0"]').click();
   r.push("afterEnter="+view);
+  r.push("segCount="+document.querySelectorAll("#seg button").length);
+  r.push("quizBtnText="+document.getElementById("quizBtn").textContent.trim());
   r.push("cards="+document.querySelectorAll(".card").length);
   r.push("speakSVG="+(!!document.querySelector(".speak svg")));
   r.push("vocabBtn="+(!!document.querySelector("#vocabBtn")));
@@ -199,6 +202,39 @@ window.addEventListener("load",function(){
   c.querySelector(".detail .spk").click();
   r.push("calls="+window.__calls.join(","));
   r.push("noWebSpeech="+(window.__calls.indexOf("webspeech")<0&&window.__calls.join(",").indexOf("tts:")<0));
+  /* 小测验冒烟：脱敏 / 词库隔离 / 拼写正误 / 重音与标点 / 句型自评 / 返回键 */
+  var leak=0;
+  BOOKS.forEach(function(b){b.data.forEach(function(d){
+    var mg=maskGen(d.gen);
+    if(d.w.length>=3&&mg.toLowerCase().indexOf(d.w.toLowerCase())>-1)leak++;
+  })});
+  r.push("genLeak="+leak);
+  r.push("normExcl="+(normAns("qué va")===normAns("¡Qué va!")));
+  r.push("normAccent="+(normAns("adios")!==normAns("adiós")));
+  store["hola"]="ok"; store["adiós"]="ok"; save();
+  document.getElementById("quizBtn").click();
+  r.push("quizView="+view);
+  r.push("quizPool="+quizQueue.length);
+  r.push("accKeys="+document.querySelectorAll("#quizView .acc-key").length);
+  var firstWord=DATA[quizQueue[0]].w;
+  var inp=document.getElementById("quizInput");
+  inp.value=firstWord==="hola"?"HOLA":"adios";
+  document.querySelector('[data-qact="submit"]').click();
+  r.push("q1Res="+(firstWord==="hola"?(store["hola"]==="done"):(store["adiós"]==="no")));
+  r.push("q1Speak="+(!!document.querySelector("#quizView .speak svg")));
+  var backHandled=window.__onBack();
+  r.push("backFromQuiz="+(backHandled&&view==="study"));
+  /* 验证 MOD1 词库独立 + 句型结构卡片 */
+  showHome();
+  document.querySelector('#home [data-book="1"]').click();
+  document.getElementById("quizBtn").click();
+  r.push("mod1Empty="+(quizQueue.length===0&&document.getElementById("quizView").textContent.indexOf("暂无待测验")>-1));
+  exitQuiz();
+  store["tener que + inf."]="ok"; save();
+  document.getElementById("quizBtn").click();
+  r.push("structShown="+(document.getElementById("quizView").textContent.indexOf("tener que + inf.")>-1));
+  document.querySelector('[data-qact="struct-done"]').click();
+  r.push("structDone="+(store["tener que + inf."]==="done"));
   try{localStorage.setItem("__t","1");r.push("storage="+(localStorage.getItem("__t")==="1"))}catch(e){r.push("storage=err")}
   var o=document.createElement("div");o.id="smokeout";o.textContent=r.join(" | ");document.body.appendChild(o);
  },120);
@@ -214,10 +250,10 @@ r3 = subprocess.run([chrome, '--headless=new', '--disable-gpu', '--no-sandbox',
 m = re.search(r'id="smokeout">([^<]*)', r3.stdout)
 out = m.group(1) if m else 'NO OUTPUT'
 print(out)
-assert 'theme=dopamine' in out
-assert 'homeOn=true' in out and 'books=2' in out
+assert 'noThemeBtn=true' in out
+assert 'homeOn=true' in out and 'books=2' in out and 'homeNoBad=true' in out
 assert 'A1单词' in out and '现代西班牙语（一）' in out
-assert 'afterEnter=study' in out and 'cards=511' in out
+assert 'afterEnter=study' in out and 'segCount=4' in out and 'quizBtnText=测验' in out and 'cards=511' in out
 # 音频文件名改为内容寻址（w<hash>.mp3），此处按模式匹配
 assert re.search(r'play:w[0-9a-f]{8}\.mp3', out), out
 assert re.search(r'play:e[0-9a-f]{8}\.mp3', out), out
@@ -225,4 +261,8 @@ assert 'copy:hola' in out
 assert 'vocabBtn=true' in out
 assert 'noWebSpeech=true' in out and 'opt picked wrong' in out and 'opt picked right' in out
 assert 'dim=3' in out and 'btnOK=true' in out and 'detail=true' in out and 'storage=true' in out
+assert 'genLeak=0' in out and 'normExcl=true' in out and 'normAccent=true' in out
+assert 'quizView=quiz' in out and 'quizPool=2' in out and 'accKeys=7' in out
+assert 'q1Res=true' in out and 'q1Speak=true' in out and 'backFromQuiz=true' in out
+assert 'mod1Empty=true' in out and 'structShown=true' in out and 'structDone=true' in out
 print('\nALL CHECKS PASS')

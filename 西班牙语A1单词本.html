@@ -6,7 +6,7 @@
 <title>西班牙语 A1 单词本 · 刷词版</title>
 <style>
 /* ================= 扁平化设计系统 =================
-   两套风格：mono 黑白灰简约 / dopamine 多巴胺撞色
+   风格：多巴胺撞色（固定）
    规则：无渐变、无阴影、无模糊、无悬浮位移；纯色块 + 2px 硬描边
    导航栏与页面背景明确分色；按钮「选中 / 未选中」为实色块级差异
 =================================================== */
@@ -16,7 +16,7 @@
   --radius-m:8px;
   --word-font:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;
 
-  /* 默认色板：多巴胺 */
+  /* 色板：多巴胺 */
   --bg:#FFF4DC;
   --nav-bg:#5B2BE0;
   --nav-ink:#FFFFFF;
@@ -26,6 +26,7 @@
   --nav-btn-ink:#1A1A1A;
   --nav-ok:#7CFFD8;
   --nav-bad:#FFB3B3;
+  --nav-done:#FFD400;
   --card:#FFFFFF;
   --card-line:#1A1A1A;
   --ink:#1A1A1A;
@@ -39,6 +40,9 @@
   --ok:#00A883;
   --ok-soft:#D9F7EE;
   --on-ok:#FFFFFF;
+  --done:#FFD400;
+  --done-ink:#1A1A1A;
+  --done-soft:#FFF4B8;
   --bad:#FF7A00;
   --bad-soft:#FFEBD6;
   --on-bad:#FFFFFF;
@@ -81,77 +85,6 @@
   --tip-line:#FF2E63;
 }
 
-/* ---------- 风格 A：黑白灰 · 极简 ---------- */
-html[data-theme="mono"]{
-  --radius:4px;
-  --radius-m:4px;
-  --bg:#F1F1F1;
-  --nav-bg:#121212;
-  --nav-ink:#FFFFFF;
-  --nav-muted:#C4C4C4;
-  --nav-line:#121212;
-  --nav-btn-bg:#FFFFFF;
-  --nav-btn-ink:#121212;
-  --nav-ok:#FFFFFF;
-  --nav-bad:#BDBDBD;
-  --card:#FFFFFF;
-  --card-line:#121212;
-  --ink:#121212;
-  --muted:#626262;
-  --line:#D6D6D6;
-  --brand:#121212;
-  --brand-dark:#000000;
-  --brand-soft:#E6E6E6;
-  --on-brand:#FFFFFF;
-  --gold:#121212;
-  --ok:#121212;
-  --ok-soft:#E6E6E6;
-  --on-ok:#FFFFFF;
-  --bad:#6B6B6B;
-  --bad-soft:#E0E0E0;
-  --on-bad:#FFFFFF;
-  --chip:#E9E9E9;
-  --chip-hover:#DCDCDC;
-  --surface:#F7F7F7;
-  --surface-line:#D6D6D6;
-  --key-bg:#121212;
-  --key-ink:#FFFFFF;
-  --key-line:#121212;
-  --ghost-bg:#FFFFFF;
-  --ghost-line:#121212;
-  --ghost-ink:#121212;
-  --disabled-bg:#E2E2E2;
-  --disabled-ink:#9A9A9A;
-  --pbar-bg:#3A3A3A;
-  --pbar-fill:#FFFFFF;
-  --opt-bg:#FFFFFF;
-  --opt-line:#121212;
-  --opt-hover-bg:#E6E6E6;
-  --seg-bg:#2E2E2E;
-  --seg-ink:#D0D0D0;
-  --seg-on-bg:#FFFFFF;
-  --seg-on-ink:#121212;
-  --kbd-bg:#FFFFFF;
-  --kbd-ink:#3A3A3A;
-  --hint-ink:#8A8A8A;
-  --locked-ink:#8A8A8A;
-  --tag-ink:#121212;
-  --tag-pos-bg:#121212;
-  --tag-pos-ink:#FFFFFF;
-  --tag-gen-bg:#FFFFFF;
-  --tag-gen-ink:#121212;
-  --tag-num-bg:#D9D9D9;
-  --tag-num-ink:#121212;
-  --dsec-line:#D6D6D6;
-  --scroll-thumb:#BDBDBD;
-  --tip-bg:#F7F7F7;
-  --tip-ink:#3A3A3A;
-  --tip-line:#121212;
-}
-
-/* 风格 B 多巴胺沿用 :root 色板，此处显式声明便于切换器识别 */
-html[data-theme="dopamine"]{}
-
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;padding:0;height:100%;overflow:hidden}
 body{
@@ -177,10 +110,13 @@ button:disabled{cursor:not-allowed}
 .seg button.on{background:var(--seg-on-bg);color:var(--seg-on-ink);border-color:var(--nav-line);font-weight:800}
 .tb-right{display:flex;align-items:center;gap:10px;white-space:nowrap;flex:0 0 auto;margin-left:auto}
 .stat{font-size:12px;color:var(--nav-muted);font-variant-numeric:tabular-nums}
+.stat em{color:var(--nav-done);font-style:normal;font-weight:800;font-size:13px}
 .stat b{color:var(--nav-ok);font-size:13px}
 .stat i{color:var(--nav-bad);font-style:normal;font-weight:700;font-size:13px}
 .icon-btn{background:var(--nav-btn-bg);color:var(--nav-btn-ink);border:2px solid var(--nav-line);border-radius:var(--radius-m);padding:5px 9px;font-size:12px;font-weight:800}
 .icon-btn:hover{background:var(--brand);color:var(--on-brand)}
+.icon-btn.quiz-btn{background:var(--brand);color:var(--on-brand)}
+.icon-btn.quiz-btn:hover{background:var(--brand-dark);color:var(--on-brand)}
 .pbar{height:5px;background:var(--pbar-bg);border-radius:0;margin-top:8px;overflow:hidden}
 .pbar>i{display:block;height:100%;width:0;background:var(--pbar-fill);transition:width .3s linear}
 
@@ -199,11 +135,13 @@ button:disabled{cursor:not-allowed}
 .bk-name.m2{background:var(--tag-pos-bg);color:var(--tag-pos-ink)}
 .bk-tag{font-size:11px;font-weight:800;padding:3px 8px;border-radius:var(--radius-m);border:2px solid var(--card-line)}
 .bk-tag.doing{background:var(--ok-soft);color:var(--ok)}
+.bk-tag.done{background:var(--done);color:var(--done-ink)}
 .bk-tag.todo{background:var(--disabled-bg);color:var(--disabled-ink);border-color:var(--surface-line)}
 .bk-num{margin-left:auto;font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums;font-weight:700}
 .bk-prog{display:flex;align-items:center;gap:9px;margin-bottom:11px}
-.bk-pbar{flex:1 1 auto;height:12px;background:#F0E6D2;border:2px solid var(--card-line);border-radius:3px;overflow:hidden}
-.bk-pfill{height:100%;background:var(--gold);min-width:0}
+.bk-pbar{flex:1 1 auto;height:12px;background:#F0E6D2;border:2px solid var(--card-line);border-radius:3px;overflow:hidden;display:flex}
+.bk-pfill-done{height:100%;background:var(--done);min-width:0}
+.bk-pfill-ok{height:100%;background:var(--ok);min-width:0}
 .bk-pbar.empty{background:#F0E6D2;border-style:dashed}
 .bk-pct{flex:0 0 auto;font-size:12px;font-weight:800;min-width:36px;text-align:right;font-variant-numeric:tabular-nums}
 .bk-ft{display:flex;align-items:center;justify-content:space-between;gap:10px}
@@ -236,6 +174,7 @@ button:disabled{cursor:not-allowed}
 .prev-mark{font-size:11px;font-weight:800;padding:4px 9px;border-radius:var(--radius-m);border:2px solid var(--card-line)}
 .prev-mark.no{color:var(--on-bad);background:var(--bad)}
 .prev-mark.ok{color:var(--on-ok);background:var(--ok)}
+.prev-mark.done{color:var(--done-ink);background:var(--done)}
 
 /* 单词区 */
 .wordblock{flex:0 0 auto;text-align:center;padding:2px 0 2px}
@@ -326,6 +265,8 @@ button:disabled{cursor:not-allowed}
 .btn-ok{background:var(--brand);color:var(--on-brand)}
 .btn-ok:not(:disabled):hover{background:var(--brand-dark)}
 .btn-ok:disabled{background:var(--disabled-bg);color:var(--disabled-ink);border-color:var(--surface-line)}
+.btn-done{background:var(--done);color:var(--done-ink)}
+.btn-done:hover{background:#F0C400}
 
 /* 卡片内翻页区 */
 .pager{flex:0 0 auto;display:flex;align-items:center;gap:10px}
@@ -358,11 +299,15 @@ button:disabled{cursor:not-allowed}
   .brand #brandName{max-width:42vw}
   .tb-word{display:none}
   .seg{order:3;width:100%;margin:0}
-  .seg button{flex:1;padding:7px 4px;font-size:12px}
-  .tb-right{margin-left:auto;gap:7px}.stat{font-size:10.5px}
+  .seg button{flex:1;padding:7px 2px;font-size:11.5px}
+  .tb-right{margin-left:auto;gap:6px}.stat{font-size:10.5px}
   .icon-btn{padding:5px 7px;font-size:11px}
   .card{padding:9px 9px 11px}
   .sheet{padding:16px 15px 13px;gap:9px}
+  #quizView{padding:9px 9px 11px}
+  .q-meaning{font-size:22px}
+  .q-input{font-size:18px;padding:11px 12px}
+  .acc-key{height:34px;font-size:14.5px}
   .word{font-size:clamp(31px,9vw,46px)}
   .wordrow{gap:8px}
   .speak,.copy{width:34px;height:34px}
@@ -378,28 +323,43 @@ button:disabled{cursor:not-allowed}
 }
 @media (max-width:360px){ .opts{grid-template-columns:1fr} .opt{min-height:36px} }
 
-/* ---------- 风格切换器 ---------- */
-.theme-mask{position:fixed;inset:0;background:rgba(0,0,0,.58);z-index:60;display:none;align-items:center;justify-content:center;padding:16px}
-.theme-mask.open{display:flex}
-.theme-panel{width:min(370px,100%);background:var(--card);border:3px solid var(--card-line);border-radius:var(--radius);padding:16px 16px 14px;color:var(--ink)}
-.tp-hd{display:flex;align-items:center;justify-content:space-between;gap:10px}
-.tp-hd b{font-size:16px;font-weight:800}
-.tp-hd button{width:30px;height:30px;border-radius:var(--radius-m);background:var(--chip);color:var(--ink);border:2px solid var(--card-line);font-size:14px;display:grid;place-items:center}
-.tp-hd button:hover{background:var(--brand);color:var(--on-brand)}
-.tp-sub{font-size:11.5px;color:var(--muted);margin:6px 0 12px;line-height:1.5}
-.tp-list{display:flex;flex-direction:column;gap:8px}
-.tp-item{display:flex;align-items:center;gap:11px;width:100%;text-align:left;background:var(--surface);border:2px solid var(--card-line);border-radius:var(--radius-m);padding:9px 10px}
-.tp-item:hover{background:var(--opt-hover-bg)}
-.tp-item.on{background:var(--brand);border-color:var(--card-line)}
-.tp-item.on .tp-txt b,.tp-item.on .tp-txt small{color:var(--on-brand)}
-.tp-sw{flex:0 0 auto;display:flex;align-items:center;gap:0;width:44px;height:30px;border-radius:3px;overflow:hidden;border:2px solid var(--card-line)}
-.tp-sw i{flex:1;height:100%}
-.tp-txt{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
-.tp-txt b{font-size:13.5px;font-weight:800;color:var(--ink)}
-.tp-txt small{font-size:11px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.tp-tick{flex:0 0 auto;width:20px;font-size:15px;font-weight:800;color:var(--brand);text-align:center;opacity:0}
-.tp-item.on .tp-tick{opacity:1;color:var(--on-brand)}
-.tp-foot{font-size:11px;color:var(--muted);line-height:1.6;margin-top:12px;padding-top:10px;border-top:2px solid var(--line)}
+/* ---------- 小测验视图 ---------- */
+#quizView{display:none;flex:1 1 auto;height:100%;min-height:0;padding:12px 14px 14px;overflow:hidden}
+#quizView.on{display:flex}
+.q-sheet{overflow-y:auto;-webkit-overflow-scrolling:touch}
+.q-sheet::before{background:var(--done)}
+.q-sheet.struct::before{background:var(--tag-pos-bg)}
+.q-sheet.struct .group{background:var(--tag-pos-bg)}
+.q-prompt{text-align:center;padding:13px 12px 11px;background:var(--surface);border:2px solid var(--surface-line);border-radius:var(--radius-m);flex:0 0 auto}
+.q-label{font-size:11.5px;font-weight:800;color:var(--muted);letter-spacing:.4px;margin-bottom:6px}
+.q-meaning{font-size:26px;font-weight:800;color:var(--ink);line-height:1.25;margin:0 0 10px;word-break:break-word}
+.q-input-wrap{display:flex;flex-direction:column;gap:8px;flex:0 0 auto}
+.q-input{width:100%;padding:13px 14px;font-size:20px;font-weight:800;font-family:inherit;text-align:center;color:var(--ink);background:var(--card);border:2.5px solid var(--card-line);border-radius:var(--radius-m);outline:none}
+.q-input:focus{background:var(--surface);border-color:var(--brand)}
+.q-input.ok-state{background:var(--ok-soft);border-color:var(--ok);color:var(--ink)}
+.q-input.bad-state{background:var(--bad-soft);border-color:var(--bad);color:var(--ink)}
+.acc-bar{display:grid;grid-template-columns:repeat(7,1fr);gap:5px}
+.acc-key{height:36px;background:var(--chip);color:var(--ink);border:2px solid var(--card-line);border-radius:var(--radius-m);font-size:15px;font-weight:800;display:grid;place-items:center}
+.acc-key:active{background:var(--brand);color:var(--on-brand)}
+.acc-hint{font-size:11px;color:var(--muted);text-align:center;font-weight:600}
+.q-fb{border:2px solid var(--card-line);border-radius:var(--radius-m);padding:12px 13px;display:flex;flex-direction:column;gap:8px;flex:0 0 auto}
+.q-fb.ok{background:var(--done-soft)}
+.q-fb.bad{background:var(--bad-soft)}
+.q-fb-hd{font-size:13.5px;font-weight:800;color:var(--ink)}
+.q-diff{font-size:12.5px;font-weight:700;color:var(--ink)}
+.q-diff .yours{color:var(--bad);text-decoration:line-through;margin-right:4px}
+.q-ans-row{display:flex;align-items:center;justify-content:space-between;gap:8px;background:var(--card);border:2px solid var(--card-line);border-radius:var(--radius-m);padding:9px 11px}
+.q-ans-word{font-size:21px;font-weight:800;color:var(--ink);word-break:break-word}
+.q-ans-pron{font-size:11.5px;color:var(--muted);font-weight:600;margin-top:2px}
+.q-ex{background:var(--card);border:2px solid var(--surface-line);border-radius:var(--radius-m);padding:9px 11px;font-size:12.5px;line-height:1.5}
+.st-box{background:var(--surface);border:2px solid var(--card-line);border-radius:var(--radius-m);padding:12px 13px;text-align:center;flex:0 0 auto}
+.st-formula{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:21px;font-weight:800;color:var(--ink);word-break:break-word}
+.q-actions{margin-top:auto}
+.q-all-box{background:var(--done-soft);border:2px solid var(--card-line);border-radius:var(--radius-m);padding:16px 30px}
+.q-all-num{font-size:46px;font-weight:900;color:var(--ink);line-height:1}
+.q-all-lbl{font-size:12px;font-weight:800;color:var(--muted);margin-top:6px}
+.q-book-badge{font-size:12px;font-weight:800;padding:4px 12px;border:2px solid var(--card-line);border-radius:var(--radius-m);background:var(--brand);color:var(--on-brand)}
+.q-book-badge.m2{background:var(--tag-pos-bg);color:var(--tag-pos-ink)}
 /* ---------- 词库面板 ---------- */
 .vocab-mask{position:fixed;inset:0;background:rgba(0,0,0,.58);z-index:70;display:none;padding:14px;box-sizing:border-box}
 .vocab-mask.open{display:flex}
@@ -420,6 +380,7 @@ button:disabled{cursor:not-allowed}
 .vw b{font-size:12.5px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .vw small{font-size:10.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .vw small.vok{color:var(--ok);font-weight:700}
+.vw small.vdone{color:#9A6B00;font-weight:800}
 .vocab-empty{font-size:13px;color:var(--muted);text-align:center;padding:30px 0}
 /* ---------- 动词变位表 ---------- */
 .conj{display:grid;grid-template-columns:1fr 1fr;gap:6px}
@@ -429,26 +390,25 @@ button:disabled{cursor:not-allowed}
 .cj .spk{cursor:pointer;color:var(--brand);font-size:12px;font-weight:800;flex:0 0 auto}
 .cj .spk:hover{opacity:.7}
 </style>
-<script>
-(function(){var k="dopamine";try{var t=localStorage.getItem("es_a1_theme");if(t&&["mono","dopamine"].indexOf(t)>-1)k=t}catch(e){}document.documentElement.dataset.theme=k;})();
-</script>
 </head>
 <body>
 
 <header class="topbar">
   <div class="tb-row">
     <button class="icon-btn" id="homeBtn">☰ 词本</button>
+    <button class="icon-btn" id="quizBackBtn" style="display:none">← 返回</button>
     <div class="brand">🇪🇸 <span id="brandName">西语单词本</span><small id="brandSub">VOCABULARIO</small></div>
     <div class="seg" id="seg">
       <button data-f="unseen" class="on">未学</button>
       <button data-f="no">没记住</button>
       <button data-f="ok">已记住</button>
+      <button data-f="done">已搞定</button>
     </div>
     <div class="tb-right">
+      <button class="icon-btn quiz-btn" id="quizBtn" title="单词小测验">测验</button>
       <button class="icon-btn" id="vocabBtn" title="查看词库">📚<span class="tb-word"> 词库</span></button>
-      <span class="stat" id="stat">✓ <b>0</b> · ✗ <i>0</i> · 0 未学</span>
+      <span class="stat" id="stat">★ <em>0</em> · ✓ <b>0</b> · ✗ <i>0</i> · 0 未学</span>
       <button class="icon-btn" id="resetBtn" title="清空学习记录">重置</button>
-      <button class="icon-btn" id="themeBtn" title="切换界面风格">🎨<span class="tb-word"> 风格</span></button>
     </div>
   </div>
   <div class="pbar"><i id="pbarFill"></i></div>
@@ -457,15 +417,8 @@ button:disabled{cursor:not-allowed}
 <main id="viewport">
   <section id="home"></section>
   <div id="track"></div>
+  <section id="quizView"></section>
 </main>
-
-<div class="theme-mask" id="themeMask">
-  <div class="theme-panel" role="dialog" aria-label="界面风格">
-    <div class="tp-hd"><b>🎨 界面风格</b><button id="themeClose" aria-label="关闭">✕</button></div>
-    <p class="tp-sub">两套扁平化风格，点一下立刻切换；右上角随时可以再换。</p>
-    <div class="tp-list" id="themeList"></div>
-  </div>
-</div>
 
 <div class="vocab-mask" id="vocabMask">
   <div class="vocab-panel" role="dialog" aria-label="词库">
@@ -474,7 +427,7 @@ button:disabled{cursor:not-allowed}
     <div class="vocab-body" id="vocabBody"></div>
   </div>
 </div>
-<div class="hint-bar">点「记住 / 没记住」自动进下一词 · <kbd>←</kbd><kbd>→</kbd> 翻页 · <kbd>1</kbd>~<kbd>4</kbd> 选项 · 点 🔊 听发音 · 点复制按钮可复制单词 · 🎨 右上角换风格</div>
+<div class="hint-bar">点「记住 / 没记住」自动进下一词 · <kbd>←</kbd><kbd>→</kbd> 翻页 · <kbd>1</kbd>~<kbd>4</kbd> 选项 · 点 🔊 听发音 · 点复制按钮可复制单词</div>
 
 <script>
 /* ============================================================
@@ -1401,12 +1354,14 @@ function render(){
   order.forEach((i,p)=>{
     const d=DATA[i], opts=shuffled([{t:d.m,c:1},{t:d.d[0]},{t:d.d[1]},{t:d.d[2]}],i+7);
     const prev=store[sk(i)];
-    const solved=prev==="ok";
+    const solved=prev==="ok"||prev==="done";
+    const chipTxt=prev==="done"?"★ 已搞定":prev==="ok"?"✓ 已记住":"✗ 上次没记住";
+    const okBtnTxt=prev==="done"?"★ 已搞定":prev==="ok"?"✓ 已记住":"🔒 先选对含义";
     const card=document.createElement("section");
     card.className="card"+(d.k?" "+d.k:"");card.dataset.i=i;card.dataset.w=d.w;card.dataset.solved=solved?"1":"0";
     card.innerHTML=`<div class="sheet">
       <div class="chead"><span class="group">${esc(groupOf(i))}</span>
-        <span style="display:flex;align-items:center;gap:8px">${prev?`<span class="prev-mark ${prev}">${prev==="ok"?"✓ 已记住":"✗ 上次没记住"}</span>`:""}<span class="counter">${p+1} / ${order.length}</span></span></div>
+        <span style="display:flex;align-items:center;gap:8px">${prev?`<span class="prev-mark ${prev}">${chipTxt}</span>`:""}<span class="counter">${p+1} / ${order.length}</span></span></div>
       <div class="wordblock">
         <div class="wordrow"><h1 class="word${d.k==="struct"?" mono":""}">${esc(d.w)}</h1><div class="wordbtns"><button class="speak" data-say="${esc(d.say||d.w)}" title="朗读单词" aria-label="朗读单词">${SPK_SVG}</button><button class="copy" data-copy="${esc(d.w)}" title="复制单词" aria-label="复制单词">${COPY_SVG}</button></div></div>
         <div class="pron">${esc(d.pron)}</div>
@@ -1424,7 +1379,7 @@ function render(){
       <div class="detail">${solved?detailHTML(d):lockedHTML()}</div>
       <div class="actions">
         <button class="btn-no">没记住</button>
-        <button class="btn-ok" ${solved?"":"disabled"}>${prev==="ok"?"✓ 已记住":"🔒 先选对含义"}</button>
+        <button class="${prev==="done"?"btn-ok btn-done":"btn-ok"}" ${solved?"":"disabled"}>${okBtnTxt}</button>
       </div>
       <div class="pager">
         <button class="pg-prev" ${p===0?"disabled":""}>← 上一个</button>
@@ -1436,9 +1391,10 @@ function render(){
   });
   // 末尾总结卡
   const s=document.createElement("section");s.className="card";s.dataset.summary="1";
+  const _done=count("done"), _ok=count("ok"), _no=count("no"), _unseen=Math.max(0,DATA.length-_done-_ok-_no);
   s.innerHTML=`<div class="sheet summary"><div style="font-size:40px">🇪🇸</div><h2>这一轮刷完啦</h2>
-    <div class="big"><span id="sumOk">${count("ok")}</span><span style="font-size:17px;color:var(--muted);font-weight:600"> / ${DATA.length}</span></div>
-    <div class="sum-grid"><div><b style="color:var(--ok)" id="sumOk2">${count("ok")}</b><span>已记住</span></div><div><b style="color:var(--bad)" id="sumNo">${count("no")}</b><span>没记住</span></div><div><b style="color:var(--muted)" id="sumUnseen">${DATA.length-count("ok")-count("no")}</b><span>未学</span></div></div>
+    <div class="big"><span id="sumMaster">${_done+_ok}</span><span style="font-size:17px;color:var(--muted);font-weight:600"> / ${DATA.length}</span></div>
+    <div class="sum-grid"><div><b style="color:#9A6B00" id="sumDone">${_done}</b><span>已搞定</span></div><div><b style="color:var(--ok)" id="sumOk2">${_ok}</b><span>已记住</span></div><div><b style="color:var(--bad)" id="sumNo">${_no}</b><span>没记住</span></div><div><b style="color:var(--muted)" id="sumUnseen">${_unseen}</b><span>未学</span></div></div>
     <p>没记住的词可以单独再刷一轮，<br>学习记录会自动保存在这台设备上。</p>
     <div class="sum-btns"><button class="pri" data-act="no">只刷没记住的</button><button data-act="unseen">继续刷未学</button><button data-act="reset">重置记录</button></div></div>`;
   track.appendChild(s);
@@ -1450,48 +1406,63 @@ function readStoreOf(b){
   let s={};
   try{s=JSON.parse(localStorage.getItem(b.key)||"{}")||{}}catch(e){s={}}
   const out={};
-  Object.keys(s).forEach(k=>{if(/^\d+$/.test(k)){const d=b.data[+k];if(d)out[d.w]=s[k]}else out[k]=s[k]});
+  const byWord={};
+  b.data.forEach(d=>{if(!(d.w in byWord))byWord[d.w]=d.id||d.w});
+  Object.keys(s).forEach(k=>{
+    if(/^\d+$/.test(k)){const d=b.data[+k];if(d)out[d.id||d.w]=s[k]}
+    else if(k in byWord && byWord[k]!==k)out[byWord[k]]=s[k];
+    else out[k]=s[k];
+  });
   return out;
 }
 function renderHome(){
   $("#home").innerHTML=`<div class="home-hd"><h2>选择一本开始</h2><p>两本词库完全独立，进度各自记录</p></div>`+
   BOOKS.map((b,k)=>{
     const st=readStoreOf(b);
-    const ok=Object.values(st).filter(v=>v==="ok").length;
-    const no=Object.values(st).filter(v=>v==="no").length;
+    let done=0, ok=0, no=0;
+    for(let i=0;i<b.data.length;i++){
+      const v=st[b.data[i].id||b.data[i].w];
+      if(v==="done")done++;
+      else if(v==="ok")ok++;
+      else if(v==="no")no++;
+    }
+    const mastered=done+ok;
     const total=b.data.length||1;
-    const pct=Math.round(ok/total*100);
-    const tag=ok||no?'<span class="bk-tag doing">学习中</span>':'<span class="bk-tag todo">未开始</span>';
+    const pct=Math.round(mastered/total*100);
+    const donePct=done/total*100;
+    const okPct=ok/total*100;
+    const allDone=done===b.data.length&&b.data.length>0;
+    const tag=allDone?'<span class="bk-tag done">已搞定</span>':(mastered||no?'<span class="bk-tag doing">学习中</span>':'<span class="bk-tag todo">未开始</span>');
     const name=k?' m2':'';
     return `<div class="bk"><div class="bk-top" style="background:${k?'var(--tag-pos-bg)':'var(--brand)'}"></div>
       <div class="bk-bd">
-        <div class="bk-hd"><span class="bk-name${name}">${esc(b.name)}</span>${tag}<span class="bk-num">${ok} / ${b.data.length}</span></div>
-        <div class="bk-prog"><div class="bk-pbar${pct?"":" empty"}"><div class="bk-pfill" style="width:${pct}%"></div></div><span class="bk-pct">${pct}%</span></div>
-        <div class="bk-ft"><span class="bk-stat">✓ 已记住 ${ok} · ✗ 没记住 ${no}</span>
-          <button class="bk-go${name}" data-book="${k}">${ok||no?'继续背诵 →':'开始背诵 →'}</button></div>
+        <div class="bk-hd"><span class="bk-name${name}">${esc(b.name)}</span>${tag}<span class="bk-num">${mastered} / ${b.data.length}</span></div>
+        <div class="bk-prog"><div class="bk-pbar${pct?"":" empty"}"><div class="bk-pfill-done" style="width:${donePct}%"></div><div class="bk-pfill-ok" style="width:${okPct}%"></div></div><span class="bk-pct">${pct}%</span></div>
+        <div class="bk-ft"><span class="bk-stat">★ 已搞定 ${done} · ✓ 已记住 ${ok}</span>
+          <button class="bk-go${name}" data-book="${k}">${mastered||no?'继续背诵 →':'开始背诵 →'}</button></div>
       </div></div>`;
   }).join("")+'<div class="home-note">词库将陆续扩充，学习进度自动保存在本机</div>';
 }
 function updateTop(){
-  const home=view==="home", b=BOOKS[cur];
+  const home=view==="home", quiz=view==="quiz", study=view==="study", b=BOOKS[cur];
   const show=(id,on)=>{const el=document.getElementById(id);if(el)el.style.display=on?"":"none"};
-  show("homeBtn",!home);show("seg",!home);show("stat",!home);show("vocabBtn",!home);show("resetBtn",!home);
+  show("homeBtn",study);show("quizBackBtn",quiz);show("seg",study);show("quizBtn",study);show("stat",study);show("vocabBtn",study);show("resetBtn",study);
   const pb=document.querySelector(".topbar .pbar");if(pb)pb.style.display=home?"none":"";
   const bn=document.getElementById("brandName"),bs=document.getElementById("brandSub");
-  if(bn)bn.textContent=home?"西语单词本":b.name;
+  if(bn)bn.textContent=home?"西语单词本":(quiz?("小测验 · "+(b.short||b.name)):b.name);
   if(bs)bs.textContent=home?"VOCABULARIO":"";
 }
 function showHome(){
   if(markTimer){clearTimeout(markTimer);markTimer=null}
   view="home";
-  $("#home").classList.add("on");$("#track").classList.add("off");
+  $("#home").classList.add("on");$("#track").classList.add("off");$("#quizView").classList.remove("on");
   renderHome();updateTop();
 }
 function enterBook(k){
   if(markTimer){clearTimeout(markTimer);markTimer=null}
   cur=k;DATA=BOOKS[k].data;KEY=BOOKS[k].key;loadStore();
   view="study";
-  $("#home").classList.remove("on");$("#track").classList.remove("off");
+  $("#home").classList.remove("on");$("#track").classList.remove("off");$("#quizView").classList.remove("on");
   filter="unseen";buildOrder();updateTop();
 }
 $("#home").addEventListener("click",e=>{
@@ -1502,11 +1473,11 @@ $("#homeBtn").addEventListener("click",showHome);
 
 function updateChrome(){
   const total=order.length+(order.length?1:0);
-  const ok=count("ok"), no=count("no"), unseen=DATA.length-ok-no;
-  $("#pbarFill").style.width=(total?((idx+1)/total*100):0)+"%";
-  $("#stat").innerHTML=`✓ <b>${ok}</b> · ✗ <i>${no}</i> · ${unseen} 未学`;
+  const done=count("done"), ok=count("ok"), no=count("no"), unseen=Math.max(0,DATA.length-done-ok-no);
+  if(view!=="quiz")$("#pbarFill").style.width=(total?((idx+1)/total*100):0)+"%";
+  $("#stat").innerHTML=`★ <em>${done}</em> · ✓ <b>${ok}</b> · ✗ <i>${no}</i> · ${unseen} 未学`;
   const set=(id,v)=>{const el=document.getElementById(id);if(el)el.textContent=v};
-  set("sumOk",ok);set("sumOk2",ok);set("sumNo",no);set("sumUnseen",unseen);
+  set("sumMaster",done+ok);set("sumDone",done);set("sumOk2",ok);set("sumNo",no);set("sumUnseen",unseen);
   $("#track").style.transform=`translateY(-${idx*100}%)`;
   track.querySelectorAll(".card").forEach((c,k)=>c.classList.toggle("active",k===idx));
   document.querySelectorAll("#seg button").forEach(b=>b.classList.toggle("on",b.dataset.f===filter));
@@ -1527,7 +1498,7 @@ function mark(i,val){
   const card=cardAt(idx);
   if(card&&!card.dataset.summary){
     const head=card.querySelector(".chead"), chip=head.querySelector(".prev-mark");
-    const label=val==="ok"?"✓ 已记住":"✗ 没记住";
+    const label=val==="done"?"★ 已搞定":(val==="ok"?"✓ 已记住":"✗ 没记住");
     if(chip){chip.className="prev-mark "+val;chip.textContent=label}
     else head.querySelector(".counter").insertAdjacentHTML("beforebegin",`<span class="prev-mark ${val}">${label}</span>`);
   }
@@ -1577,7 +1548,7 @@ track.addEventListener("click",e=>{
   const card=e.target.closest(".card");if(!card||card.dataset.summary)return;
   const i=+card.dataset.i;
   if(e.target.closest(".btn-no")){mark(i,"no");return}
-  if(e.target.closest(".btn-ok")){if(card.dataset.solved==="1")mark(i,"ok");return}
+  if(e.target.closest(".btn-ok")){if(card.dataset.solved==="1")mark(i,store[sk(i)]==="done"?"done":"ok");return}
   const opt=e.target.closest(".opt");
   if(!opt||opt.disabled||card.dataset.solved==="1")return;
   const d=DATA[i],fb=card.querySelector(".fb");
@@ -1587,7 +1558,7 @@ track.addEventListener("click",e=>{
     card.querySelectorAll(".opt").forEach(o=>{o.disabled=true;if(o.dataset.c==="1")o.classList.add("right");else o.classList.add("dim")});
     fb.className="fb ok";fb.textContent="";
     card.querySelector(".detail").innerHTML=detailHTML(d);
-    const ok=card.querySelector(".btn-ok");ok.disabled=false;ok.textContent=store[sk(i)]==="ok"?"✓ 已记住":"✓ 记住了";
+    const ok=card.querySelector(".btn-ok");ok.disabled=false;ok.textContent=store[sk(i)]==="done"?"★ 已搞定":(store[sk(i)]==="ok"?"✓ 已记住":"✓ 记住了");
     const chip=card.querySelector(".prev-mark");if(chip&&chip.textContent.indexOf("没记住")>-1){chip.className="prev-mark ok";chip.textContent="✓ 已答对"}
   }else{
     opt.classList.add("wrong");opt.disabled=true;
@@ -1595,12 +1566,221 @@ track.addEventListener("click",e=>{
   }
 });
 
+/* ---------- 小测验（针对当前词库「已记住」单词的二次巩固） ---------- */
+let quizQueue=[], quizIdx=0, quizState="ask", quizUserInput="";
+const QVIEW=$("#quizView");
+
+function maskGen(g){
+  if(!g)return "无变化";
+  let s=String(g);
+  if(/^阳性\s+\S+\s*\/\s*阴性\s+\S+/.test(s))return "阳性 / 阴性变化";
+  if(/^阳性（阴性\s+[^）]+）/.test(s))return "阳性（m.）";
+  if(/^阴性（阳性\s+[^）]+）/.test(s))return "阴性（f.）";
+  if(/^阴阳性同形\s+/.test(s))return "阴阳性同形";
+  if(/^阳\/阴均可/.test(s))return "阳/阴均可";
+  if(/^随名词变化/.test(s))return "随名词变化";
+  if(s==="阳性（m.）"||s==="阴性（f.）"||s==="通性（el/la）")return s;
+  if(/[a-zA-ZáéíóúüñÁÉÍÓÚÜÑ]{2,}/.test(s)){
+    s=s.replace(/（[^）]*[a-zA-ZáéíóúüñÁÉÍÓÚÜÑ]+[^）]*）/g,"").replace(/[a-zA-ZáéíóúüñÁÉÍÓÚÜÑ]+/g,"").replace(/[：:\/\s]+$/,"").trim();
+    return s||"无变化";
+  }
+  return s;
+}
+function normAns(s){
+  return String(s||"").normalize("NFC").trim().replace(/\s+/g," ").toLocaleLowerCase().replace(/[¡!]/g,"").trim();
+}
+function fisherYates(arr){
+  const a=arr.slice();
+  for(let i=a.length-1;i>0;i--){
+    const j=Math.floor(Math.random()*(i+1));
+    [a[i],a[j]]=[a[j],a[i]];
+  }
+  return a;
+}
+function startQuiz(){
+  if(markTimer){clearTimeout(markTimer);markTimer=null}
+  const pool=[];
+  for(let i=0;i<DATA.length;i++){
+    if(store[sk(i)]==="ok")pool.push(i);
+  }
+  quizQueue=fisherYates(pool);
+  quizIdx=0;quizState="ask";quizUserInput="";
+  view="quiz";
+  $("#home").classList.remove("on");$("#track").classList.add("off");QVIEW.classList.add("on");
+  updateTop();renderQuiz();
+}
+function exitQuiz(targetFilter){
+  view="study";
+  QVIEW.classList.remove("on");$("#track").classList.remove("off");
+  if(targetFilter)filter=targetFilter;
+  buildOrder();updateTop();
+}
+function renderQuiz(){
+  const b=BOOKS[cur];
+  if(quizIdx>=quizQueue.length){
+    $("#pbarFill").style.width="100%";
+    const doneCnt=count("done");
+    if(doneCnt===DATA.length&&DATA.length>0){
+      QVIEW.innerHTML=`<div class="sheet q-sheet summary">
+        <div style="font-size:48px">🏆</div>
+        <span class="q-book-badge${cur?" m2":""}">${esc(b.name)}</span>
+        <h2>整本单词全部搞定！</h2>
+        <div class="q-all-box"><div class="q-all-num">${doneCnt}</div><div class="q-all-lbl">★ 已搞定单词数</div></div>
+        <p>这本单词本的所有词条都已经通过小测验巩固完毕。</p>
+        <div class="sum-btns"><button data-qact="home">返回词本</button><button class="pri" data-qact="done">查看已搞定</button></div>
+      </div>`;
+    }else{
+      QVIEW.innerHTML=`<div class="sheet q-sheet summary">
+        <div style="font-size:38px">✓</div>
+        <h2>暂无待测验的单词</h2>
+        <p>当前词库里「已记住」的词都测完啦。<br>继续刷未学或没记住的词，记住了随时再来测验。</p>
+        <div class="sum-btns"><button data-qact="no">刷没记住的</button><button class="pri" data-qact="back">返回刷词</button></div>
+      </div>`;
+    }
+    return;
+  }
+  const i=quizQueue[quizIdx], d=DATA[i];
+  $("#pbarFill").style.width=((quizIdx+1)/quizQueue.length*100)+"%";
+  if(d.k==="struct"){
+    const pa=(d.p||[]).map(r=>`<div class="r"><b>${esc(r[0])}</b><span>${esc(r[1])}</span></div>`).join("");
+    QVIEW.innerHTML=`<div class="sheet q-sheet struct">
+      <div class="chead"><span class="group">${esc(groupOf(i))}</span><span class="counter">${quizIdx+1} / ${quizQueue.length}</span></div>
+      <div style="text-align:center"><span class="tag pos">句型结构 · 无需拼写，直接自评</span></div>
+      <div class="st-box">
+        <div class="q-label">含义：${esc(d.m)}</div>
+        <div class="wordrow"><div class="st-formula">${esc(d.w)}</div><button class="speak" data-say="${esc(d.say||d.w)}" title="朗读句型" aria-label="朗读句型">${SPK_SVG}</button></div>
+      </div>
+      ${pa?`<div class="dsec"><h4>结构解析 · ANÁLISIS</h4><div class="pa">${pa}</div></div>`:""}
+      <div class="q-ex"><div class="esline">${esc(d.ex)}<span class="spk" data-say="${esc(d.ex)}">▶ 朗读</span></div><div class="zhline">${esc(d.ez)}</div></div>
+      <div class="actions q-actions">
+        <button class="btn-no" data-qact="struct-no">没记住</button>
+        <button class="btn-done" data-qact="struct-done">搞定了</button>
+      </div>
+    </div>`;
+    return;
+  }
+  let fbHTML="";
+  if(quizState==="ok"){
+    fbHTML=`<div class="q-fb ok">
+      <div class="q-fb-hd">✓ 完全正确！已置为「已搞定」</div>
+      <div class="q-ans-row"><div><div class="q-ans-word">${esc(d.w)}</div><div class="q-ans-pron">${esc(d.pron)}</div></div><button class="speak" data-say="${esc(d.say||d.w)}" title="朗读单词" aria-label="朗读单词">${SPK_SVG}</button></div>
+      <div class="q-ex"><div class="esline">${esc(d.ex)}<span class="spk" data-say="${esc(d.ex)}">▶ 朗读</span></div><div class="zhline">${esc(d.ez)}</div></div>
+    </div>`;
+  }else if(quizState==="bad"){
+    fbHTML=`<div class="q-fb bad">
+      <div class="q-fb-hd">✗ 没完全对，已退回「没记住」</div>
+      <div class="q-diff">${quizUserInput?`你的输入：<span class="yours">${esc(quizUserInput)}</span>`:`已选择：<b>不会，看答案</b>`}</div>
+      <div class="q-ans-row"><div><div class="q-ans-word">${esc(d.w)}</div><div class="q-ans-pron">${esc(d.pron)}</div></div><button class="speak" data-say="${esc(d.say||d.w)}" title="朗读单词" aria-label="朗读单词">${SPK_SVG}</button></div>
+      <div class="q-ex"><div class="esline">${esc(d.ex)}<span class="spk" data-say="${esc(d.ex)}">▶ 朗读</span></div><div class="zhline">${esc(d.ez)}</div></div>
+    </div>`;
+  }
+  const accKeys=["á","é","í","ó","ú","ñ","ü"].map(ch=>`<button type="button" class="acc-key" data-acc="${ch}">${ch}</button>`).join("");
+  QVIEW.innerHTML=`<div class="sheet q-sheet">
+    <div class="chead"><span class="group">${esc(groupOf(i))}</span><span class="counter">${quizIdx+1} / ${quizQueue.length}</span></div>
+    <div class="q-prompt">
+      <div class="q-label">根据中文含义与阴阳性，敲出对应西语单词</div>
+      <div class="q-meaning">${esc(d.m)}</div>
+      <div class="tags">
+        <span class="tag pos"><b>${esc(d.pos)}</b>${d.pe?`<em>${esc(d.pe)}</em>`:""}</span>
+        <span class="tag gen"><b>性</b> ${esc(maskGen(d.gen))}</span>
+      </div>
+    </div>
+    <div class="q-input-wrap">
+      <input id="quizInput" class="q-input${quizState==="ok"?" ok-state":(quizState==="bad"?" bad-state":"")}" type="text" value="${esc(quizUserInput)}" ${quizState!=="ask"?"disabled":""} placeholder="输入西班牙语单词…" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false">
+      ${quizState==="ask"?`<div class="acc-bar">${accKeys}</div><div class="acc-hint">重音须完全一致 · 忽略大小写 · 标点 ¡ ! 可省略</div>`:""}
+    </div>
+    ${fbHTML}
+    <div class="actions q-actions">
+      ${quizState==="ask"
+        ?`<button class="btn-no" data-qact="giveup">不会，看答案</button><button class="btn-ok" data-qact="submit">确认提交</button>`
+        :`<button class="btn-ok" data-qact="next">下一题 →</button>`}
+    </div>
+  </div>`;
+  const inp=document.getElementById("quizInput");
+  if(inp&&quizState==="ask"){try{inp.focus()}catch(e){}}
+}
+function submitQuiz(){
+  if(quizState!=="ask"||quizIdx>=quizQueue.length)return;
+  const inp=document.getElementById("quizInput");
+  const val=inp?inp.value.trim():"";
+  if(!val){if(inp)inp.focus();return}
+  quizUserInput=val;
+  const i=quizQueue[quizIdx], d=DATA[i];
+  if(normAns(val)===normAns(d.w)){
+    store[sk(i)]="done";save();quizState="ok";
+  }else{
+    store[sk(i)]="no";save();quizState="bad";
+  }
+  renderQuiz();
+}
+function giveUpQuiz(){
+  if(quizState!=="ask"||quizIdx>=quizQueue.length)return;
+  const i=quizQueue[quizIdx];
+  store[sk(i)]="no";save();
+  quizUserInput="";quizState="bad";
+  renderQuiz();
+}
+function judgeStruct(val){
+  if(quizIdx>=quizQueue.length)return;
+  const i=quizQueue[quizIdx];
+  store[sk(i)]=val;save();
+  quizIdx++;quizState="ask";quizUserInput="";
+  renderQuiz();
+}
+function nextQuiz(){
+  quizIdx++;quizState="ask";quizUserInput="";
+  renderQuiz();
+}
+$("#quizBtn").addEventListener("click",startQuiz);
+$("#quizBackBtn").addEventListener("click",()=>exitQuiz());
+QVIEW.addEventListener("mousedown",e=>{
+  if(e.target.closest(".acc-key"))e.preventDefault();
+});
+QVIEW.addEventListener("click",e=>{
+  const say=e.target.closest("[data-say]");
+  if(say){speak(say.dataset.say);return}
+  const ak=e.target.closest(".acc-key");
+  if(ak){
+    const inp=document.getElementById("quizInput");
+    if(!inp||inp.disabled)return;
+    const ch=ak.dataset.acc;
+    const s=inp.selectionStart!=null?inp.selectionStart:inp.value.length;
+    const end=inp.selectionEnd!=null?inp.selectionEnd:inp.value.length;
+    inp.value=inp.value.slice(0,s)+ch+inp.value.slice(end);
+    inp.focus();
+    try{inp.setSelectionRange(s+ch.length,s+ch.length)}catch(err){}
+    return;
+  }
+  const qa=e.target.closest("[data-qact]");
+  if(!qa)return;
+  const a=qa.dataset.qact;
+  if(a==="submit")submitQuiz();
+  else if(a==="giveup")giveUpQuiz();
+  else if(a==="next")nextQuiz();
+  else if(a==="struct-no")judgeStruct("no");
+  else if(a==="struct-done")judgeStruct("done");
+  else if(a==="back")exitQuiz();
+  else if(a==="no")exitQuiz("no");
+  else if(a==="done")exitQuiz("done");
+  else if(a==="home")showHome();
+});
+
 $("#seg").addEventListener("click",e=>{const b=e.target.closest("button[data-f]");if(!b)return;filter=b.dataset.f;buildOrder()});
 $("#resetBtn").addEventListener("click",()=>{if(confirm(`确定清空《${BOOKS[cur].name}》的全部学习记录吗？`)){store={};save();filter="unseen";buildOrder()}});
 /* 键盘 */
 document.addEventListener("keydown",e=>{
   if($("#vocabMask").classList.contains("open")){if(e.key==="Escape")closeVocab();return}
-  if($("#themeMask").classList.contains("open")){if(e.key==="Escape")closeTheme();return}
+  if(view==="quiz"){
+    if(e.key==="Escape"){exitQuiz();return}
+    if(e.key==="Enter"){
+      if(quizIdx<quizQueue.length&&DATA[quizQueue[quizIdx]].k!=="struct"){
+        e.preventDefault();
+        if(quizState==="ask")submitQuiz();
+        else nextQuiz();
+      }
+    }
+    return;
+  }
   if(view==="home")return;
   if(e.key==="ArrowRight"||e.key==="ArrowDown"||e.key==="PageDown"||e.key===" "){e.preventDefault();go(1)}
   else if(e.key==="ArrowLeft"||e.key==="ArrowUp"||e.key==="PageUp"){e.preventDefault();go(-1)}
@@ -1623,7 +1803,7 @@ function vocabRender(q){
   const keys=Object.keys(byGroup);
   if(!keys.length){VBODY.innerHTML='<div class="vocab-empty">没有找到匹配的单词</div>';return}
   VBODY.innerHTML=keys.map(g=>{
-    const items=byGroup[g].map(i=>{const d=DATA[i],mk=store[sk(i)];return `<button class="vw" data-i="${i}"><b>${esc(d.w)}</b><small>${esc(d.m)}</small>${mk==="ok"?"<small class='vok'>✓ 已记住</small>":""}</button>`}).join("");
+    const items=byGroup[g].map(i=>{const d=DATA[i],mk=store[sk(i)];const stTag=mk==="done"?"<small class='vdone'>★ 已搞定</small>":(mk==="ok"?"<small class='vok'>✓ 已记住</small>":"");return `<button class="vw" data-i="${i}"><b>${esc(d.w)}</b><small>${esc(d.m)}</small>${stTag}</button>`}).join("");
     return `<div class="vg"><h5>${esc(g)}<span>${byGroup[g].length} 词</span></h5><div class="vgrid">${items}</div></div>`;
   }).join("");
 }
@@ -1641,37 +1821,14 @@ VMASK.addEventListener("click",e=>{if(e.target===VMASK)closeVocab()});
 VSEARCH.addEventListener("input",()=>vocabRender(VSEARCH.value));
 VBODY.addEventListener("click",e=>{const b=e.target.closest(".vw");if(!b)return;const i=+b.dataset.i;closeVocab();order=[i];idx=0;render()});
 
-/* ---------- 界面风格切换器 ---------- */
-const THEMES=[
-  {k:"dopamine",n:"多巴胺",d:"亮紫导航 + 高饱和撞色 · 按钮最突出",c:["#5B2BE0","#FF2E63","#FFD400"]},
-  {k:"mono",    n:"黑白灰",d:"纯黑白灰 · 极简硬描边 · 零干扰",c:["#121212","#F1F1F1","#FFFFFF"]}
-];
-const TMASK=$("#themeMask");
-$("#themeList").innerHTML=THEMES.map(t=>`<button class="tp-item" data-k="${t.k}"><span class="tp-sw"><i style="background:${t.c[0]}"></i><i style="background:${t.c[1]}"></i><i style="background:${t.c[2]}"></i></span><span class="tp-txt"><b>${t.n}</b><small>${t.d}</small></span><span class="tp-tick">✓</span></button>`).join("");
-function setTheme(k){
-  if(!THEMES.some(t=>t.k===k))k="dopamine";
-  document.documentElement.dataset.theme=k;
-  try{localStorage.setItem("es_a1_theme",k)}catch(e){}
-  document.querySelectorAll("#themeList .tp-item").forEach(b=>b.classList.toggle("on",b.dataset.k===k));
-  /* 同步原生状态栏与窗口底色（APK 内生效，网页端无此桥接则静默跳过） */
-  try{if(window.EsNative&&EsNative.setTheme)EsNative.setTheme(k)}catch(e){}
-}
-setTheme(document.documentElement.dataset.theme||"dopamine");
-$("#themeBtn").addEventListener("click",()=>TMASK.classList.add("open"));
-const closeTheme=()=>TMASK.classList.remove("open");
-$("#themeClose").addEventListener("click",closeTheme);
-TMASK.addEventListener("click",e=>{if(e.target===TMASK)closeTheme()});
-$("#themeList").addEventListener("click",e=>{const b=e.target.closest(".tp-item");if(!b)return;setTheme(b.dataset.k);setTimeout(closeTheme,180)});
-
 /* ---------- Android 返回键钩子 ---------- */
-/* 返回 true 表示网页已处理（关弹窗 / 返回首页），原生不再退出 App。
-   优先级：主题弹窗 → 词库弹窗 → 刷词页回首页 → 首页不处理（交回原生双击退出） */
+/* 返回 true 表示网页已处理（关弹窗 / 退小测验 / 返回首页），原生不再退出 App。
+   优先级：词库弹窗 → 小测验返回刷词页 → 刷词页回首页 → 首页不处理（交回原生双击退出） */
 window.__onBack=function(){
   try{
-    const tm=document.getElementById("themeMask");
-    if(tm&&tm.classList.contains("open")){closeTheme();return true}
     const vm=document.getElementById("vocabMask");
     if(vm&&vm.classList.contains("open")){closeVocab();return true}
+    if(view==="quiz"){exitQuiz();return true}
     if(view!=="home"){showHome();return true}
   }catch(e){}
   return false;

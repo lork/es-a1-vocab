@@ -214,6 +214,13 @@ if html_path.exists():
     check("sk 使用唯一 id", "DATA[i].id||DATA[i].w" in h)
     check("count 按词条统计", "for(let i=0;i<DATA.length;i++)" in h)
     check("pe 渲染空值保护", "d.pe?" in h)
+    # v3.3.0：小测验 + 移除换肤
+    check("小测验视图容器", 'id="quizView"' in h)
+    check("顶栏测验按钮", 'id="quizBtn"' in h and ">测验</button>" in h)
+    check("4档筛选含已搞定", 'data-f="done"' in h)
+    check("阴阳性脱敏函数", "function maskGen" in h)
+    check("拼写规范化函数", "function normAns" in h)
+    check("换肤功能已移除", 'id="themeBtn"' not in h and 'data-theme="mono"' not in h)
 else:
     check("HTML 存在", False)
 

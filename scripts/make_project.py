@@ -60,8 +60,8 @@ print('自适应图标资源已生成')
 (ROOT / 'AndroidManifest.xml').write_text('''<?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     package="com.buddy.esa1vocab"
-    android:versionCode="6"
-    android:versionName="3.2.1">
+    android:versionCode="7"
+    android:versionName="3.3.0">
     <uses-sdk android:minSdkVersion="24" android:targetSdkVersion="34" />
     <application
         android:label="西语A1"
@@ -112,11 +112,9 @@ public class MainActivity extends Activity {
     private MediaPlayer player;
     private long lastBack = 0L;
 
-    /* 主题配色（与网页 CSS 变量一致） */
+    /* 多巴胺固定配色（与网页 CSS 变量一致） */
     private static final int DOPAMINE_BG    = 0xFFFFF4DC;
     private static final int DOPAMINE_BAR   = 0xFF5B2BE0;
-    private static final int MONO_BG        = 0xFFF1F1F1;
-    private static final int MONO_BAR       = 0xFF121212;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -138,7 +136,7 @@ public class MainActivity extends Activity {
             web.setForceDarkAllowed(false);
         }
         web.setOverScrollMode(View.OVER_SCROLL_NEVER);
-        applyTheme("dopamine");
+        applyDopamineTheme();
         web.setWebViewClient(new WebViewClient());
         /* 关键：没有 WebChromeClient 时 WebView 内的 confirm() 不弹窗、直接返回 false，
            会导致「重置记录」按钮在 APK 内彻底失效。 */
@@ -157,21 +155,17 @@ public class MainActivity extends Activity {
         });
     }
 
-    /* 主题切换：同步状态栏与窗口底色，避免黑白灰主题下顶栏仍是亮紫 */
-    private void applyTheme(String theme) {
-        boolean mono = "mono".equals(theme);
-        int bg  = mono ? MONO_BG  : DOPAMINE_BG;
-        int bar = mono ? MONO_BAR : DOPAMINE_BAR;
-        getWindow().setBackgroundDrawable(new android.graphics.drawable.ColorDrawable(bg));
+    /* 固定多巴胺主题状态栏与窗口底色 */
+    private void applyDopamineTheme() {
+        getWindow().setBackgroundDrawable(new android.graphics.drawable.ColorDrawable(DOPAMINE_BG));
         if (Build.VERSION.SDK_INT >= 21) {
-            getWindow().setStatusBarColor(bar);
+            getWindow().setStatusBarColor(DOPAMINE_BAR);
         }
         if (Build.VERSION.SDK_INT >= 23) {
-            /* 亮紫底用浅色状态栏图标，黑底也用浅色 */
             getWindow().getDecorView().setSystemUiVisibility(0);
         }
         if (web != null) {
-            web.setBackgroundColor(bg);
+            web.setBackgroundColor(DOPAMINE_BG);
         }
     }
 
@@ -241,13 +235,7 @@ public class MainActivity extends Activity {
             });
         }
 
-        /* 网页主题切换时同步原生状态栏配色 */
-        @JavascriptInterface
-        public void setTheme(String theme) {
-            runOnUiThread(() -> applyTheme(theme));
-        }
-
-        /* 供 Android 返回键调用：网页侧优先处理（关弹窗 → 返回首页），
+        /* 供 Android 返回键调用：网页侧优先处理（关弹窗 → 退小测验 → 返回首页），
            返回 true 表示网页已处理，Activity 不再退出。 */
         @JavascriptInterface
         public boolean onBack() {
