@@ -221,6 +221,53 @@ if html_path.exists():
     check("阴阳性脱敏函数", "function maskGen" in h)
     check("拼写规范化函数", "function normAns" in h)
     check("换肤功能已移除", 'id="themeBtn"' not in h and 'data-theme="mono"' not in h)
+    check("小测验 Enter 保护组合态与按钮", "e.isComposing" in h and 'e.target.closest("button")' in h)
+    # v3.3.0 不变量：小测验提示唯一性、无模糊词形、无泄题
+    def _mask_gen(g):
+        if not g:
+            return "无变化"
+        s = str(g)
+        if re.match(r"^阳性\s+\S+\s*/\s*阴性\s+\S+", s): return "阳性单数"
+        if re.match(r"^随名词变化", s): return "阳性单数"
+        if re.match(r"^阳性复数", s): return "阳性复数"
+        if re.match(r"^阴性复数", s): return "阴性复数"
+        if re.match(r"^通性复数", s): return "通性复数"
+        if re.match(r"^阳性（阴性\s+[^）]+）", s): return "阳性（m.）"
+        if re.match(r"^阴性（阳性\s+[^）]+）", s): return "阴性（f.）"
+        if re.match(r"^阴阳性同形\s+", s): return "阴阳性同形"
+        if re.match(r"^阳/阴均可", s): return "阳/阴均可"
+        if s in ("阳性（m.）", "阴性（f.）", "阳性/中性单数", "阴性单数", "通性（el/la）", "通性（阴阳性同形）"):
+            return s
+        if re.search(r"[a-zA-ZáéíóúüñÁÉÍÓÚÜÑ]{2,}", s):
+            s = re.sub(r"（[^）]*[a-zA-ZáéíóúüñÁÉÍÓÚÜÑ]+[^）]*）", "", s)
+            s = re.sub(r"[a-zA-ZáéíóúüñÁÉÍÓÚÜÑ]+", "", s)
+            s = re.sub(r"[：:/\s]+$", "", s).strip()
+            return s or "无变化"
+        return s
+
+    for _bname, _btxt in [("A1", h[_i:_j]), ("MOD1", h[i:j])]:
+        _groups = {}
+        _vague = []
+        _leaks = []
+        for _em in re.finditer(r'\{g:"[^"]*",w:"(?:[^"\\]|\\.)*".*?\},', _btxt):
+            _blob = _em.group(0)
+            def _gf(k):
+                mm = re.search(r'[,{]' + k + r':"((?:[^"\\]|\\.)*)"', _blob)
+                return json.loads('"' + mm.group(1) + '"') if mm else ""
+            if _gf("k") == "struct":
+                continue
+            _w, _m, _pos, _gen = _gf("w"), _gf("m"), _gf("pos"), _gf("gen")
+            _mg = _mask_gen(_gen)
+            if _mg in ("阳性 / 阴性变化", "随名词变化"):
+                _vague.append(_w)
+            if len(_w) >= 3 and _w.lower() in _mg.lower():
+                _leaks.append((_w, _mg))
+            _key = (_m.strip().lower(), _pos.strip(), _mg)
+            _groups.setdefault(_key, set()).add(_w)
+        _conflicts = {k: sorted(v) for k, v in _groups.items() if len(v) > 1}
+        check(f"{_bname} 小测验提示无模糊词形", not _vague, str(_vague[:5]))
+        check(f"{_bname} 小测验提示零泄题", not _leaks, str(_leaks[:5]))
+        check(f"{_bname} 小测验提示唯一无多解题", not _conflicts, str(list(_conflicts.values())[:5]))
 else:
     check("HTML 存在", False)
 

@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""APK v3.1 综合验证：包结构 / 新功能注入 / 音频 STORED / 证书 / App 内桥接冒烟"""
+"""APK v3.3 综合验证：包结构 / 新功能注入 / 音频 STORED / 证书 / App 内桥接冒烟"""
 import zipfile, re, io, os, subprocess, pathlib
 
 import os
@@ -140,8 +140,10 @@ assert html == proj, 'APK 内 HTML 不是最新工程产物'
 print('\n== Manifest 版本 ==')
 info = subprocess.run([BT + '/aapt2', 'dump', 'badging', APK], capture_output=True, text=True).stdout
 m = re.search(r"versionName='([^']+)'", info)
-print('versionName:', m.group(1) if m else '?')
+mc = re.search(r"versionCode='([^']+)'", info)
+print('versionName:', m.group(1) if m else '?', 'versionCode:', mc.group(1) if mc else '?')
 assert m and m.group(1) == '3.3.0', 'versionName 异常'
+assert mc and mc.group(1) == '7', 'versionCode 异常'
 
 print('\n== 签名证书（确认与旧版同密钥，可覆盖安装）==')
 env = dict(os.environ, JAVA_HOME=JDK, PATH=JDK + '/bin:' + os.environ['PATH'])
@@ -209,6 +211,12 @@ window.addEventListener("load",function(){
     if(d.w.length>=3&&mg.toLowerCase().indexOf(d.w.toLowerCase())>-1)leak++;
   })});
   r.push("genLeak="+leak);
+  /* 反向验证：bueno 提示明确为阳性单数且输入 buena 判错；nuestro/nuestra 提示不同 */
+  var bObj=DATA_A1.find(function(x){return x.w==="bueno"});
+  var nM=DATA_MOD1.find(function(x){return x.w==="nuestro"});
+  var nF=DATA_MOD1.find(function(x){return x.w==="nuestra"});
+  r.push("buenoHint="+(bObj&&maskGen(bObj.gen)==="阳性单数"));
+  r.push("nuestroDiff="+(nM&&nF&&maskGen(nM.gen)!==maskGen(nF.gen)));
   r.push("normExcl="+(normAns("qué va")===normAns("¡Qué va!")));
   r.push("normAccent="+(normAns("adios")!==normAns("adiós")));
   store["hola"]="ok"; store["adiós"]="ok"; save();
@@ -235,6 +243,10 @@ window.addEventListener("load",function(){
   r.push("structShown="+(document.getElementById("quizView").textContent.indexOf("tener que + inf.")>-1));
   document.querySelector('[data-qact="struct-done"]').click();
   r.push("structDone="+(store["tener que + inf."]==="done"));
+  /* 全本通关页校验 */
+  for(var ti=0;ti<DATA.length;ti++){store[sk(ti)]="done"}
+  save(); startQuiz();
+  r.push("allDonePage="+(document.getElementById("quizView").textContent.indexOf("整本单词全部搞定")>-1&&document.getElementById("quizView").textContent.indexOf(String(DATA.length))>-1));
   try{localStorage.setItem("__t","1");r.push("storage="+(localStorage.getItem("__t")==="1"))}catch(e){r.push("storage=err")}
   var o=document.createElement("div");o.id="smokeout";o.textContent=r.join(" | ");document.body.appendChild(o);
  },120);
@@ -261,8 +273,9 @@ assert 'copy:hola' in out
 assert 'vocabBtn=true' in out
 assert 'noWebSpeech=true' in out and 'opt picked wrong' in out and 'opt picked right' in out
 assert 'dim=3' in out and 'btnOK=true' in out and 'detail=true' in out and 'storage=true' in out
-assert 'genLeak=0' in out and 'normExcl=true' in out and 'normAccent=true' in out
+assert 'genLeak=0' in out and 'buenoHint=true' in out and 'nuestroDiff=true' in out
+assert 'normExcl=true' in out and 'normAccent=true' in out
 assert 'quizView=quiz' in out and 'quizPool=2' in out and 'accKeys=7' in out
 assert 'q1Res=true' in out and 'q1Speak=true' in out and 'backFromQuiz=true' in out
-assert 'mod1Empty=true' in out and 'structShown=true' in out and 'structDone=true' in out
+assert 'mod1Empty=true' in out and 'structShown=true' in out and 'structDone=true' in out and 'allDonePage=true' in out
 print('\nALL CHECKS PASS')

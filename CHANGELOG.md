@@ -21,7 +21,17 @@
   - 词库面板与卡片徽章同步区分 `★ 已搞定` 与 `✓ 已记住`；Android 返回键支持从小测验返回刷词页
 
 ### 精简改动
-- **移除换肤功能**：移除顶栏右上角「🎨 风格」按钮、换肤弹窗、黑白灰主题（`mono`）及原生 `EsNative.setTheme` 桥接，统一固定为扁平化多巴胺配色
+- **移除换肤功能**：移除顶栏右上角「🎨 风格」按钮、换肤弹窗、黑白灰主题（`mono`）及原生 `EsNative.setTheme` 桥接，统一固定为扁平化多巴胺配色；移除过时的 `界面风格对比.png`
+- **精简刷词页顶栏**：移除顶栏右上角重置按钮旁的 `★ ✓ ✗` 计数栏，仅保留「测验」「📚 词库」「重置」三个操作按钮
+
+### 修正（按 v3.3.0 代码检视报告）
+- **修复小测验多解题误判（P0）**：
+  - 升级 `maskGen()` 按目标词形输出明确且不泄题的语法标签，修复 A1 24 条词条（23 条 `阳性/阴性变化` 形容词/限定词 + `cuánto`）未指明 `阳性单数` 的问题
+  - 从源头修正 `scripts/gen_mod1_gender.py` 并重新生成 MOD1 词表，消除 16 组（32 条）提示冲突词条（`nuestro/nuestra`、`ese/esa`、`esos/esas`、`este/esta`、`estos/estas`、`mucho/mucha`、`todo/toda`、`otro/otra`、`uno/una`、`cuánto/cuánta`、`latinoamericano/latinoamericana`、`vario/varias`、`ellos/ellas`、`los/las`、`lo/la`、`quién/quiénes`）
+- **修正 MOD1 存量性数数据错误（P2）**：修复 `día`（`阳性（阴性 día）` → `阳性（m.）`）、`ella`（`阴性单数`）、`vario`（`单数 vario`）、`temprano`/`primero`/副词 `tarde`（副词无性数变化）
+- **修复小屏底部操作区裁切（P1）**：360×640 / 360×740 等小屏设备允许卡片 `.sheet` 纵向滚动并收紧间距
+- **修复样式与键盘细节（P2/P3）**：修复「★ 已搞定」按钮 hover 被 `.btn-ok:not(:disabled):hover` 覆盖的问题；测验 `Enter` 键增加输入法组合态（`e.isComposing`）与按钮焦点放行保护
+- **强化自动化校验（P3）**：`test_v32.py` 增加全库小测验提示唯一性/无模糊词形/零泄题不变量断言，`verify_mod1_quality.py` 增加性数标签自洽检查，`verify_v3.py` 增加 `versionCode`、反向判题与全本通关页端到端冒烟
 
 ### APK
 - 重新打包签名 v3.3.0（versionCode 7 / versionName 3.3.0，同密钥可覆盖升级，离线进度无损兼容）

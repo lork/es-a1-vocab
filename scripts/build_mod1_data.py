@@ -797,7 +797,7 @@ def build():
 
         # 阴阳性 / 单复数
         gen, num = gender_of(w, zh, pos)
-        if kind in ("form", "struct"):
+        if kind in ("form", "struct") or (w == "tarde" and pos == "副词"):
             gen, num = "无变化", "无变化"
         elif w in GENDER_MAP:
             gen, num = GENDER_MAP[w]

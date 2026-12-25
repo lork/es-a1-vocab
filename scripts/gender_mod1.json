@@ -20,7 +20,7 @@
     "单数 buena｜复数 buenas"
   ],
   "día": [
-    "阳性（阴性 día）",
+    "阳性（m.）",
     "单数 día｜复数 días"
   ],
   "buenos días": [
@@ -44,8 +44,8 @@
     "无变化"
   ],
   "ellos": [
-    "无变化",
-    "无变化"
+    "阳性复数",
+    "复数 ellos（单数 él）"
   ],
   "mi": [
     "通性（阴阳性同形）",
@@ -60,8 +60,8 @@
     "单数 amiga｜复数 amigas"
   ],
   "ella": [
-    "无变化",
-    "无变化"
+    "阴性单数",
+    "单数 ella｜复数 ellas"
   ],
   "usted": [
     "无变化",
@@ -112,12 +112,12 @@
     "无（按人称变位）"
   ],
   "los": [
-    "无变化",
-    "无变化"
+    "阳性复数",
+    "复数 los（单数 el / lo）"
   ],
   "las": [
-    "无变化",
-    "无变化"
+    "阴性复数",
+    "复数 las（单数 la）"
   ],
   "mucho gusto": [
     "无变化",
@@ -148,11 +148,11 @@
     "无变化"
   ],
   "nuestro": [
-    "通性（阴阳性同形）",
+    "阳性（阴性 nuestra）",
     "单数 nuestro｜复数 nuestros"
   ],
   "nuestra": [
-    "通性（阴阳性同形）",
+    "阴性（阳性 nuestro）",
     "单数 nuestra｜复数 nuestras"
   ],
   "entonces": [
@@ -176,8 +176,8 @@
     "单数 quién｜复数 quiénes"
   ],
   "quiénes": [
-    "通性（阴阳性同形）",
-    "单数 quiénes｜复数 quiénes"
+    "通性复数（阴阳性同形）",
+    "复数 quiénes（单数 quién）"
   ],
   "el": [
     "阳性（阴性 la）",
@@ -208,27 +208,27 @@
     "单数 estudiante｜复数 estudiantes"
   ],
   "esos": [
-    "通性（阴阳性同形）",
-    "单数 esos｜复数 esos"
+    "阳性复数（阴性 esas）",
+    "复数 esos（单数 ese）"
   ],
   "esas": [
-    "通性（阴阳性同形）",
-    "单数 esas｜复数 esas"
+    "阴性复数（阳性 esos）",
+    "复数 esas（单数 esa）"
   ],
   "joven": [
     "通性（阴阳性同形）",
     "单数 joven｜复数 jóvenes"
   ],
   "ellas": [
-    "无变化",
-    "无变化"
+    "阴性复数",
+    "复数 ellas（单数 ella）"
   ],
   "ese": [
-    "通性（阴阳性同形）",
+    "阳性（阴性 esa）",
     "单数 ese｜复数 esos"
   ],
   "esa": [
-    "通性（阴阳性同形）",
+    "阴性（阳性 ese）",
     "单数 esa｜复数 esas"
   ],
   "no": [
@@ -268,11 +268,11 @@
     "无变化"
   ],
   "latinoamericano": [
-    "通性（阴阳性同形）",
+    "阳性（阴性 latinoamericana）",
     "单数 latinoamericano｜复数 latinoamericanos"
   ],
   "latinoamericana": [
-    "通性（阴阳性同形）",
+    "阴性（阳性 latinoamericano）",
     "单数 latinoamericana｜复数 latinoamericanas"
   ],
   "argentino": [
@@ -340,11 +340,11 @@
     "无变化"
   ],
   "uno": [
-    "通性（阴阳性同形）",
+    "阳性（阴性 una）",
     "单数 uno｜复数 unos"
   ],
   "una": [
-    "通性（阴阳性同形）",
+    "阴性（阳性 uno）",
     "单数 una｜复数 unas"
   ],
   "universidad": [
@@ -352,11 +352,11 @@
     "单数 universidad｜复数 universidades"
   ],
   "este": [
-    "通性（阴阳性同形）",
+    "阳性（阴性 esta）",
     "单数 este｜复数 estos"
   ],
   "esta": [
-    "通性（阴阳性同形）",
+    "阴性（阳性 este）",
     "单数 esta｜复数 estas"
   ],
   "país": [
@@ -404,11 +404,11 @@
     "无（按人称变位）"
   ],
   "mucho": [
-    "通性（阴阳性同形）",
+    "阳性（阴性 mucha）",
     "单数 mucho｜复数 muchos"
   ],
   "mucha": [
-    "通性（阴阳性同形）",
+    "阴性（阳性 mucho）",
     "单数 mucha｜复数 muchas"
   ],
   "clase": [
@@ -416,11 +416,11 @@
     "单数 clase｜复数 clases"
   ],
   "todo": [
-    "通性（阴阳性同形）",
+    "阳性（阴性 toda）",
     "单数 todo｜复数 todos"
   ],
   "toda": [
-    "通性（阴阳性同形）",
+    "阴性（阳性 todo）",
     "单数 toda｜复数 todas"
   ],
   "siempre": [
@@ -444,12 +444,12 @@
     "无变化"
   ],
   "vario": [
-    "通性（阴阳性同形）",
-    "单数 varios｜复数 varios"
+    "阳性（阴性 varia）",
+    "单数 vario｜复数 varios"
   ],
   "varias": [
-    "通性（阴阳性同形）",
-    "单数 varias｜复数 varias"
+    "阴性复数（阳性 varios）",
+    "复数 varias（单数 varia）"
   ],
   "hombre": [
     "阳性（m.）",
@@ -484,11 +484,11 @@
     "单数 conversación｜复数 conversaciones"
   ],
   "otro": [
-    "通性（阴阳性同形）",
+    "阳性（阴性 otra）",
     "单数 otro｜复数 otros"
   ],
   "otra": [
-    "通性（阴阳性同形）",
+    "阴性（阳性 otro）",
     "单数 otra｜复数 otras"
   ],
   "cosa": [
@@ -596,8 +596,8 @@
     "无（按人称变位）"
   ],
   "temprano": [
-    "通性（阴阳性同形）",
-    "单数 temprano｜复数 tempranos"
+    "无变化",
+    "无变化"
   ],
   "bañarse": [
     "无（动词不变性数）",
@@ -624,8 +624,8 @@
     "无（按人称变位）"
   ],
   "primero": [
-    "通性（阴阳性同形）",
-    "单数 primero｜复数 primeros"
+    "无变化",
+    "无变化"
   ],
   "llevar": [
     "无（动词不变性数）",
@@ -676,11 +676,11 @@
     "无（按人称变位）"
   ],
   "cuánto": [
-    "通性（阴阳性同形）",
+    "阳性（阴性 cuánta）",
     "单数 cuánto｜复数 cuántos"
   ],
   "cuánta": [
-    "通性（阴阳性同形）",
+    "阴性（阳性 cuánto）",
     "单数 cuánta｜复数 cuántas"
   ],
   "señor": [
@@ -872,12 +872,12 @@
     "无（按人称变位）"
   ],
   "estos": [
-    "通性（阴阳性同形）",
-    "单数 estos｜复数 estos"
+    "阳性复数（阴性 estas）",
+    "复数 estos（单数 este）"
   ],
   "estas": [
-    "通性（阴阳性同形）",
-    "单数 estas｜复数 estas"
+    "阴性复数（阳性 estos）",
+    "复数 estas（单数 esta）"
   ],
   "año": [
     "阳性（m.）",
@@ -900,12 +900,12 @@
     "无（按人称变位）"
   ],
   "lo": [
-    "无变化",
-    "无变化"
+    "阳性/中性单数",
+    "单数 lo｜复数 los"
   ],
   "la": [
-    "无变化",
-    "无变化"
+    "阴性单数",
+    "单数 la｜复数 las"
   ],
   "en realidad": [
     "无变化",
