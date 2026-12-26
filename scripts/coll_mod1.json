@@ -39,7 +39,7 @@
   ],
   "hola": [
     [
-      "dar los hola",
+      "decir hola",
       "打招呼"
     ],
     [
@@ -239,6 +239,16 @@
       "和她一起"
     ]
   ],
+  "él": [
+    [
+      "él es mi hermano",
+      "他是我哥哥"
+    ],
+    [
+      "con él",
+      "和他一起"
+    ]
+  ],
   "se llama": [
     [
       "¿cómo se llama?",
@@ -271,8 +281,8 @@
   ],
   "español": [
     [
-      "el español es difícil",
-      "西班牙语很难"
+      "mi profesor es español",
+      "我的男老师是西班牙人"
     ],
     [
       "hablar español",
@@ -320,17 +330,17 @@
   "encantado": [
     [
       "encantado de conocerte",
-      "很高兴认识你"
+      "很高兴认识你（男用）"
     ],
     [
-      "mucho encantado",
-      "非常荣幸"
+      "encantado de saludarle",
+      "很高兴向您问好"
     ]
   ],
   "encantada": [
     [
       "encantada de conocerte",
-      "很高兴认识你"
+      "很高兴认识你（女用）"
     ]
   ],
   "de": [
@@ -361,6 +371,26 @@
       "我不认识"
     ]
   ],
+  "los@代词": [
+    [
+      "los conozco bien",
+      "很了解他们"
+    ],
+    [
+      "los veo a menudo",
+      "经常看见他们"
+    ]
+  ],
+  "las@代词": [
+    [
+      "las conozco bien",
+      "很了解她们"
+    ],
+    [
+      "las veo todos los días",
+      "每天见到她们"
+    ]
+  ],
   "los": [
     [
       "los estudiantes",
@@ -372,7 +402,7 @@
     ],
     [
       "a los dos",
-      "给两个人"
+      "两点钟 / 给两个人"
     ]
   ],
   "las": [
@@ -402,7 +432,7 @@
   "profesor": [
     [
       "el profesor explica",
-      "老师讲解"
+      "男老师讲解"
     ],
     [
       "ser profesor",
@@ -412,7 +442,7 @@
   "profesora": [
     [
       "mi profesora es simpática",
-      "我老师很和蔼"
+      "我的女老师很和蔼"
     ],
     [
       "ser profesora",
@@ -429,7 +459,7 @@
       "是或不是"
     ]
   ],
-  "chino": [
+  "chino@汉语，中文": [
     [
       "el chino es difícil",
       "汉语很难"
@@ -437,6 +467,16 @@
     [
       "hablar chino",
       "说汉语"
+    ]
+  ],
+  "chino": [
+    [
+      "mi amigo es chino",
+      "我朋友是中国人"
+    ],
+    [
+      "un chico chino",
+      "一个中国小伙子"
     ]
   ],
   "ah": [
@@ -727,12 +767,12 @@
       "只有一个"
     ],
     [
-      "solo en casa",
-      "独自在家"
+      "solo somos amigos",
+      "我们只是朋友"
     ],
     [
-      "un solo día",
-      "一整天"
+      "no solo... sino también",
+      "不仅……而且"
     ]
   ],
   "estar": [
@@ -799,6 +839,16 @@
     [
       "la música de Cuba",
       "古巴音乐"
+    ]
+  ],
+  "tarde@副词": [
+    [
+      "llegar tarde",
+      "迟到"
+    ],
+    [
+      "más tarde",
+      "晚一点；稍后"
     ]
   ],
   "tarde": [
@@ -1131,12 +1181,12 @@
       "很多工作"
     ],
     [
-      "mucha gente",
-      "很多人"
+      "muchos libros",
+      "很多书"
     ],
     [
-      "muy mucho",
-      "非常非常多"
+      "mucho tiempo",
+      "很多时间"
     ]
   ],
   "mucha": [
@@ -1193,8 +1243,8 @@
       "我总是吃早饭"
     ],
     [
-      "nunca siempre",
-      "并非总是"
+      "como siempre",
+      "像往常一样"
     ]
   ],
   "muy": [
@@ -1245,14 +1295,14 @@
       "那没什么"
     ]
   ],
-  "vario": [
+  "varios": [
     [
       "varios libros",
       "几本书"
     ],
     [
-      "varios veces",
-      "好几次"
+      "varios días",
+      "好几天"
     ]
   ],
   "varias": [
@@ -2093,14 +2143,14 @@
       "还要更多"
     ]
   ],
-  "qué": [
+  "qué@感叹副词/限定词": [
     [
-      "¿qué quieres?",
-      "你想要什么？"
+      "¡qué bien!",
+      "太好了！"
     ],
     [
-      "¿qué tal?",
-      "怎么样？"
+      "¡qué vestido tan bonito!",
+      "多漂亮的裙子啊！"
     ]
   ],
   "tan": [
@@ -2351,6 +2401,16 @@
       "我给你打电话"
     ]
   ],
+  "qué": [
+    [
+      "¿qué quieres?",
+      "你想要什么？"
+    ],
+    [
+      "¿qué tal?",
+      "怎么样？"
+    ]
+  ],
   "hacer": [
     [
       "hacer ejercicio",
@@ -2528,7 +2588,7 @@
   "lo": [
     [
       "lo veo",
-      "我看见它"
+      "我看见他/它"
     ],
     [
       "lo tengo",
@@ -2537,12 +2597,12 @@
   ],
   "la": [
     [
-      "la tengo",
-      "我有它"
+      "la veo todos los días",
+      "每天见到她"
     ],
     [
-      "la casa",
-      "房子（定冠词）"
+      "la conozco bien",
+      "很了解她"
     ]
   ],
   "en realidad": [

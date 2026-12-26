@@ -118,9 +118,10 @@ def build_distractors(rows, target, pos_key):
             out.append(m)
         return out
 
-    # 手工指定优先
-    if target["w"] in MANUAL_DISTRACTORS:
-        return MANUAL_DISTRACTORS[target["w"]][:3]
+    # 手工指定优先（支持 w@m / w@pos / w 三级精确匹配）
+    for mk in (f"{target['w']}@{tgt_m}", f"{target['w']}@{target['pos']}", target["w"]):
+        if mk in MANUAL_DISTRACTORS:
+            return MANUAL_DISTRACTORS[mk][:3]
 
     same = [r for r in rows
             if r["w"] != target["w"]
@@ -156,20 +157,32 @@ def build_distractors(rows, target, pos_key):
 
 # 手工指定的干扰项（规则选不出好选项时）：键为词条，值为 3 个干扰释义
 MANUAL_DISTRACTORS = {
-    "cómo": ["为什么", "什么时候", "哪里"],
-    "cuánto": ["多少时间", "几个", "多大"],
-    "cuánta": ["多少牛奶", "几个", "多大"],
+    "cómo": ["为什么", "什么时候", "（在）哪里"],
+    "cuánto": ["哪一个", "谁（单数）", "怎么"],
+    "cuánta": ["哪一个", "谁（单数）", "怎么"],
     "dónde": ["为什么", "什么时候", "怎么"],
-    "qué": ["为什么", "怎么", "哪个"],
-    "quién": ["什么", "哪里", "哪个"],
-    "quiénes": ["什么", "哪里", "哪个"],
-    "por qué": ["怎么", "什么时候", "哪里"],
+    "qué@感叹副词/限定词": ["如此地", "相当地", "几乎"],
+    "qué@疑问代词": ["谁（单数）", "（在）哪里", "怎么"],
+    "qué": ["谁（单数）", "（在）哪里", "怎么"],
+    "quién": ["什么", "（在）哪里", "谁，哪几位（复数）"],
+    "quiénes": ["什么", "（在）哪里", "谁（单数）"],
+    "por qué": ["怎么", "什么时候", "（在）哪里"],
     "hola": ["再见", "早上好", "晚上好"],
     "buenos días": ["晚上好", "再见", "谢谢"],
     "bueno": ["坏的", "新的", "大的"],
     "buena": ["坏的", "新的", "大的"],
-    "amigo": ["同学", "兄弟", "邻居"],
-    "amiga": ["同学", "姐妹", "邻居"],
+    "amigo": ["朋友（女）", "学生（男）", "哥哥；弟弟（兄弟）"],
+    "amiga": ["朋友（男）", "学生（女）", "姐姐；妹妹（姐妹）"],
+    "novio": ["女朋友；未婚妻", "朋友（男）", "小伙子；男孩"],
+    "novia": ["男朋友；未婚夫", "朋友（女）", "小姑娘；女孩"],
+    "chico": ["小姑娘；女孩", "男人", "男朋友；未婚夫"],
+    "chica": ["小伙子；男孩", "女人", "女朋友；未婚妻"],
+    "señor": ["女士；太太", "小伙子；男孩", "教师（男）"],
+    "señora": ["先生", "小姑娘；女孩", "教师（女）"],
+    "hombre": ["女人", "小伙子；男孩", "父亲"],
+    "mujer": ["男人", "小姑娘；女孩", "母亲"],
+    "encantado": ["很高兴……（女用）", "忙碌的", "累的，疲劳的"],
+    "encantada": ["很高兴……（男用）", "忙碌的", "累的，疲劳的"],
     "ser": ["有", "在", "叫……名字"],
     # tener / haber 的答案都是「有」，干扰项不能再出现「有」
     "tener": ["是", "去", "在"],
@@ -177,25 +190,25 @@ MANUAL_DISTRACTORS = {
     "estar": ["是", "有", "去"],
     "ir": ["来", "是", "在"],
     "venir": ["去", "是", "在"],
-    "familia": ["父亲", "母亲", "兄弟"],
-    "padre": ["母亲", "祖父", "儿子"],
-    "madre": ["父亲", "祖母", "女儿"],
-    "hijo": ["女儿", "父亲", "母亲"],
-    "hija": ["儿子", "父亲", "母亲"],
-    "hermano": ["姐妹", "父亲", "母亲"],
-    "hermana": ["兄弟", "父亲", "母亲"],
-    "abuelo": ["祖母", "父亲", "儿子"],
-    "abuela": ["祖父", "母亲", "女儿"],
-    "tío": ["姑妈", "父亲", "兄弟"],
-    "tía": ["叔叔", "母亲", "姐妹"],
-    "primo": ["表姐", "兄弟", "同学"],
-    "prima": ["表哥", "姐妹", "同学"],
-    "sobrino": ["侄女", "儿子", "兄弟"],
-    "sobrina": ["侄子", "女儿", "姐妹"],
+    "familia": ["父亲", "母亲", "家庭作业"],
+    "padre": ["母亲", "爷爷；外公（祖父 / 外祖父）", "儿子"],
+    "madre": ["父亲", "奶奶；外婆（祖母 / 外祖母）", "女儿"],
+    "hijo": ["女儿", "父亲", "哥哥；弟弟（兄弟）"],
+    "hija": ["儿子", "母亲", "姐姐；妹妹（姐妹）"],
+    "hermano": ["姐姐；妹妹（姐妹）", "父亲", "堂兄弟；表兄弟"],
+    "hermana": ["哥哥；弟弟（兄弟）", "母亲", "堂姐妹；表姐妹"],
+    "abuelo": ["奶奶；外婆（祖母 / 外祖母）", "父亲", "伯父；叔叔；舅舅"],
+    "abuela": ["爷爷；外公（祖父 / 外祖父）", "母亲", "姑姑；阿姨；婶婶"],
+    "tío": ["姑姑；阿姨；婶婶", "父亲", "侄子；外甥"],
+    "tía": ["伯父；叔叔；舅舅", "母亲", "侄女；外甥女"],
+    "primo": ["堂姐妹；表姐妹", "哥哥；弟弟（兄弟）", "侄子；外甥"],
+    "prima": ["堂兄弟；表兄弟", "姐姐；妹妹（姐妹）", "侄女；外甥女"],
+    "sobrino": ["侄女；外甥女", "儿子", "堂兄弟；表兄弟"],
+    "sobrina": ["侄子；外甥", "女儿", "堂姐妹；表姐妹"],
     "casa": ["学校", "医院", "商店"],
     "escuela": ["家", "医院", "图书馆"],
     "hospital": ["学校", "家", "银行"],
-    "ciudad": ["国家", "村庄", "街道"],
+    "ciudad": ["国家", "语言", "学校"],
     "trabajo": ["学习", "休息", "假期"],
     "trabajar": ["学习", "休息", "睡觉"],
     "estudiar": ["工作", "吃饭", "睡觉"],
@@ -209,11 +222,12 @@ MANUAL_DISTRACTORS = {
     "hora": ["分钟", "天", "星期"],
     "día": ["小时", "年", "星期"],
     "año": ["月", "日", "小时"],
-    "uno": ["两个", "三个", "很多"],
-    "dos": ["一个", "三个", "很多"],
-    "tres": ["一个", "两个", "很多"],
-    "cuatro": ["一个", "两个", "很多"],
-    "cinco": ["一个", "两个", "很多"],
+    "uno": ["一个（阴性）", "二，两个", "三"],
+    "una": ["一个（阳性）", "二，两个", "三"],
+    "dos": ["一个（阳性）", "三", "四"],
+    "tres": ["二，两个", "四", "五"],
+    "cuatro": ["二，两个", "三", "五"],
+    "cinco": ["三", "四", "六"],
     "rojo": ["蓝色", "绿色", "黑色"],
     "azul": ["红色", "绿色", "黑色"],
     "verde": ["红色", "蓝色", "黑色"],
@@ -222,8 +236,9 @@ MANUAL_DISTRACTORS = {
     "grande": ["小的", "新的", "好的"],
     "pequeño": ["大的", "新的", "好的"],
     "nuevo": ["旧的", "大的", "好的"],
+    "nueva": ["旧的", "大的", "好的"],
     "viejo": ["新的", "年轻的", "高的"],
-    "joven": ["年老的", "高的", "矮的"],
+    "joven": ["学生（男/女通用）", "小伙子；男孩", "先生"],
     "alto": ["矮的", "新的", "好的"],
     "bajo": ["高的", "新的", "好的"],
     "contento": ["难过的", "累的", "生病的"],
@@ -236,32 +251,42 @@ MANUAL_DISTRACTORS = {
     "cansada": ["高兴的", "空闲的", "年轻的"],
     "contenta": ["难过的", "累的", "生病的"],
     "ocupada": ["空闲的", "高兴的", "年轻的"],
-    "español": ["古巴人", "智利人", "墨西哥人"],
-    "cubano": ["西班牙人", "智利人", "墨西哥人"],
-    "chileno": ["西班牙人", "古巴人", "墨西哥人"],
-    "mexicano": ["西班牙人", "古巴人", "智利人"],
-    "argentino": ["西班牙人", "古巴人", "墨西哥人"],
-    "panameño": ["西班牙人", "古巴人", "墨西哥人"],
-    "chino": ["西班牙语", "英语", "德语"],
-    "alemán": ["西班牙语", "汉语", "英语"],
-    "inglés": ["西班牙语", "汉语", "德语"],
+    "español": ["西班牙人（女）", "古巴人（男）", "智利人（男）"],
+    "española": ["西班牙人（男）", "古巴人（女）", "智利人（女）"],
+    "cubano": ["古巴人（女）", "西班牙人（男）", "智利人（男）"],
+    "cubana": ["古巴人（男）", "西班牙人（女）", "智利人（女）"],
+    "chileno": ["智利人（女）", "西班牙人（男）", "古巴人（男）"],
+    "chilena": ["智利人（男）", "西班牙人（女）", "古巴人（女）"],
+    "mexicano": ["墨西哥人（女）", "西班牙人（男）", "古巴人（男）"],
+    "mexicana": ["墨西哥人（男）", "西班牙人（女）", "古巴人（女）"],
+    "argentino": ["阿根廷人（女）", "西班牙人（男）", "墨西哥人（男）"],
+    "argentina": ["阿根廷人（男）", "西班牙人（女）", "墨西哥人（女）"],
+    "panameño": ["巴拿马人（女）", "古巴人（男）", "墨西哥人（男）"],
+    "panameña": ["巴拿马人（男）", "古巴人（女）", "墨西哥人（女）"],
+    "latinoamericano": ["拉丁美洲的（阴）；拉丁美洲人（女）", "西班牙人（男）", "阿根廷人（男）"],
+    "latinoamericana": ["拉丁美洲的（阳）；拉丁美洲人（男）", "西班牙人（女）", "阿根廷人（女）"],
+    "chino@汉语，中文": ["西班牙语", "英语", "德语"],
+    "chino@中国人（男）": ["中国人（女）", "西班牙人（男）", "墨西哥人（男）"],
+    "china": ["中国人（男）", "西班牙人（女）", "墨西哥人（女）"],
+    "alemán": ["西班牙语", "汉语，中文", "英语"],
+    "inglés": ["西班牙语", "汉语，中文", "德语"],
     "lengua": ["国家", "城市", "学校"],
     "país": ["城市", "语言", "学校"],
-    "ciudad": ["国家", "语言", "学校"],
-    "estudiante": ["老师", "医生", "工人"],
-    "alumno": ["老师", "医生", "工人"],
-    "profesor": ["学生", "医生", "工人"],
-    "profesora": ["学生", "医生", "工人"],
-    "médico": ["老师", "学生", "工人"],
-    "médica": ["老师", "学生", "工人"],
-    "padre": ["母亲", "祖父", "儿子"],
-    "hola": ["再见", "早上好", "晚上好"],
+    "estudiante": ["教师（男）", "医生（男）", "青年人（男/女通用）"],
+    "alumno": ["学生（女）", "教师（男）", "医生（男）"],
+    "alumna": ["学生（男）", "教师（女）", "医生（女）"],
+    "profesor": ["教师（女）", "学生（男）", "医生（男）"],
+    "profesora": ["教师（男）", "学生（女）", "医生（女）"],
+    "médico": ["医生（女）", "教师（男）", "学生（男）"],
+    "médica": ["医生（男）", "教师（女）", "学生（女）"],
     "mi": ["我们的", "你的", "他的"],
     "su": ["我的", "我们的", "你的"],
     "nuestro": ["我的", "你的", "他的"],
     "nuestra": ["我的", "你的", "她的"],
     "este": ["那个", "这些", "那些"],
     "esta": ["那个", "这些", "那些"],
+    "estos": ["这个", "那个", "那些"],
+    "estas": ["这个", "那个", "那些"],
     "esos": ["这个", "这些", "那个"],
     "esas": ["这个", "这些", "那个"],
     "ese": ["这个", "这些", "那些"],
@@ -271,10 +296,19 @@ MANUAL_DISTRACTORS = {
     "cada": ["一些", "很多", "所有"],
     "otro": ["这个", "那个", "同一个"],
     "otra": ["这个", "那个", "同一个"],
-    "vario": ["一些", "很多", "所有"],
-    "varias": ["一些", "很多", "所有"],
+    "varios": ["每一个", "所有的", "很多的"],
+    "varias": ["每一个", "所有的", "很多的"],
     "mucho": ["很少", "一点", "全部"],
     "mucha": ["很少", "一点", "全部"],
+    "solo": ["同样，也", "总是", "已经；好了"],
+    "él": ["她，它（阴性）", "我", "你"],
+    "ella": ["他", "我", "你"],
+    "ellos": ["她们；它们（阴性）", "我", "你"],
+    "ellas": ["他们", "我", "你"],
+    "lo": ["她，它，您（女性）（第三人称单数阴性宾格代词）", "我", "你"],
+    "la": ["他，它，您（男性）（第三人称单数阳性宾格代词）", "我", "你"],
+    "los@代词": ["她们，你们（礼貌式，阴性宾格代词）", "我", "您"],
+    "las@代词": ["他们，你们（礼貌式，阳性/混合宾格代词）", "我", "您"],
 }
 
 # 词性 → 默认西语缩写（教材未给 pe 时使用）
@@ -471,9 +505,10 @@ EXAMPLES = {
     "amigo": ("Es un amigo de la escuela.", "他是学校的一个朋友。"),
     "amiga": ("Ella es mi amiga de la escuela.", "她是我学校的朋友。"),
     "ella": ("Ella se llama María.", "她叫玛丽亚。"),
+    "él": ("Él es mi hermano.", "他是我哥哥。"),
     "usted": ("Usted es muy amable.", "您很和蔼。"),
     "ustedes": ("Ustedes son muy amables.", "您们都很和蔼。"),
-    "español": ("El español es un idioma bonito.", "西班牙语是一门优美的语言。"),
+    "español": ("Mi profesor es español.", "我的男老师是西班牙人。"),
     "española": ("Ella es española.", "她是西班牙人。"),
     "cubano": ("Mi amigo es cubano.", "我朋友是古巴人。"),
     "cubana": ("Ella es cubana.", "她是古巴人。"),
@@ -483,13 +518,16 @@ EXAMPLES = {
     "encantada": ("Encantada de conocerte.", "很高兴认识你。"),
     "de": ("El libro de Ana.", "安娜的书。"),
     "conocer": ("¿Conoces a Pedro?", "你认识佩德罗吗？"),
+    "los@代词": ("Los conozco muy bien.", "我很了解他们。"),
+    "las@代词": ("Las conozco muy bien.", "我很了解她们。"),
     "los": ("Los estudiantes están aquí.", "学生们在这儿。"),
     "las": ("Las clases son interesantes.", "这些课很有意思。"),
     "mucho gusto": ("Mucho gusto, soy Ana.", "很高兴认识你，我是安娜。"),
     "profesor": ("El profesor explica la lección.", "老师在讲课。"),
     "profesora": ("Mi profesora es muy simpática.", "我老师很和蔼。"),
     "sí": ("Sí, quiero un café.", "是的，我想要一杯咖啡。"),
-    "chino": ("El chino es un idioma difícil.", "汉语是一门难学的语言。"),
+    "chino@汉语，中文": ("El chino es un idioma difícil.", "汉语是一门难学的语言。"),
+    "chino": ("Mi amigo es chino.", "我朋友是中国人。"),
     "ah": ("¡Ah, ya entiendo!", "啊，我明白了！"),
     "nuestro": ("Nuestro país es muy grande.", "我们的国家很大。"),
     "nuestra": ("Nuestra clase es interesante.", "我们的课很有趣。"),
@@ -509,7 +547,7 @@ EXAMPLES = {
     "estudiante": ("Soy estudiante de medicina.", "我是医学专业的学生。"),
     "esos": ("Esos libros son míos.", "那些书是我的。"),
     "esas": ("Esas carpetas son tuyas.", "那些文件夹是你的。"),
-    "joven": ("Mi hermana es muy joven.", "我妹妹很年轻。"),
+    "joven": ("Ese joven estudia aquí.", "那位年轻人在这里学习。"),
     "ellas": ("Ellas son mis amigas.", "她们是我的朋友。"),
     "ese": ("Ese hombre es mi tío.", "那个男人是我叔叔。"),
     "esa": ("Esa tienda cierra pronto.", "那家商店很快就关门。"),
@@ -527,8 +565,8 @@ EXAMPLES = {
     "argentino": ("Mi amigo es argentino.", "我朋友是阿根廷人。"),
     "argentina": ("Ella es argentina.", "她是阿根廷人。"),
     "Cuba": ("Mi familia es de Cuba.", "我家是古巴的。"),
-    "los": ("Los años son largos.", "这些年很长。"),
     "Carlos": ("Carlos es mi amigo.", "卡洛斯是我的朋友。"),
+    "tarde@副词": ("Lo siento, llego tarde.", "抱歉，我迟到了。"),
     "tarde": ("Es de tarde.", "已经是下午了。"),
     "bien": ("Hablo bien el español.", "我西班牙语说得很好。"),
     "gracias": ("Muchas gracias por tu ayuda.", "非常感谢你的帮助。"),
@@ -569,7 +607,7 @@ EXAMPLES = {
     "me": ("Me llamo Ana.", "我叫安娜。"),
     "preguntar": ("Quiero preguntar una cosa.", "我想问一件事。"),
     "pues": ("Pues, no sé.", "嗯，我不知道。"),
-    "vario": ("Tengo varios libros.", "我有几本书。"),
+    "varios": ("Tengo varios libros.", "我有几本书。"),
     "varias": ("Tengo varias ideas.", "我有几个想法。"),
     "hombre": ("El hombre lee el periódico.", "那个男人在看报纸。"),
     "mujer": ("Esa mujer es profesora.", "那位女士是老师。"),
@@ -645,7 +683,7 @@ EXAMPLES = {
     "cocina": ("La cocina es moderna.", "厨房很现代。"),
     "cuarto de baño": ("El cuarto de baño es pequeño.", "卫生间很小。"),
     "todavía": ("Todavía no he terminado.", "我还没做完。"),
-    "qué": ("¡Qué día tan bonito!", "多么美好的一天啊！"),
+    "qué@感叹副词/限定词": ("¡Qué vestido tan bonito!", "这条裙子真漂亮！"),
     "tan": ("Es tan grande que no cabe.", "它大得装不下。"),
     "recargado": ("Tengo un trabajo recargado.", "我的工作很繁重。"),
     "recargada": ("La agenda está recargada.", "日程排得很满。"),
@@ -795,12 +833,15 @@ def build():
         # 释义
         item["m"] = zh
 
-        # 阴阳性 / 单复数
+        # 阴阳性 / 单复数（支持 w@m / w@pos / w 三级精确匹配）
         gen, num = gender_of(w, zh, pos)
-        if kind in ("form", "struct") or (w == "tarde" and pos == "副词"):
+        if kind in ("form", "struct"):
             gen, num = "无变化", "无变化"
-        elif w in GENDER_MAP:
-            gen, num = GENDER_MAP[w]
+        else:
+            for gk in (f"{w}@{zh}", f"{w}@{pos}", w):
+                if gk in GENDER_MAP:
+                    gen, num = GENDER_MAP[gk]
+                    break
         item["gen"] = gen
         item["num"] = num
 
@@ -812,16 +853,25 @@ def build():
         else:
             item["pron"] = r["w"].upper()
 
-        # 例句
+        # 例句（支持 w@m / w@pos / w 三级精确匹配）
         if kind == "form":
             ex = FORM_EX.get(w, ("", ""))
         else:
-            ex = EXAMPLES.get(w, ("", ""))
+            ex = ("", "")
+            for ek in (f"{w}@{zh}", f"{w}@{pos}", w):
+                if ek in EXAMPLES:
+                    ex = EXAMPLES[ek]
+                    break
         item["ex"] = ex[0]
         item["ez"] = ex[1]
 
-        # 固定搭配
-        item["c"] = COLL_MAP.get(w) or r.get("c") or []
+        # 固定搭配（支持 w@m / w@pos / w 三级精确匹配）
+        coll = None
+        for ck in (f"{w}@{zh}", f"{w}@{pos}", w):
+            if ck in COLL_MAP:
+                coll = COLL_MAP[ck]
+                break
+        item["c"] = coll or r.get("c") or []
 
         # 语法小注
         item["t"] = r.get("t") or r.get("note") or ""

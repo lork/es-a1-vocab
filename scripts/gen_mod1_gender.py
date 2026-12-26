@@ -18,7 +18,7 @@ HERE = pathlib.Path(__file__).resolve().parent
 # w: (gen, num)
 GENDER = {
     # ── 1-3 问候与人称 ──
-    "cómo": ("通性（阴阳性同形）", "单数 cómo｜复数 cómo"),
+    "cómo": ("无变化", "无变化"),
     "llamarse": ("无（动词不变性数）", "无（按人称变位）"),
     "hola": ("无变化", "无变化"),
     "bueno": ("阳性（阴性 buena）", "单数 bueno｜复数 buenos"),
@@ -34,6 +34,7 @@ GENDER = {
     "amigo": ("阳性（阴性 amiga）", "单数 amigo｜复数 amigos"),
     "amiga": ("阴性（阳性 amigo）", "单数 amiga｜复数 amigas"),
     "ella": ("阴性单数", "单数 ella｜复数 ellas"),
+    "él": ("阳性单数", "单数 él｜复数 ellos"),
     "usted": ("无变化", "无变化"),
     "ustedes": ("无变化", "无变化"),
     "español": ("阳性（阴性 española）", "单数 español｜复数 españoles"),
@@ -46,12 +47,15 @@ GENDER = {
     "encantada": ("阴性（阳性 encantado）", "单数 encantada｜复数 encantadas"),
     "de": ("无变化", "无变化"),
     "conocer": ("无（动词不变性数）", "无（按人称变位）"),
-    "los": ("阳性复数", "复数 los（单数 el / lo）"),
+    "los@代词": ("阳性复数", "复数 los（单数 lo）"),
+    "las@代词": ("阴性复数", "复数 las（单数 la）"),
+    "los": ("阳性复数", "复数 los（单数 el）"),
     "las": ("阴性复数", "复数 las（单数 la）"),
     "mucho gusto": ("无变化", "无变化"),
     "profesor": ("阳性（阴性 profesora）", "单数 profesor｜复数 profesores"),
     "profesora": ("阴性（阳性 profesor）", "单数 profesora｜复数 profesoras"),
     "sí": ("无变化", "无变化"),
+    "chino@汉语，中文": ("阳性（m.）", "单数 el chino（作语言名无复数）"),
     "chino": ("阳性（阴性 china）", "单数 chino｜复数 chinos"),
     "china": ("阴性（阳性 chino）", "单数 china｜复数 chinas"),
     "ah": ("无变化", "无变化"),
@@ -82,7 +86,7 @@ GENDER = {
     "novio": ("阳性（阴性 novia）", "单数 novio｜复数 novios"),
     "novia": ("阴性（阳性 novio）", "单数 novia｜复数 novias"),
     "¡Qué va!": ("无变化", "无变化"),
-    "solo": ("通性（阴阳性同形）", "单数 solo｜复数 solos"),
+    "solo": ("无变化", "无变化"),
 
     # ── 2-3 国籍与校园 ──
     "estar": ("无（动词不变性数）", "无（按人称变位）"),
@@ -92,6 +96,7 @@ GENDER = {
     "argentino": ("阳性（阴性 argentina）", "单数 argentino｜复数 argentinos"),
     "argentina": ("阴性（阳性 argentino）", "单数 argentina｜复数 argentinas"),
     "Cuba": ("无变化", "无变化"),
+    "tarde@副词": ("无变化", "无变化"),
     "tarde": ("阴性（f.）", "单数 tarde｜复数 tardes"),
     "bien": ("无变化", "无变化"),
     "gracias": ("无变化", "仅复数，无单数形式"),
@@ -105,7 +110,7 @@ GENDER = {
     "enseñar": ("无（动词不变性数）", "无（按人称变位）"),
     "lengua": ("阴性（f.）", "单数 lengua｜复数 lenguas"),
     "en": ("无变化", "无变化"),
-    "uno": ("阳性（阴性 una）", "单数 uno｜复数 unos"),
+    "uno": ("阳性（阴性 una）", "单数 uno｜复数 unos（阳单名词前作 un）"),
     "una": ("阴性（阳性 uno）", "单数 una｜复数 unas"),
     "universidad": ("阴性（f.）", "单数 universidad｜复数 universidades"),
     "este": ("阳性（阴性 esta）", "单数 este｜复数 estos"),
@@ -131,8 +136,8 @@ GENDER = {
     "me": ("无变化", "无变化"),
     "preguntar": ("无（动词不变性数）", "无（按人称变位）"),
     "pues": ("无变化", "无变化"),
-    "vario": ("阳性（阴性 varia）", "单数 vario｜复数 varios"),
-    "varias": ("阴性复数（阳性 varios）", "复数 varias（单数 varia）"),
+    "varios": ("阳性复数（阴性 varias）", "复数 varios（单数 vario 罕用）"),
+    "varias": ("阴性复数（阳性 varios）", "复数 varias（单数 varia 罕用）"),
     "hombre": ("阳性（m.）", "单数 hombre｜复数 hombres"),
     "mujer": ("阴性（f.）", "单数 mujer｜复数 mujeres"),
     "cada": ("通性（阴阳性同形）", "无复数（each 概念）"),
@@ -209,7 +214,7 @@ GENDER = {
     "cocina": ("阴性（f.）", "单数 cocina｜复数 cocinas"),
     "cuarto de baño": ("阳性（m.）", "单数 cuarto de baño｜复数 cuartos de baño"),
     "todavía": ("无变化", "无变化"),
-    "qué": ("通性（阴阳性同形）", "单数 qué｜复数 qué"),
+    "qué": ("无变化", "无变化"),
     "tan": ("无变化", "无变化"),
     "recargado": ("阳性（阴性 recargada）", "单数 recargado｜复数 recargados"),
     "recargada": ("阴性（阳性 recargado）", "单数 recargada｜复数 recargadas"),
@@ -245,7 +250,7 @@ GENDER = {
     "estos": ("阳性复数（阴性 estas）", "复数 estos（单数 este）"),
     "estas": ("阴性复数（阳性 estos）", "复数 estas（单数 esta）"),
     "año": ("阳性（m.）", "单数 año｜复数 años"),
-    "medio": ("阳性（m.）", "单数 medio｜复数 medios"),
+    "medio": ("阳性（阴性 media）", "单数 medio｜复数 medios"),
     "doctorado": ("阳性（m.）", "单数 doctorado｜复数 doctorados"),
     "sin": ("无变化", "无变化"),
     "saber": ("无（动词不变性数）", "无（按人称变位）"),
@@ -328,7 +333,8 @@ def main():
     vocab = json.loads((HERE / "vocab_moderno1.json").read_text(encoding="utf-8"))
     rows = [r for r in vocab if r["kind"] != "name"]
     missing = [r["w"] for r in rows if r["w"] not in GENDER]
-    extra = [w for w in GENDER if w not in {r["w"] for r in rows}]
+    base_keys = {k.split("@", 1)[0] for k in GENDER}
+    extra = [w for w in base_keys if w not in {r["w"] for r in rows}]
 
     print(f"对照表条目：{len(GENDER)}")
     print(f"词库条目（已剔人名）：{len(rows)}")

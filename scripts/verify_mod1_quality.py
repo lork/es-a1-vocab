@@ -83,6 +83,7 @@ def load_entries():
                 w = re.search(r'w:"((?:[^"\\]|\\.)*)"', blob)
                 m = re.search(r'[,{]m:"((?:[^"\\]|\\.)*)"', blob)
                 pos = re.search(r'pos:"((?:[^"\\]|\\.)*)"', blob)
+                pe = re.search(r'pe:"((?:[^"\\]|\\.)*)"', blob)
                 ex = re.search(r'ex:"((?:[^"\\]|\\.)*)"', blob)
                 gen = re.search(r'gen:"((?:[^"\\]|\\.)*)"', blob)
                 num = re.search(r'num:"((?:[^"\\]|\\.)*)"', blob)
@@ -100,6 +101,7 @@ def load_entries():
                     "w": json.loads(f'"{w.group(1)}"') if w else "",
                     "m": json.loads(f'"{m.group(1)}"') if m else "",
                     "pos": json.loads(f'"{pos.group(1)}"') if pos else "",
+                    "pe": json.loads(f'"{pe.group(1)}"') if pe else "",
                     "ex": json.loads(f'"{ex.group(1)}"') if ex else "",
                     "gen": json.loads(f'"{gen.group(1)}"') if gen else "",
                     "num": json.loads(f'"{num.group(1)}"') if num else "",
@@ -189,24 +191,28 @@ def main():
     bad_pair = re.findall(r'\[\s*"[^"]*"\s*,(?!\s*")', src)
     check("搭配均为二元组", not bad_pair, str(bad_pair[:3]))
 
-    # ── 5. 性数标签自洽性 ──
-    print("\n== 5. 性数标签自洽性 ==")
+    # ── 5. 性数标签自洽性与词性门禁 ──
+    print("\n== 5. 性数标签自洽性与词性门禁 ==")
     self_fem = []
     bad_adv = []
     bad_sg = []
+    bad_mf = []
     for e in entries:
-        w, pos, g, n = e["w"], e["pos"], e["gen"], e["num"]
+        w, pos, pe, g, n = e["w"], e["pos"], e["pe"], e["gen"], e["num"]
         mm = re.search(r"阴性 ([^）]+）)", g)
         if mm and mm.group(1).rstrip("）") == w:
             self_fem.append((w, g))
-        if pos == "副词" and ("通性" in g or "复数" in n):
-            bad_adv.append((w, g, n))
+        if pos in ("副词", "疑问副词", "连词", "介词", "感叹词") and (g != "无变化" or n != "无变化"):
+            bad_adv.append((w, pos, g, n))
         m2 = re.match(r"单数 ([^｜]+)｜复数 ", n)
         if m2 and m2.group(1) != w and not w.endswith("s") and w != "hispano hablante":
             bad_sg.append((w, n))
+        if pe == "m.f." and (g.startswith("阳性（阴性") or g.startswith("阴性（阳性")):
+            bad_mf.append((w, pe, g))
     check("阳性（阴性 X）中 X 不等于词条自身", not self_fem, str(self_fem[:5]))
-    check("副词不带通性或复数标签", not bad_adv, str(bad_adv[:5]))
+    check("副词/介词/连词/感叹词均为无变化", not bad_adv, str(bad_adv[:5]))
     check("单数标签与词条一致", not bad_sg, str(bad_sg[:5]))
+    check("已拆分的阳/阴性专有名词不残留 m.f.", not bad_mf, str(bad_mf[:5]))
 
     print()
     if fails:

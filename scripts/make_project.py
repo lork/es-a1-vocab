@@ -60,8 +60,8 @@ print('自适应图标资源已生成')
 (ROOT / 'AndroidManifest.xml').write_text('''<?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     package="com.buddy.esa1vocab"
-    android:versionCode="7"
-    android:versionName="3.3.0">
+    android:versionCode="8"
+    android:versionName="3.3.1">
     <uses-sdk android:minSdkVersion="24" android:targetSdkVersion="34" />
     <application
         android:label="西语A1"

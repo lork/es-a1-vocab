@@ -130,11 +130,14 @@ checks = {
     '阴阳性脱敏与判题': 'function maskGen' in html and 'function normAns' in html,
     '首页不显示没记住': '✗ 没记住 ${no}' not in html,
     '原生固定多巴胺': 'applyDopamineTheme' in _java and 'setTheme' not in _java,
+    # v3.3.1 长单词西语断行 + 词性/男女修复
+    '西语 RAE 断词': 'function hyphenateEsWord' in html and 'hyphens:manual' in html,
+    '长词自适应缩字号': 'function fitWordEl' in html and '.word.w-xl' in html,
 }
 for k, v in checks.items():
     print(('  PASS ' if v else '  FAIL ') + k)
 assert all(checks.values()), '内容断言失败'
-assert len(audio) == 1911 and len(stored) == 1911, f'音频数量/压缩方式异常: {len(audio)}/{len(stored)}'
+assert len(audio) == 1914 and len(stored) == 1914, f'音频数量/压缩方式异常: {len(audio)}/{len(stored)}'
 assert html == proj, 'APK 内 HTML 不是最新工程产物'
 
 print('\n== Manifest 版本 ==')
@@ -142,8 +145,8 @@ info = subprocess.run([BT + '/aapt2', 'dump', 'badging', APK], capture_output=Tr
 m = re.search(r"versionName='([^']+)'", info)
 mc = re.search(r"versionCode='([^']+)'", info)
 print('versionName:', m.group(1) if m else '?', 'versionCode:', mc.group(1) if mc else '?')
-assert m and m.group(1) == '3.3.0', 'versionName 异常'
-assert mc and mc.group(1) == '7', 'versionCode 异常'
+assert m and m.group(1) == '3.3.1', 'versionName 异常'
+assert mc and mc.group(1) == '8', 'versionCode 异常'
 
 print('\n== 签名证书（确认与旧版同密钥，可覆盖安装）==')
 env = dict(os.environ, JAVA_HOME=JDK, PATH=JDK + '/bin:' + os.environ['PATH'])
@@ -247,6 +250,16 @@ window.addEventListener("load",function(){
   for(var ti=0;ti<DATA.length;ti++){store[sk(ti)]="done"}
   save(); startQuiz();
   r.push("allDonePage="+(document.getElementById("quizView").textContent.indexOf("整本单词全部搞定")>-1&&document.getElementById("quizView").textContent.indexOf(String(DATA.length))>-1));
+  /* v3.3.1 验证：RAE 西语断词 + solo 词性 + novio/novia 性别区分 */
+  r.push("shyLat="+(hyphenateEsWord("latinoamericana")==="la\u00ADti\u00ADnoa\u00ADme\u00ADri\u00ADca\u00ADna"));
+  r.push("shyUni="+(hyphenateEsWord("universitario")==="uni\u00ADver\u00ADsi\u00ADta\u00ADrio"));
+  r.push("shyAmi="+(hyphenateEsWord("amigo")==="ami\u00ADgo"));
+  r.push("shyBac="+(hyphenateEsWord("bachillerato")==="ba\u00ADchi\u00ADlle\u00ADra\u00ADto"));
+  var soloObj=DATA_MOD1.find(function(x){return x.w==="solo"});
+  var novioObj=DATA_MOD1.find(function(x){return x.w==="novio"});
+  var noviaObj=DATA_MOD1.find(function(x){return x.w==="novia"});
+  r.push("soloAdv="+(soloObj&&soloObj.pos==="副词"&&soloObj.pe==="adv."&&soloObj.gen==="无变化"));
+  r.push("novioGender="+(novioObj&&noviaObj&&novioObj.m.indexOf("男")>-1&&noviaObj.m.indexOf("女")>-1&&novioObj.m!==noviaObj.m));
   try{localStorage.setItem("__t","1");r.push("storage="+(localStorage.getItem("__t")==="1"))}catch(e){r.push("storage=err")}
   var o=document.createElement("div");o.id="smokeout";o.textContent=r.join(" | ");document.body.appendChild(o);
  },120);
@@ -278,4 +291,6 @@ assert 'normExcl=true' in out and 'normAccent=true' in out
 assert 'quizView=quiz' in out and 'quizPool=2' in out and 'accKeys=7' in out
 assert 'q1Res=true' in out and 'q1Speak=true' in out and 'backFromQuiz=true' in out
 assert 'mod1Empty=true' in out and 'structShown=true' in out and 'structDone=true' in out and 'allDonePage=true' in out
+assert 'shyLat=true' in out and 'shyUni=true' in out and 'shyAmi=true' in out and 'shyBac=true' in out
+assert 'soloAdv=true' in out and 'novioGender=true' in out
 print('\nALL CHECKS PASS')

@@ -222,6 +222,10 @@ if html_path.exists():
     check("拼写规范化函数", "function normAns" in h)
     check("换肤功能已移除", 'id="themeBtn"' not in h and 'data-theme="mono"' not in h)
     check("小测验 Enter 保护组合态与按钮", "e.isComposing" in h and 'e.target.closest("button")' in h)
+    # v3.3.1：西语 RAE 断词 + 长词单行缩放 + A1 动词性数修复
+    check("西语 RAE 软连字符断词函数", "function hyphenateEsWord" in h and "function hyphenateEs" in h)
+    check("长单词单行自适应缩放", "function fitWordEl" in h and ".word.w-xl" in h and "hyphens:manual" in h)
+    check("A1 动词性数标签无写反", 'gen:"无（按人称变位）"' not in h)
     # v3.3.0 不变量：小测验提示唯一性、无模糊词形、无泄题
     def _mask_gen(g):
         if not g:
@@ -276,14 +280,14 @@ print("\n== 5. 音频资产 ==")
 audio_dir = HERE / "audio"
 if audio_dir.exists():
     mp3s = list(audio_dir.glob("*.mp3"))
-    check("音频 1911 段", len(mp3s) == 1911, f"实际 {len(mp3s)}")
+    check("音频 1914 段", len(mp3s) == 1914, f"实际 {len(mp3s)}")
     empty = [p.name for p in mp3s if p.stat().st_size < 500]
     check("无空文件", not empty, str(empty[:5]))
     amap_file = HERE / "audio_map.js"
     if amap_file.exists():
         amap = json.loads(re.search(r"const AUDIO_MAP=(\{.*?\});",
                                     amap_file.read_text(encoding="utf-8"), re.S).group(1))
-        check("映射 1911 项", len(amap) == 1911, f"实际 {len(amap)}")
+        check("映射 1914 项", len(amap) == 1914, f"实际 {len(amap)}")
         names = {p.name for p in mp3s}
         missing = [v for v in amap.values() if v not in names]
         check("映射文件均存在", not missing, str(missing[:5]))

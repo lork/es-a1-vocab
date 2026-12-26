@@ -7,6 +7,27 @@
 
 每次迭代须同步：更新本文件 → 提交 → 打 tag `vX.Y.Z` → 创建 GitHub Release 并附 APK。
 
+## [3.3.1] - 2026-12-26
+
+### 修复与体验优化
+- **长单词优先单行展示 + RAE 西班牙语规范断行**：
+  - 卡片主单词 `.word` 按最长词长分档自适应字号（`w-md`/`w-lg`/`w-xl`），配合渲染后 `fitWordEl()` 动态微调，确保 `latinoamericana`、`universitaria`、`conversación` 等长词在 360px+ 手机屏单行完整展示不折行
+  - 移除 `word-break: break-word` 随意断字；内置 RAE《西班牙语正字法》行尾断词函数 `hyphenateEsWord()`，仅在合法音节边界注入软连字符 `\u00AD`（保护 `ch`/`ll`/`rr` 与复辅音声母、不拆连续元音、首尾不留孤立单字母），在极端窄屏换行时自动按西语规则带 `-` 断行，且朗读/复制/判题保持纯净原词
+- **全库 813 词词性、性数与同形词串味大排查修复**：
+  - 修正《现代西班牙语（一）》词性误标：`solo`（只是）改为 `副词 adv.`（无变化）、`cómo`（怎么）改为 `疑问副词 adv.`（无变化）、感叹 `qué`（多么）改为 `感叹副词/限定词`（无变化）、`uno/una` 规范为 `不定冠词/数词`、物主/指示词细化为 `物主形容词 (adj. pos.)` / `指示形容词 (adj. dem.)`
+  - 修正 40 条已拆分的阳/阴性专有名词残留合并缩写 `m.f.` 的问题，分别改为 `m.` 与 `f.`（仅通性词 `estudiante`/`joven`/`hispano hablante` 保留 `m.f.`）
+  - 修正《现西（一）》2 处原词拼写勘误（代词 `el` → `él`、复数 `vario` → `varios`），并在 `loadStore()` / `readStoreOf()` 内置历史进度键无损迁移；`build_mod1_data.py` 引入 `w@m` / `w@pos` 复合键，彻底消除 `los`/`las`/`chino`/`tarde`/`qué` 等同形词的性数/例句/搭配串味
+  - 修正《A1 核心词表》后 53 个动词 `性`/`数` 字段写反、`ser`/`estar` 标为系动词 `v. cop.`、`gracias` 固定复数、`cuidado` 提醒语无变化及 12 个数词缩写统一为 `num.`
+- **明确男女之分的名词与代词在释义与四选一选项中显式标明男/女**：
+  - 《现西（一）》20 对（40 条）拆分指人词条全面拆分男女释义与对立性别干扰项，包括婚恋称呼（`novio` 男朋友；未婚夫 / `novia` 女朋友；未婚妻）、亲属（`hijo/hija`、`hermano/hermana`、`abuelo/abuela`、`primo/prima`、`sobrino/sobrina`、`tío/tía`）、日常与职业（`amigo/amiga`、`chico/chica`、`señor/señora`、`profesor/profesora`、`alumno/alumna`、`médico/médica`）、8 对国籍词及阴阳性代词（`ellas`/`lo`/`la`/`los`/`las`）
+  - 《A1 核心词表》6 个单列阳性指人名词（`camarero`/`médico`/`bombero`/`jefe`/`empleado`/`pasajero`）补齐 `（男）` 释义与对立性别干扰项
+- **离线音频与自动化门禁升级**：
+  - 通过 `edge-tts` 补齐 7 段新增离线发音并清理 4 个孤儿音频（合计 1914 段）
+  - `verify_mod1_quality.py` / `test_v32.py` / `verify_v3.py` 新增词性自洽、拆分名词禁留 `m.f.` 与 RAE 断词单元测试
+
+### APK
+- 重新打包签名 v3.3.1（versionCode 8 / versionName 3.3.1，同密钥可覆盖升级，离线进度无损兼容）
+
 ## [3.3.0] - 2026-12-25
 
 ### 新增功能

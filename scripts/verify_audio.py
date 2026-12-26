@@ -16,7 +16,7 @@ def check(label, cond, detail=''):
 
 print('== 音频文件 ==')
 files = sorted(AUDIO.glob('*.mp3'))
-check(f'mp3 数量 = 1911 (实际 {len(files)})', len(files) == 1911)
+check(f'mp3 数量 = 1914 (实际 {len(files)})', len(files) == 1914)
 empty = [f.name for f in files if f.stat().st_size < 500]
 check(f'无空/损坏文件 (异常 {len(empty)})', not empty)
 total = sum(f.stat().st_size for f in files) / 1024 / 1024
@@ -27,7 +27,7 @@ amap_js = (HERE / 'audio_map.js').read_text(encoding='utf-8')
 m = re.match(r'const AUDIO_MAP=(\{.*\});\s*$', amap_js, re.S)
 check('audio_map.js 语法', bool(m))
 amap = json.loads(m.group(1)) if m else {}
-check(f'映射项 = 1911 (实际 {len(amap)})', len(amap) == 1911)
+check(f'映射项 = 1914 (实际 {len(amap)})', len(amap) == 1914)
 missing_files = [v for v in amap.values() if not (AUDIO / v).exists()]
 check(f'映射指向的文件均存在 (缺失 {len(missing_files)})', not missing_files)
 
